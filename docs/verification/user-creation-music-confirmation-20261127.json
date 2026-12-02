@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-27",
+  "backend_tests": {
+    "tests": 30,
+    "failures": 0,
+    "log": "/tmp/toy-music-verified-tests.log"
+  },
+  "post_edit_regression": {
+    "tests": 4,
+    "failures": 0
+  },
+  "android": {
+    "assembleDebug": "passed",
+    "unit_tests": 85,
+    "failures": 0,
+    "apk": "/home/mario/MyWork/gitee_work/ai_coding_esp32_project/RobosenAITool_Android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "e18ec23d69d8356b1044912da658f26824783825b0f853e2c3f7d994e01bd73b"
+  },
+  "tts_calibration": {
+    "source": "production ready speech metadata; Qwen 3.1 TTS Flash, rate=1.0",
+    "records": 475,
+    "woody": {
+      "samples": 185,
+      "median_chars_per_second": 3.18,
+      "p10": 2.78,
+      "minimum": 2.15
+    },
+    "buzz": {
+      "samples": 192,
+      "median_chars_per_second": 3.64,
+      "p10": 3.21,
+      "minimum": 2.3
+    },
+    "target_characters": [
+      100,
+      130
+    ],
+    "max_characters_including_punctuation": 140,
+    "max_characters_per_line": 60
+  },
+  "mix": {
+    "max_duration_ms": 60000,
+    "lead_ms": 1500,
+    "tail_ms": 1500,
+    "fade_in_ms": 1500,
+    "fade_out_ms": 1500,
+    "background_lufs": -31,
+    "short_music": "repeat decoded music; trim to final timeline",
+    "voice": "retain complete confirmed text; reject excessive duration, no speech truncation",
+    "solo": "continuous mixed MP3 and compiled resting-pose-padded action",
+    "pair": "shared continuous role timeline, background only on main device"
+  },
+  "coverage": [
+    "no TTS before explicit confirmation",
+    "edited text and revision conflicts",
+    "HTTP account isolation and confirmation idempotency",
+    "draft survives restart",
+    "short music repetition and fade envelope RMS checks",
+    "overlong actual audio rejected before truncation",
+    "solo mixed pack and SN-scoped assets",
+    "pair role tracks and opposing-voice isolation",
+    "mixed public pack publication and original text revision comparison"
+  ],
+  "limitations": [
+    "No physical robot or Android UI playback test performed",
+    "Pair music uses continuous role timeline; old non-timeline fallback remains dry voice",
+    "Tests use cached fixture speech/fake providers; no production LLM/TTS request triggered"
+  ],
+  "production": {
+    "release_id": "studio-29895f905c4a1bb0",
+    "studio_service": "active",
+    "publisher_service": "active",
+    "health": "ok",
+    "web_login": 200,
+    "web_confirmation_and_music_controls": true,
+    "offline_mix_smoke": {
+      "music": [
+        "开心",
+        "忧伤",
+        "温暖",
+        "节日"
+      ],
+      "decoded_duration_seconds_each": 4.0,
+      "model_or_tts_calls": 0
+    }
+  }
+}

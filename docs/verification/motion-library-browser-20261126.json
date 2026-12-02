@@ -1,0 +1,25 @@
+{
+  "single_work": {
+    "desktop": "passed",
+    "mobile": "passed",
+    "import_style": "preserved",
+    "row_style": "saved",
+    "whole_track_generation": "ready",
+    "audio_edit_style": "preserved",
+    "motion_preview": "rendered",
+    "console_errors": [],
+    "work_id": "81751eee-f97e-41f1-b228-85d3a6981623"
+  },
+  "batch": {
+    "batch_apply": "explicit",
+    "per_item_override": "preserved_on_batch_prepare",
+    "prepared_strategies": [
+      "performance",
+      "alternating"
+    ],
+    "other_role_filter": "passed",
+    "pair_filter": "passed"
+  },
+  "layout": "desktop/mobile checked after fixing tag card wrapping; no clipping or horizontal overflow",
+  "hardware_test": "not performed"
+}

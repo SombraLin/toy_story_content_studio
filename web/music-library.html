@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>音乐库管理 · 玩具剧场</title>
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="music-library.css?v=20261130-1">
+ <script src="studio-shell.js?v=20261202-1" defer></script><script src="music-library.js?v=20261130-1" defer></script>
+<link rel="stylesheet" href="studio-shell.css?v=20261202-1"></head>
+<body>
+<header data-studio-shell><button id="logout" class="text-button" type="button" hidden>退出登录</button></header>
+
+<main class="ml-page">
+ <div class="ml-header">
+  <div>
+   <h1>APP 音乐库管理</h1>
+   <p class="micro">供 APP 端「音乐舞蹈」创作选择的公共音乐库，支持上传、试听、重命名和删除。</p>
+  </div>
+  <span id="trackCount" class="pill" hidden>0 首</span>
+ </div>
+
+ <section id="login" class="panel ml-login">
+  <form id="loginForm">
+   <label>平台访问码<input id="code" type="password" autocomplete="current-password" required minlength="16"></label>
+   <div class="release-actions"><button class="button primary" type="submit">进入音乐库</button></div>
+  </form>
+ </section>
+
+ <section id="workspace" hidden>
+  <div class="panel ml-upload-panel">
+   <h2>添加音乐</h2>
+   <div class="ml-upload-grid">
+    <label>选择音频文件（可多选）
+     <input id="files" type="file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" multiple>
+    </label>
+    <label>音乐名称（单文件时可自定义，留空默认取文件名）
+     <input id="title" type="text" maxlength="100" placeholder="例如：欢乐牛仔舞曲">
+    </label>
+   </div>
+   <div class="release-actions">
+    <button id="upload" class="button primary" type="button">上传到音乐库</button>
+    <button id="refresh" class="button secondary" type="button">刷新列表</button>
+   </div>
+   <p class="micro">支持 MP3 / WAV / M4A，单首不超过 5 分钟、64 MB。删除音乐仅从音乐库移除，不影响用户已生成的舞蹈作品。</p>
+  </div>
+
+  <div class="ml-toolbar">
+   <input id="search" class="search" type="search" placeholder="搜索音乐名称…">
+  </div>
+
+  <div id="tracks" class="ml-tracks"></div>
+ </section>
+
+ <p id="message" class="publication-status" role="status"></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>胡迪章节时间线</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:32px auto;padding:16px;background:#101827;color:#e2e8f0}audio{width:100%;position:sticky;top:8px}button{padding:8px;cursor:pointer}li{padding:12px;border-bottom:1px solid #334155;cursor:pointer}.active{background:#164e63}small{color:#94a3b8}pre{white-space:pre-wrap}</style>
+<h1 id="title"></h1><p id="status"></p><audio id="audio" controls src="chapter.mp3"></audio><p id="current">当前：待机</p><ol id="cues"></ol><details><summary>待校准对白</summary><pre id="pending"></pre></details>
+<script src="timeline.js"></script><script>
+const data=window.performanceData,audio=document.getElementById('audio');
+document.getElementById('title').textContent=data.chapter.title+' · 胡迪';
+document.getElementById('status').textContent=`已定位 ${data.cues.length} 句，待校准 ${data.pending.length} 句`+(data.motion?` · 动作 ${data.motion.actions.length} 段`:'');
+const nodes=data.cues.map(c=>{const li=document.createElement('li');li.textContent=`${(c.startMs/1000).toFixed(3)}–${(c.endMs/1000).toFixed(3)} 秒 · ${c.unitId} / ${c.lineId} · ${c.text}${c.needsReview?' [待复核]':''}`;li.onclick=()=>{audio.currentTime=c.startMs/1000;audio.play()};document.getElementById('cues').append(li);return li});
+function update(){const t=audio.currentTime*1000;let active=null;data.cues.forEach((c,i)=>{const yes=!audio.paused&&t>=c.startMs&&t<c.endMs;nodes[i].classList.toggle('active',yes);if(yes&&!c.needsReview)active=c});document.getElementById('current').textContent=active?'胡迪说话：'+active.text:'当前：待机';requestAnimationFrame(update)}update();
+document.getElementById('pending').textContent=data.pending.map(c=>`${c.unitId} / ${c.lineId} · ${c.text} (${c.reason})`).join('\n')||'无';
+</script></html>

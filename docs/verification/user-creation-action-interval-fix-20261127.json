@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-27",
+  "symptom": "Action exceeds its dialogue interval",
+  "production_failures": 2,
+  "roles": [
+    "woody"
+  ],
+  "cause": [
+    "MP3 reported duration includes about 48ms of padding compared with decoded PCM",
+    "Motion spans follow reported duration; starts quantize to a 50ms grid",
+    "Solo scene used shorter decoded PCM boundaries, causing valid action frames to overrun"
+  ],
+  "latest_overflow_ms": [
+    16,
+    54,
+    34,
+    74
+  ],
+  "fix": "50ms-aligned slots sized to max(decoded voice, expanded motion); preserve all original voice samples and action frames",
+  "local_cached_replay": {
+    "latest": {
+      "before": "failed with reported error",
+      "after_duration_ms": 36700,
+      "added_slot_padding_ms": 124
+    },
+    "previous": {
+      "before": "failed with reported error",
+      "after_duration_ms": 29750,
+      "added_slot_padding_ms": 86
+    }
+  },
+  "regression_tests": {
+    "tests": 12,
+    "result": "passed",
+    "log": "/tmp/toy-action-interval-tests.log"
+  },
+  "inference_calls_during_replay": 0,
+  "device_playback_test": false,
+  "long_scene_regression": {
+    "tests": 1,
+    "result": "passed"
+  },
+  "production": {
+    "release_id": "studio-382a25dea897c9a8",
+    "health": "ok",
+    "recovered_works": [
+      {
+        "revision": 5,
+        "duration_ms": 29750,
+        "status": "ready"
+      },
+      {
+        "revision": 3,
+        "duration_ms": 36700,
+        "status": "ready"
+      }
+    ],
+    "recovery_model_calls": 0,
+    "recovery_tts_calls": 0,
+    "files_readable_by_service_user": true
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "algorithm": "sway",
+    "algorithm_version": "1.0.0",
+    "bpm": 110.29,
+    "beat_confidence": 0.39,
+    "rhythm_fold": 2,
+    "amplitude_scale": 1.0,
+    "frames": 401,
+    "bytes": 23659,
+    "duration_ms": 57400,
+    "analysis_scope": "whole_track"
+  },
+  {
+    "algorithm": "alternating",
+    "algorithm_version": "1.0.0",
+    "bpm": 110.29,
+    "beat_confidence": 0.39,
+    "rhythm_fold": 1,
+    "amplitude_scale": 0.8972,
+    "frames": 628,
+    "bytes": 37052,
+    "duration_ms": 57400,
+    "analysis_scope": "whole_track"
+  },
+  {
+    "algorithm": "performance",
+    "algorithm_version": "1.0.0",
+    "bpm": 110.29,
+    "beat_confidence": 0.39,
+    "rhythm_fold": 1,
+    "amplitude_scale": 0.8972,
+    "frames": 598,
+    "bytes": 35282,
+    "duration_ms": 57400,
+    "analysis_scope": "whole_track"
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "creation_mode": "custom",
+      "performance_mode": "pair",
+      "main_role": "buzz",
+      "partner": "woody",
+      "title": "巴斯 VS 胡迪 · 巡逻争执",
+      "instructions": "两位角色争执。首组在前一句结束前约1.2秒插话；第二组两人同时开口。保留各自角色台词。",
+      "timing_mode": "sync_groups_v1",
+      "lines": [
+        {
+          "speaker_id": "buzz",
+          "text": "警长，按照我的星际巡逻方案，我们必须先检查桌子右边的那片区域。",
+          "emotion": "serious",
+          "audio_source": "tts",
+          "sync_group": 1,
+          "start_offset_ms": 0
+        },
+        {
+          "speaker_id": "woody",
+          "text": "等一下巴斯，右边是我的帽子，那里真的没有外星人！",
+          "emotion": "reluctantly",
+          "audio_source": "tts",
+          "sync_group": 1,
+          "start_offset_ms": 6168
+        },
+        {
+          "speaker_id": "buzz",
+          "text": "你先听我把话说完！",
+          "emotion": "excited",
+          "audio_source": "tts",
+          "sync_group": 2,
+          "start_offset_ms": 0
+        },
+        {
+          "speaker_id": "woody",
+          "text": "你先听我把话说完！",
+          "emotion": "excited",
+          "audio_source": "tts",
+          "sync_group": 2,
+          "start_offset_ms": 0
+        }
+      ]
+    },
+    {
+      "creation_mode": "custom",
+      "performance_mode": "pair",
+      "main_role": "woody",
+      "partner": "buzz",
+      "title": "胡迪 VS 巴斯 · 帽子争夺战",
+      "instructions": "两位角色争执。首组在前一句结束前约1.2秒插话；第二组两人同时开口。保留各自角色台词。",
+      "timing_mode": "sync_groups_v1",
+      "lines": [
+        {
+          "speaker_id": "woody",
+          "text": "巴斯，先把我的帽子还给我！那是牛仔警长的帽子，不是什么太空飞船。",
+          "emotion": "reluctantly",
+          "audio_source": "tts",
+          "sync_group": 1,
+          "start_offset_ms": 0
+        },
+        {
+          "speaker_id": "buzz",
+          "text": "警长，请保持冷静！这顶飞船的着陆舱刚刚把我的通讯器扣住了。",
+          "emotion": "serious",
+          "audio_source": "tts",
+          "sync_group": 1,
+          "start_offset_ms": 8328
+        },
+        {
+          "speaker_id": "woody",
+          "text": "你先听我把话说完！",
+          "emotion": "excited",
+          "audio_source": "tts",
+          "sync_group": 2,
+          "start_offset_ms": 0
+        },
+        {
+          "speaker_id": "buzz",
+          "text": "你先听我把话说完！",
+          "emotion": "excited",
+          "audio_source": "tts",
+          "sync_group": 2,
+          "start_offset_ms": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "source_content_id": "ab_c73c3e0fd87279a2161ddca13d20df35",
+  "audio_sha256": "917f59ff8fc568393e66b55cfaaad686ce5f6bd4e56e5954265df44a70cc1b91",
+  "duration_ms": 121400,
+  "bpm": 120.0,
+  "beat_confidence": 0.732,
+  "beat_count": 242,
+  "candidates": [
+    {
+      "variant": "A",
+      "work_id": "c0dc9e45-75f6-53d1-a517-e2ce3a4a4eb8",
+      "content_id": "ab_0d2fda209fef887205c19de4144da3f7",
+      "title": "Gravity_Unbound · A 基础踩拍",
+      "action": {
+        "duration_ms": 121400,
+        "frames": 1557,
+        "bytes": 91863,
+        "sha256": "ec26bbbe4077cc0ab1d097621c6f02b2a29d2bf49dc99fe0902ceb616f8a20a9",
+        "max_alignment_error_ms": 0
+      }
+    },
+    {
+      "variant": "B",
+      "work_id": "0ec01352-a388-5070-83ac-5d4cbc35a2b3",
+      "content_id": "ab_5fed5dafe9d3842413a13613b4d47ad0",
+      "title": "Gravity_Unbound · B 踩拍＋大动作",
+      "action": {
+        "duration_ms": 121400,
+        "frames": 1436,
+        "bytes": 84724,
+        "sha256": "25372cbd05a91ef85e1ee4b91fb050a2f8f706be11530575fe7325eeca08b88d",
+        "max_alignment_error_ms": 0
+      }
+    },
+    {
+      "variant": "C",
+      "work_id": "e921cdd2-daa7-5ede-8e0b-5dff2e094ee2",
+      "content_id": "ab_6a8a8dfb1202a0a23583057b71e02f3e",
+      "title": "Gravity_Unbound · C 分组编排",
+      "action": {
+        "duration_ms": 121400,
+        "frames": 1499,
+        "bytes": 88441,
+        "sha256": "74ef2a1a68dd126a6f91c2e94a28c8bde24c244d9ee0f59978e7d71ab4cb04d6",
+        "max_alignment_error_ms": 0
+      }
+    }
+  ],
+  "published": true,
+  "database_backup": "/var/lib/toy_story_content_studio/experiments/buzz-gravity-abc-20261126/before-publication-20261126-161214.sqlite3",
+  "release_id": "studio-a2096faf2e032b5f",
+  "integrity_checks": {
+    "previous_content_count": 18,
+    "all_previous_metadata_and_visibility_unchanged": true,
+    "new_test_contents": 3,
+    "app_free_catalog_contains_all_variants": true,
+    "audio_hashes_unchanged": true,
+    "action_protocol_checks": "passed",
+    "no_automatic_arm_amplitude_reduction": true,
+    "bpm": 120,
+    "sync_offset_ms": 0,
+    "candidates": [
+      {
+        "variant": "A",
+        "work_id": "c0dc9e45-75f6-53d1-a517-e2ce3a4a4eb8",
+        "content_id": "ab_0d2fda209fef887205c19de4144da3f7",
+        "title": "Gravity_Unbound · A 基础踩拍",
+        "action": {
+          "duration_ms": 121400,
+          "frames": 1557,
+          "bytes": 91863,
+          "sha256": "ec26bbbe4077cc0ab1d097621c6f02b2a29d2bf49dc99fe0902ceb616f8a20a9",
+          "max_alignment_error_ms": 0
+        }
+      },
+      {
+        "variant": "B",
+        "work_id": "0ec01352-a388-5070-83ac-5d4cbc35a2b3",
+        "content_id": "ab_5fed5dafe9d3842413a13613b4d47ad0",
+        "title": "Gravity_Unbound · B 踩拍＋大动作",
+        "action": {
+          "duration_ms": 121400,
+          "frames": 1436,
+          "bytes": 84724,
+          "sha256": "25372cbd05a91ef85e1ee4b91fb050a2f8f706be11530575fe7325eeca08b88d",
+          "max_alignment_error_ms": 0
+        }
+      },
+      {
+        "variant": "C",
+        "work_id": "e921cdd2-daa7-5ede-8e0b-5dff2e094ee2",
+        "content_id": "ab_6a8a8dfb1202a0a23583057b71e02f3e",
+        "title": "Gravity_Unbound · C 分组编排",
+        "action": {
+          "duration_ms": 121400,
+          "frames": 1499,
+          "bytes": 88441,
+          "sha256": "74ef2a1a68dd126a6f91c2e94a28c8bde24c244d9ee0f59978e7d71ab4cb04d6",
+          "max_alignment_error_ms": 0
+        }
+      }
+    ]
+  },
+  "browser_checks": {
+    "published_variants": 3,
+    "original_and_three_variants_visible": true,
+    "audio_hashes_match": true,
+    "saved_styles_retained": true,
+    "buzz_preview_stand_correct": true,
+    "style_options": [
+      "轻微",
+      "自然",
+      "剧烈",
+      "A 基础踩拍",
+      "B 踩拍＋大动作",
+      "C 分组编排"
+    ],
+    "console_errors": []
+  },
+  "physical_playback": "pending user App playback",
+  "engine_tests": "10 passed",
+  "browser_local": "all three generated, previewed, published; mobile layout passed",
+  "full_unit_tests": {
+    "count": 260,
+    "result": "passed",
+    "duration_seconds": 313.471
+  }
+}

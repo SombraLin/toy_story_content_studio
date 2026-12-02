@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "entries": [{
+    "creation_mode": "custom",
+    "performance_mode": "pair",
+    "main_role": "buzz",
+    "partner": "woody",
+    "title": "谁先听谁说",
+    "instructions": "巴斯和胡迪为巡逻路线争论。前两句由胡迪在巴斯开口1800毫秒后插话，后两句同时开口。保留各自台词，不把两人声音合到同一设备。",
+    "timing_mode": "sync_groups_v1",
+    "lines": [
+      {"speaker_id":"buzz","text":"警长，按照我的星际巡逻方案，我们必须先检查桌子右边的那片区域。","emotion":"serious","audio_source":"tts","sync_group":1,"start_offset_ms":0},
+      {"speaker_id":"woody","text":"等一下巴斯，右边是我的帽子，那里真的没有外星人！","emotion":"reluctantly","audio_source":"tts","sync_group":1,"start_offset_ms":1800},
+      {"speaker_id":"buzz","text":"你先听我把话说完！","emotion":"excited","audio_source":"tts","sync_group":2,"start_offset_ms":0},
+      {"speaker_id":"woody","text":"你先听我把话说完！","emotion":"excited","audio_source":"tts","sync_group":2,"start_offset_ms":0}
+    ]
+  }]
+}

@@ -1,0 +1,63 @@
+{
+  "source_content_id": "ab_c73c3e0fd87279a2161ddca13d20df35",
+  "work_id": "c7bf8efd-59ef-5411-9675-6fe92c470c53",
+  "content_id": "ab_9a65278719d18ca5a17f594b4e155da2",
+  "title": "Gravity_Unbound · D 蓄势与重音编排",
+  "audio_sha256": "917f59ff8fc568393e66b55cfaaad686ce5f6bd4e56e5954265df44a70cc1b91",
+  "action": {
+    "duration_ms": 121400,
+    "frames": 316,
+    "bytes": 18644,
+    "sha256": "f7cdc7f7b1bddc640104e0ed57c9c887facc5b875b17c336c9f363fd18103d5d",
+    "max_alignment_error_ms": 0
+  },
+  "impact_times_ms": [
+    16100,
+    32100,
+    48900,
+    96100,
+    107600
+  ],
+  "arrangement_origin": "reviewed_audio:gravity-unbound-confirmed-20261126",
+  "rest_duration_ms": 37000,
+  "accompaniment_duration_ms": 36000,
+  "warnings": [],
+  "published": true,
+  "database_backup": "/var/lib/toy_story_content_studio/experiments/gravity-arrangement-d-20261126/before-publication-20261126-165823.sqlite3",
+  "release_id": "studio-34f31a10d656ddd9",
+  "production_integrity": {
+    "prior_publication_count": 21,
+    "prior_metadata_and_visibility_unchanged": true,
+    "all_existing_resource_hashes": "passed",
+    "new_content_visible_in_app_catalog": true,
+    "new_action_protocol_checks": "passed",
+    "exact_five_impacts": [
+      16100,
+      32100,
+      48900,
+      96100,
+      107600
+    ],
+    "local_reductions": [],
+    "rest_ms": 37000,
+    "accompaniment_ms": 36000,
+    "audio_sha256": "917f59ff8fc568393e66b55cfaaad686ce5f6bd4e56e5954265df44a70cc1b91"
+  },
+  "production_browser": {
+    "original_ABC_and_D_visible": true,
+    "published_audio_and_action_hashes": "passed",
+    "saved_manual_marks_retained": true,
+    "manual_quiet_gain": 0.35,
+    "impact_and_quiet_curve_preview": "passed",
+    "mobile_overflow": false,
+    "console_errors": []
+  },
+  "full_regression": {
+    "count": 269,
+    "result": "passed",
+    "seconds": 322.446
+  },
+  "additional_reuse_and_late_hit_tests": "2 passed",
+  "focused_tests": "12 passed",
+  "physical_playback": "pending user App test"
+}

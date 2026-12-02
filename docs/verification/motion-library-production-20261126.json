@@ -1,0 +1,31 @@
+{
+  "release": "/opt/toy_story_content_studio/releases/studio-9d7a7460a894dc97",
+  "live_catalog": "passed",
+  "production_generation": [
+    {
+      "algorithm": "sway",
+      "version": "1.0.0",
+      "frames": 401,
+      "duration_ms": 57400,
+      "sha256": "b4c4a8190996ad14b005fdb93db20946a14829bd75231a6d33958510faf4f277"
+    },
+    {
+      "algorithm": "alternating",
+      "version": "1.0.0",
+      "frames": 628,
+      "duration_ms": 57400,
+      "sha256": "6c0961a3edfd70e1225b2f061d958a878bf2cdd388f7d7b8352efbd35cae99e4"
+    },
+    {
+      "algorithm": "performance",
+      "version": "1.0.0",
+      "frames": 598,
+      "duration_ms": 57400,
+      "sha256": "52e33e8188c2d38205a7031252a41e95bcaf2bbf8135cff4165df25e50173527"
+    }
+  ],
+  "existing_published_contents_preserved": 5,
+  "existing_resource_hashes": "passed",
+  "regression_tests": 241,
+  "physical_playback": "not performed"
+}

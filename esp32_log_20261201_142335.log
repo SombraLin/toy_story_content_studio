@@ -1,0 +1,2336 @@
+# Robosen ESP32 Serial Log Export
+# Date: 2026-12-01 14:23:40
+# Total Lines: 2331
+# Filter: Level=全部日志, Include=
+
+[14:17:30.230] I (2185733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:31.213] I (2186733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:32.196] I (2187733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:33.178] I (2188733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:33.610] I (2189133) CLOUD: MSG type=heart ret_code=2000
+[14:17:34.262] I (2189733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:35.245] I (2190733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:36.228] I (2191733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:37.211] I (2192733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:38.194] I (2193733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:38.515] I (2194013) CLOUD: MSG type=heart ret_code=2000
+[14:17:39.277] I (2194733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:40.260] I (2195733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:41.243] I (2196733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:42.225] I (2197733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:43.208] I (2198733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:43.529] I (2199053) CLOUD: MSG type=heart ret_code=2000
+[14:17:44.181] I (2199733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:45.275] I (2200733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:46.258] I (2201733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:47.241] I (2202733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:48.224] I (2203733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:48.324] I (2203873) CLOUD: [TESTCASE] [NET] heartbeat_sent
+[14:17:48.424] I (2203873) CLOUD: Heartbeat payload: {"version":"V1.1.34","buildid":"0","suspend_enable":"on","suspend_time":180,"robot_list":[],"env":"product","wakeup_hi":"on","role":"","tts_speaker":0,"poweroff_time":10,"speed":100,"pitch":100,"spark_model":1,"doll_id":"MINI-WOODY","user_doll_name":"胡迪","wiFi_info":"robosen","volume":60,"chat_state":2,"play_status":2,"now_playing":{"source":"ximalaya","title":"冰雪奇缘｜迪士尼经典动画故事｜睡前故事","subtitle":"冰雪奇缘01 神奇的冰雪魔法","album_id":"71836213","track_id":"582453443","is_subscribed":false,"duration":453,"position":16}}
+[14:17:48.424] I (2203923) CLOUD: Heartbeat encrypted message len=833
+[14:17:48.745] I (2204293) CLOUD: MSG type=heart ret_code=2000
+[14:17:49.177] I (2204733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:50.270] I (2205733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:51.253] I (2206733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:52.236] I (2207733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:53.219] I (2208733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:53.219] I (2208753) XM_TOKEN: check reason=expiring login=1 time_valid=1 remaining=5940 threshold=300 force=0
+[14:17:53.540] I (2209053) CLOUD: MSG type=heart ret_code=2000
+[14:17:54.192] I (2209733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:55.275] I (2210733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:56.258] I (2211733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:57.241] I (2212733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:58.224] I (2213733) CORE_INTENT: Event received: notifications/time_tick
+[14:17:58.545] I (2214013) CLOUD: MSG type=heart ret_code=2000
+[14:17:59.198] I (2214733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:00.181] I (2215733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:01.275] I (2216733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:02.258] I (2217733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:03.240] I (2218733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:03.672] I (2219133) CLOUD: MSG type=heart ret_code=2000
+[14:18:04.214] I (2219733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:05.196] I (2220733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:06.180] I (2221733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:07.273] I (2222733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:08.255] I (2223733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:08.466] I (2224023) CLOUD: MSG type=heart ret_code=2000
+[14:18:09.228] I (2224733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:10.212] I (2225733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:11.194] I (2226733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:12.177] I (2227733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:13.271] I (2228733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:13.482] I (2229033) CLOUD: MSG type=heart ret_code=2000
+[14:18:14.244] I (2229733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:15.228] I (2230733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:16.211] I (2231733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:17.194] I (2232733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:18.178] I (2233733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:19.161] I (2234713) CLOUD: MSG type=heart ret_code=2000
+[14:18:19.261] I (2234733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:20.244] I (2235733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:21.227] I (2236733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:22.211] I (2237733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:23.194] I (2238733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:23.515] I (2239023) CLOUD: MSG type=heart ret_code=2000
+[14:18:24.278] I (2239733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:25.261] I (2240733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:26.245] I (2241733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:27.228] I (2242733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:28.211] I (2243733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:28.532] I (2244083) CLOUD: MSG type=heart ret_code=2000
+[14:18:29.184] I (2244733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:30.277] I (2245733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:31.260] I (2246733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:32.244] I (2247733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:33.227] I (2248733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:33.548] I (2249013) CLOUD: MSG type=heart ret_code=2000
+[14:18:34.200] I (2249733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:35.183] I (2250733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:36.276] I (2251733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:37.259] I (2252733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:38.242] I (2253733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:38.552] I (2254013) CLOUD: MSG type=heart ret_code=2000
+[14:18:39.204] I (2254733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:40.187] I (2255733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:41.280] I (2256733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:42.263] I (2257733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:43.246] I (2258733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:43.567] I (2259063) CLOUD: MSG type=heart ret_code=2000
+[14:18:44.220] I (2259733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:45.203] I (2260733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:46.185] I (2261733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:47.279] I (2262733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:48.261] I (2263733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:48.361] I (2263873) CLOUD: [TESTCASE] [NET] heartbeat_sent
+[14:18:48.462] I (2263873) CLOUD: Heartbeat payload: {"version":"V1.1.34","buildid":"0","suspend_enable":"on","suspend_time":180,"robot_list":[],"env":"product","wakeup_hi":"on","role":"","tts_speaker":0,"poweroff_time":10,"speed":100,"pitch":100,"spark_model":1,"doll_id":"MINI-WOODY","user_doll_name":"胡迪","wiFi_info":"robosen","volume":60,"chat_state":2,"play_status":2,"now_playing":{"source":"ximalaya","title":"冰雪奇缘｜迪士尼经典动画故事｜睡前故事","subtitle":"冰雪奇缘01 神奇的冰雪魔法","album_id":"71836213","track_id":"582453443","is_subscribed":false,"duration":453,"position":16}}
+[14:18:48.462] I (2263923) CLOUD: Heartbeat encrypted message len=833
+[14:18:48.562] I (2264073) CLOUD: MSG type=heart ret_code=2000
+[14:18:49.214] I (2264733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:50.198] I (2265733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:51.182] I (2266733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:52.275] I (2267733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:53.259] I (2268733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:53.259] I (2268753) XM_TOKEN: check reason=expiring login=1 time_valid=1 remaining=5880 threshold=300 force=0
+[14:18:53.469] I (2269013) CLOUD: MSG type=heart ret_code=2000
+[14:18:54.232] I (2269733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:55.216] I (2270733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:56.199] I (2271733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:57.182] I (2272733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:58.276] I (2273733) CORE_INTENT: Event received: notifications/time_tick
+[14:18:58.487] I (2274013) CLOUD: MSG type=heart ret_code=2000
+[14:18:59.249] I (2274733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:00.233] I (2275733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:01.216] I (2276733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:02.199] I (2277733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:03.182] I (2278733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:03.503] I (2279013) CLOUD: MSG type=heart ret_code=2000
+[14:19:04.266] I (2279733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:05.249] I (2280733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:06.232] I (2281733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:07.216] I (2282733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:08.199] I (2283733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:08.520] I (2284013) CLOUD: MSG type=heart ret_code=2000
+[14:19:09.272] I (2284733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:10.255] I (2285733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:11.239] I (2286733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:12.222] I (2287733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:13.206] I (2288733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:13.858] I (2289333) CLOUD: MSG type=heart ret_code=2000
+[14:19:14.179] I (2289733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:15.272] I (2290733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:16.256] I (2291733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:17.239] I (2292733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:18.222] I (2293733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:19.205] I (2294733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:19.306] I (2294833) CLOUD: MSG type=heart ret_code=2000
+[14:19:20.179] I (2295733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:21.273] I (2296733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:22.256] I (2297733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:23.240] I (2298733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:23.451] I (2298983) CLOUD: MSG type=heart ret_code=2000
+[14:19:24.213] I (2299733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:25.197] I (2300733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:26.180] I (2301733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:27.273] I (2302733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:28.256] I (2303733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:28.577] I (2304033) CLOUD: MSG type=heart ret_code=2000
+[14:19:29.230] I (2304733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:30.213] I (2305733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:31.196] I (2306733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:32.179] I (2307733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:33.273] I (2308733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:34.257] I (2309733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:34.578] I (2310033) CLOUD: MSG type=heart ret_code=2000
+[14:19:35.230] I (2310733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:36.214] I (2311733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:37.198] I (2312733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:38.182] I (2313733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:38.503] I (2314023) CLOUD: MSG type=heart ret_code=2000
+[14:19:39.266] I (2314733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:40.249] I (2315733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:41.232] I (2316733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:42.215] I (2317733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:43.199] I (2318733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:43.520] I (2319033) CLOUD: MSG type=heart ret_code=2000
+[14:19:44.273] I (2319733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:45.256] I (2320733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:46.240] I (2321733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:47.223] I (2322733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:48.206] I (2323733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:48.417] I (2323873) CLOUD: [TESTCASE] [NET] heartbeat_sent
+[14:19:48.417] I (2323873) CLOUD: Heartbeat payload: {"version":"V1.1.34","buildid":"0","suspend_enable":"on","suspend_time":180,"robot_list":[],"env":"product","wakeup_hi":"on","role":"","tts_speaker":0,"poweroff_time":10,"speed":100,"pitch":100,"spark_model":1,"doll_id":"MINI-WOODY","user_doll_name":"胡迪","wiFi_info":"robosen","volume":60,"chat_state":2,"play_status":2,"now_playing":{"source":"ximalaya","title":"冰雪奇缘｜迪士尼经典动画故事｜睡前故事","subtitle":"冰雪奇缘01 神奇的冰雪魔法","album_id":"71836213","track_id":"582453443","is_subscribed":false,"duration":453,"position":16}}
+[14:19:48.417] I (2323923) CLOUD: Heartbeat encrypted message len=833
+[14:19:48.628] I (2324103) CLOUD: MSG type=heart ret_code=2000
+[14:19:49.280] I (2324733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:50.263] I (2325733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:51.246] I (2326733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:52.229] I (2327733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:53.212] I (2328733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:53.212] I (2328753) XM_TOKEN: check reason=expiring login=1 time_valid=1 remaining=5820 threshold=300 force=0
+[14:19:53.533] I (2329033) CLOUD: MSG type=heart ret_code=2000
+[14:19:54.185] I (2329733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:55.278] I (2330733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:56.262] I (2331733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:57.245] I (2332733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:58.228] I (2333733) CORE_INTENT: Event received: notifications/time_tick
+[14:19:58.549] I (2334033) CLOUD: MSG type=heart ret_code=2000
+[14:19:59.201] I (2334733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:00.184] I (2335733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:01.278] I (2336733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:02.260] I (2337733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:03.243] I (2338733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:03.564] I (2339023) CLOUD: MSG type=heart ret_code=2000
+[14:20:04.216] I (2339733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:05.199] I (2340733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:06.182] I (2341733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:07.276] I (2342733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:08.039] I (2343523) INPUT_PROD: Raw button event: source=6 mapped_key=0 cmd=PRESSED
+[14:20:08.039] I (2343523) INPUT_PROD: Play key press captured, waiting for release or long-press
+[14:20:08.249] I (2343733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:08.460] I (2343973) INPUT_PROD: Raw button event: source=6 mapped_key=0 cmd=RELEASE
+[14:20:08.460] I (2343973) INPUT_PROD: Play key short-press confirmed on release, emit ID=0 VAL=1
+[14:20:08.460] I (2343973) INPUT_PROD: Input Event sent: ID=0, Val=1
+[14:20:08.460] I (2343973) CORE_INTENT: Event received: notifications/input
+[14:20:08.460] I (2343983) CORE_INTENT: Ticking BT: ximalaya_bt_root
+[14:20:08.460] I (2343983) BEHAVIOR_ENGINE: Executing Action: ximalaya_handle_play_btn
+[14:20:08.460] I (2343993) CORE_INTENT: BT Tick Result: 0
+[14:20:08.561] I (2344033) CLOUD: MSG type=heart ret_code=2000
+[14:20:08.866] I (2344343) APP_XIMALAYA: Play key single click: resume Ximalaya playback
+[14:20:08.866] I (2344343) APP_XIMALAYA: [XM_MOTION] request type=RESUME old=4 new=3 gen=30
+[14:20:08.866] I (2344343) AUDIO_ELEMENT: [http] AEL_MSG_CMD_RESUME,state:4
+[14:20:08.866] I (2344353) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:4
+[14:20:08.866] I (2344353) MP3_DECODER: MP3 opened
+[14:20:08.866] I (2344353) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:4
+[14:20:08.866] I (2344353) CLOUD: Sent transfer frame main=0x02 sub=0x0C len=274
+[14:20:08.866] I (2344363) APP_XIMALAYA: [RADIO_INFO] Updated radio_info in PSRAM: keyword="", album="冰雪奇缘｜迪士尼经典动画故事｜睡前故事", track="冰雪奇缘01 神奇的冰雪魔法", album_id=71836213, track_id=582453443
+[14:20:08.866] I (2344363) CLOUD_CTRL: Business response: seq=4 bytes=135 chunks=1
+[14:20:08.866] I (2344383) NOW_PLAYING: Updated: source=ximalaya title="冰雪奇缘｜迪士尼经典动画故事｜睡前故事" subtitle="冰雪奇缘01 神奇的冰雪魔法" album_id=71836213 track_id=582453443
+[14:20:08.967] I (2344403) XM_RANDOM_ACT: Submitted random action: doll=MINI-WOODY profile=MINI-WOODY id=105 frames=4 duration=2200 ms
+[14:20:08.967] I (2344423) APP_XIMALAYA: [XM_MOTION] play_random type=RESUME doll_id=MINI-WOODY action_id=105 gen=30 duration=2200
+[14:20:08.967] I (2344433) APP_XIMALAYA: [XM_RANDOM] next action scheduled in 17200 ms gen=30
+[14:20:08.967] I (2344403) ACTION_PLAYER: Starting stream playback, 4 frames
+[14:20:08.967] I (2344443) CLOUD: Sending heartbeat for now-playing state change
+[14:20:08.967] I (2344443) ACTION_PLAYER: Stream base pose: [70, 70, 40, 80, 0]
+[14:20:08.967] I (2344453) ACTION_PLAYER: Sending action frame 1/4 (flag=0, steps=10)
+[14:20:08.967] I (2344463) MCU_COMM: Sending action frame (flag=0):
+[14:20:08.967] I (2344463) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:20:08.967] I (2344473) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:08.967] I (2344483) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:08.967] I (2344483) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 00
+[14:20:08.967] I (2344493) MCU_COMM: 45
+[14:20:09.067] I (2344473) CLOUD: Sent transfer frame main=0x02 sub=0x0C len=274
+[14:20:09.067] I (2344543) esp-x509-crt-bundle: Certificate validated
+[14:20:09.068] I (2344563) CLOUD: MSG type=heart ret_code=2000
+[14:20:09.068] I (2344563) CLOUD_CTRL: Business response: seq=4 bytes=135 chunks=1
+[14:20:09.168] I (2344623) CLOUD: Sending heartbeat for now-playing state change
+[14:20:09.268] I (2344733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:09.268] I (2344783) CLOUD: MSG type=heart ret_code=2000
+[14:20:09.268] I (2344393) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:20:09.368] I (2344833) XY_HTTP: XmIotHttp---> GET /ximalayaos-openapi-xm/hub/record/batch_records
+[14:20:09.369] I (2344843) AUDIO_PLAYER: Music info: sample_rates=44100, bits=16, ch=2
+[14:20:09.369] I (2344853) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_PAUSE
+[14:20:09.369] I (2344853) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:4
+[14:20:09.369] I (2344853) AUDIO_PLAYER: I2S clock set to native rate 44100Hz/16bit/2ch
+[14:20:09.369] I (2344853) AUDIO_PLAYER: Event: cmd=9, data=0x0, src_type=131072
+[14:20:09.369] I (2344883) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:20:09.369] I (2344903) AUDIO_PLAYER: Event: cmd=10, data=0x0, src_type=131072
+[14:20:09.469] I (2344933) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:20:09.469] I (2344953) AUDIO_PLAYER: Event: cmd=8, data=0xd, src_type=131072
+[14:20:09.469] I (2344963) ACTION_PLAYER: Sending action frame 2/4 (flag=1, steps=8)
+[14:20:09.469] I (2344963) MCU_COMM: Sending action frame (flag=1):
+[14:20:09.469] I (2344963) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 44 44 35 32 00
+[14:20:09.469] I (2344963) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:09.469] I (2344973) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:09.469] I (2344973) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 08 02 fc fc 01
+[14:20:09.469] I (2344983) MCU_COMM: 31
+[14:20:09.469] I (2344993) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:20:09.469] I (2345013) MCU_COMM: RX from GD32 (7 bytes):
+[14:20:09.469] I (2345013) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:20:09.469] I (2345013) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:20:09.901] I (2345413) MCU_COMM: RX from GD32 (7 bytes):
+[14:20:09.901] I (2345413) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:20:09.901] I (2345413) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:20:10.101] I (2345563) ACTION_PLAYER: Sending action frame 3/4 (flag=1, steps=8)
+[14:20:10.101] I (2345563) MCU_COMM: Sending action frame (flag=1):
+[14:20:10.101] I (2345563) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 45 45 1b 6e 00
+[14:20:10.101] I (2345563) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:10.101] I (2345573) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:10.101] I (2345573) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 08 02 fc fc 01
+[14:20:10.101] I (2345583) MCU_COMM: 55
+[14:20:10.202] I (2345733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:10.523] I (2346003) MCU_COMM: RX from GD32 (7 bytes):
+[14:20:10.523] I (2346003) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:20:10.523] I (2346003) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:20:10.623] I (2346163) ACTION_PLAYER: Sending action frame 4/4 (flag=2, steps=10)
+[14:20:10.623] I (2346163) MCU_COMM: Sending action frame (flag=2):
+[14:20:10.623] I (2346163) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:20:10.624] I (2346163) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:10.724] I (2346173) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:10.724] I (2346173) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 02
+[14:20:10.724] I (2346183) MCU_COMM: 47
+[14:20:11.155] I (2346703) MCU_COMM: RX from GD32 (7 bytes):
+[14:20:11.156] I (2346703) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:20:11.256] I (2346703) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:20:11.256] I (2346733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:11.256] I (2346773) INPUT_PROD: Raw button event: source=6 mapped_key=0 cmd=PRESSED
+[14:20:11.256] I (2346773) INPUT_PROD: Play key press captured, waiting for release or long-press
+[14:20:11.466] I (2346923) INPUT_PROD: Raw button event: source=6 mapped_key=0 cmd=RELEASE
+[14:20:11.466] I (2346923) INPUT_PROD: Play key short-press confirmed on release, emit ID=0 VAL=1
+[14:20:11.467] I (2346923) INPUT_PROD: Input Event sent: ID=0, Val=1
+[14:20:11.467] I (2346923) CORE_INTENT: Event received: notifications/input
+[14:20:11.467] I (2346933) CORE_INTENT: Ticking BT: ximalaya_bt_root
+[14:20:11.467] I (2346933) BEHAVIOR_ENGINE: Executing Action: ximalaya_handle_play_btn
+[14:20:11.467] I (2346943) CORE_INTENT: BT Tick Result: 0
+[14:20:11.788] I (2347293) APP_XIMALAYA: Play key single click: pause Ximalaya playback
+[14:20:11.788] I (2347293) APP_XIMALAYA: [XM_MOTION] request type=PAUSE old=3 new=4 gen=31
+[14:20:11.788] I (2347303) CLOUD: Sent transfer frame main=0x02 sub=0x0C len=276
+[14:20:11.788] I (2347303) CLOUD_CTRL: Business response: seq=4 bytes=134 chunks=1
+[14:20:11.788] I (2347313) XM_RANDOM_ACT: Submitted random action: doll=MINI-WOODY profile=MINI-WOODY id=104 frames=4 duration=2300 ms
+[14:20:11.788] I (2347313) ACTION_PLAYER: Starting stream playback, 4 frames
+[14:20:11.788] I (2347313) APP_XIMALAYA: [XM_MOTION] play_random type=PAUSE doll_id=MINI-WOODY action_id=104 gen=31 duration=2300
+[14:20:11.788] I (2347323) ACTION_PLAYER: Stream base pose: [70, 70, 40, 80, 0]
+[14:20:11.888] I (2347333) ACTION_PLAYER: Sending action frame 1/4 (flag=0, steps=10)
+[14:20:11.888] I (2347343) MCU_COMM: Sending action frame (flag=0):
+[14:20:11.888] I (2347353) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:20:11.888] I (2347353) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:11.888] I (2347363) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:11.888] I (2347363) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 00
+[14:20:11.888] I (2347373) MCU_COMM: 45
+[14:20:11.888] I (2347393) CLOUD: Sending heartbeat for now-playing state change
+[14:20:11.888] I (2347433) AUDIO_ELEMENT: [http] AEL_MSG_CMD_PAUSE
+[14:20:11.888] I (2347443) AUDIO_PLAYER: Event: cmd=8, data=0xd, src_type=131072
+[14:20:11.989] I (2347453) MP3_DECODER: Closed
+[14:20:11.989] I (2347453) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_PAUSE
+[14:20:11.989] I (2347463) AUDIO_PLAYER: Event: cmd=8, data=0xd, src_type=131072
+[14:20:11.989] I (2347463) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_PAUSE
+[14:20:11.989] I (2347463) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=71836213 track_id=582453443 offset=19 duration=453
+[14:20:11.989] I (2347483) AUDIO_PLAYER: Event: cmd=8, data=0xd, src_type=131072
+[14:20:11.989] I (2347533) CLOUD: MSG type=heart ret_code=2000
+[14:20:12.200] I (2347733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:12.300] I (2347843) ACTION_PLAYER: Sending action frame 2/4 (flag=1, steps=9)
+[14:20:12.300] I (2347843) MCU_COMM: Sending action frame (flag=1):
+[14:20:12.300] I (2347843) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 44 44 20 64 00
+[14:20:12.400] I (2347843) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:12.400] I (2347853) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:12.400] I (2347853) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 09 02 fc fc 01
+[14:20:12.400] I (2347863) MCU_COMM: 4f
+[14:20:12.400] I (2347903) MCU_COMM: RX from GD32 (7 bytes):
+[14:20:12.400] I (2347903) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:20:12.400] I (2347903) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:20:12.832] I (2348343) MCU_COMM: RX from GD32 (7 bytes):
+[14:20:12.832] I (2348343) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:20:12.832] I (2348343) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:20:13.032] I (2348493) ACTION_PLAYER: Sending action frame 3/4 (flag=1, steps=9)
+[14:20:13.032] I (2348493) MCU_COMM: Sending action frame (flag=1):
+[14:20:13.033] I (2348493) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 45 45 30 3c 00
+[14:20:13.033] I (2348493) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:13.033] I (2348503) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:13.033] I (2348503) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 09 02 fc fc 01
+[14:20:13.033] I (2348513) MCU_COMM: 39
+[14:20:13.243] I (2348733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:13.454] I (2348993) MCU_COMM: RX from GD32 (7 bytes):
+[14:20:13.454] I (2348993) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:20:13.454] I (2348993) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:20:13.554] I (2349043) CLOUD: MSG type=heart ret_code=2000
+[14:20:13.655] I (2349143) ACTION_PLAYER: Sending action frame 4/4 (flag=2, steps=10)
+[14:20:13.655] I (2349143) MCU_COMM: Sending action frame (flag=2):
+[14:20:13.655] I (2349143) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:20:13.655] I (2349143) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:13.655] I (2349153) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:20:13.655] I (2349153) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 02
+[14:20:13.655] I (2349163) MCU_COMM: 47
+[14:20:14.197] I (2349683) MCU_COMM: RX from GD32 (7 bytes):
+[14:20:14.197] I (2349683) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:20:14.197] I (2349683) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:20:14.197] I (2349733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:15.179] I (2350733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:16.273] I (2351733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:17.256] I (2352733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:18.239] I (2353733) CORE_INTENT: Event received: notifications/time_tick
+[14:20:18.560] I (2354023) CLOUD: MSG type=heart ret_code=2000
+[14:20:18.991] ESP-ROM:esp32s3-20210327
+[14:20:18.991] Build:Mar 27 2021
+[14:20:18.991] rst:0x15 (USB_UART_CHIP_RESET),boot:0x0 (DOWNLOAD(USB/UART0))
+[14:20:18.991] Saved PC:0x4037af16
+[14:20:18.991] waiting for download
+[14:21:08.621] �OHAI��       ���! ��!�  ��  ��  ��  ��  ��! ��� �  ��  ���! ��!�  �  �  ��  8  � @8  ��! ��! �  �  �� ��!@�����!���������!������!���������!������!���������!������!���������!���! ��! �  �� ��� ���w���! �  ��  �� ����=B��! �  ��  �� ����=��� �  �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� �� ��� ���  �� ��� ��� ��� ��� ��� ��� ��� �����-���! �  �� ��� ��� ���  �� ��� ���  �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� �� ��� ��� ����)���! �  �� ��� ��� ��� ��� ��� �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� �� ��� �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ����)���! � �� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ��� ���  �� ��� ��� ��� ��� ��� �� ��� ��� ��� ��� �� ��� ��� ��� ��� ���  �� ���k����  �ESP-ROM:esp32s3-20210327
+[14:21:08.630] Build:Mar 27 2021
+[14:21:08.630] rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+[14:21:08.630] Saved PC:0x40378d55
+[14:21:08.630] SPIWP:0xee
+[14:21:08.630] mode:DIO, clock div:1
+[14:21:08.630] load:0x3fce2810,len:0x1788
+[14:21:08.630] load:0x403c8700,len:0x4
+[14:21:08.630] load:0x403c8704,len:0xe7c
+[14:21:08.630] load:0x403cb700,len:0x2ee4
+[14:21:08.630] entry 0x403c8954
+[14:21:08.630] I (26) boot: ESP-IDF v5.4-dirty 2nd stage bootloader
+[14:21:08.630] I (27) boot: compile time Nov 30 2026 10:39:37
+[14:21:08.630] I (27) boot: Multicore bootloader
+[14:21:08.730] I (27) boot: chip revision: v0.2
+[14:21:08.730] I (30) boot: efuse block revision: v1.3
+[14:21:08.730] I (34) boot.esp32s3: Boot SPI Speed : 80MHz
+[14:21:08.730] I (37) boot.esp32s3: SPI Mode       : DIO
+[14:21:08.730] I (41) boot.esp32s3: SPI Flash Size : 16MB
+[14:21:08.730] I (45) boot: Enabling RNG early entropy source...
+[14:21:08.730] W (50) PWR_BOOT_GUARD: Boot power guard active: hold power key for 2000 ms
+[14:21:08.730] W (96) PWR_BOOT_GUARD: Boot power guard failed at 40 ms (released for 60 ms), powering off
+[14:21:10.817] ESP-ROM:esp32s3-20210327
+[14:21:10.817] Build:Mar 27 2021
+[14:21:10.817] rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+[14:21:10.817] SPIWP:0xee
+[14:21:10.817] mode:DIO, clock div:1
+[14:21:10.817] load:0x3fce2810,len:0x1788
+[14:21:10.817] load:0x403c8700,len:0x4
+[14:21:10.817] load:0x403c8704,len:0xe7c
+[14:21:10.817] load:0x403cb700,len:0x2ee4
+[14:21:10.817] entry 0x403c8954
+[14:21:10.817] I (27) boot: ESP-IDF v5.4-dirty 2nd stage bootloader
+[14:21:10.817] I (27) boot: compile time Nov 30 2026 10:39:37
+[14:21:10.817] I (27) boot: Multicore bootloader
+[14:21:10.817] I (27) boot: chip revision: v0.2
+[14:21:10.818] I (30) boot: efuse block revision: v1.3
+[14:21:10.818] I (34) boot.esp32s3: Boot SPI Speed : 80MHz
+[14:21:10.818] I (38) boot.esp32s3: SPI Mode       : DIO
+[14:21:10.818] I (41) boot.esp32s3: SPI Flash Size : 16MB
+[14:21:10.818] I (45) boot: Enabling RNG early entropy source...
+[14:21:10.818] W (50) PWR_BOOT_GUARD: Boot power guard active: hold power key for 2000 ms
+[14:21:12.904] W (2056) PWR_BOOT_GUARD: Boot power guard passed (2000 ms), continue boot
+[14:21:12.904] I (2062) boot: Partition Table:
+[14:21:12.904] I (2062) boot: ## Label            Usage          Type ST Offset   Length
+[14:21:12.904] I (2062) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+[14:21:12.904] I (2068) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+[14:21:12.904] I (2074) boot:  2 otadata          OTA data         01 00 00010000 00002000
+[14:21:12.904] I (2081) boot:  3 app0             OTA app          00 10 00020000 00200000
+[14:21:12.904] I (2088) boot:  4 app1             OTA app          00 11 00220000 00200000
+[14:21:12.904] I (2094) boot:  5 app2             OTA app          00 12 00420000 00200000
+[14:21:12.904] I (2101) boot:  6 resource         Unknown data     01 82 00620000 00100000
+[14:21:12.904] I (2108) boot:  7 storage          Unknown data     01 81 00720000 00800000
+[14:21:12.904] I (2114) boot: End of partition table
+[14:21:12.904] I (2118) boot: No factory image, trying OTA 0
+[14:21:12.904] I (2122) esp_image: segment 0: paddr=00020020 vaddr=3c150020 size=59fc8h (368584) map
+[14:21:13.004] I (2194) esp_image: segment 1: paddr=00079ff0 vaddr=3fc9b700 size=06028h ( 24616) load
+[14:21:13.004] I (2200) esp_image: segment 2: paddr=00080020 vaddr=42000020 size=144898h (1329304) map
+[14:21:13.215] I (2434) esp_image: segment 3: paddr=001c48c0 vaddr=3fca1728 size=011ach (  4524) load
+[14:21:13.215] I (2436) esp_image: segment 4: paddr=001c5a74 vaddr=40374000 size=1760ch ( 95756) load
+[14:21:13.316] I (2459) esp_image: segment 5: paddr=001dd088 vaddr=600fe100 size=0001ch (    28) load
+[14:21:13.316] I (2469) boot: Loaded app from partition at offset 0x20000
+[14:21:13.316] I (2473) boot: Set actual ota_seq=1 in otadata[0]
+[14:21:13.316] I (2473) boot: Disabling RNG early entropy source...
+[14:21:13.316] I (2484) octal_psram: vendor id    : 0x0d (AP)
+[14:21:13.316] I (2484) octal_psram: dev id       : 0x02 (generation 3)
+[14:21:13.316] I (2484) octal_psram: density      : 0x03 (64 Mbit)
+[14:21:13.316] I (2486) octal_psram: good-die     : 0x01 (Pass)
+[14:21:13.316] I (2491) octal_psram: Latency      : 0x01 (Fixed)
+[14:21:13.316] I (2495) octal_psram: VCC          : 0x01 (3V)
+[14:21:13.316] I (2499) octal_psram: SRF          : 0x01 (Fast Refresh)
+[14:21:13.316] I (2504) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+[14:21:13.316] I (2509) octal_psram: BurstLen     : 0x01 (32 Byte)
+[14:21:13.316] I (2514) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+[14:21:13.316] I (2519) octal_psram: DriveStrength: 0x00 (1/1)
+[14:21:13.316] I (2524) MSPI Timing: PSRAM timing tuning index: 5
+[14:21:13.316] I (2528) esp_psram: Found 8MB PSRAM device
+[14:21:13.316] I (2532) esp_psram: Speed: 80MHz
+[14:21:13.316] I (2535) cpu_start: Multicore app
+[14:21:13.748] I (2961) esp_psram: SPI SRAM memory test OK
+[14:21:13.748] I (2970) cpu_start: Pro cpu start user code
+[14:21:13.748] I (2970) cpu_start: cpu freq: 240000000 Hz
+[14:21:13.748] I (2970) app_init: Application information:
+[14:21:13.748] I (2971) app_init: Project name:     robosen_app
+[14:21:13.748] I (2975) app_init: App version:      1.1.34
+[14:21:13.748] I (2979) app_init: Compile time:     Nov 30 2026 10:38:18
+[14:21:13.748] I (2984) app_init: ELF file SHA256:  dee236642...
+[14:21:13.837] I (2988) app_init: ESP-IDF:          v5.4-dirty
+[14:21:13.837] I (2993) efuse_init: Min chip rev:     v0.0
+[14:21:13.837] I (2997) efuse_init: Max chip rev:     v0.99 
+[14:21:13.837] I (3001) efuse_init: Chip rev:         v0.2
+[14:21:13.837] I (3005) heap_init: Initializing. RAM available for dynamic allocation:
+[14:21:13.837] I (3011) heap_init: At 3FCAB1B8 len 0003E558 (249 KiB): RAM
+[14:21:13.837] I (3016) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+[14:21:13.837] I (3021) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+[14:21:13.837] I (3027) heap_init: At 600FE11C len 00001ECC (7 KiB): RTCRAM
+[14:21:13.837] I (3032) esp_psram: Adding pool of 8173K of PSRAM memory to heap allocator
+[14:21:13.837] I (3040) spi_flash: detected chip: generic
+[14:21:13.837] I (3043) spi_flash: flash io: dio
+[14:21:13.837] I (3046) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+[14:21:13.837] I (3052) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+[14:21:13.837] I (3059) coexist: coex firmware version: 49a8cdc
+[14:21:13.837] I (3063) coexist: coexist rom version e7ae62f
+[14:21:13.837] I (3068) main_task: Started on CPU0
+[14:21:13.837] I (3078) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+[14:21:13.937] I (3078) main_task: Calling app_main()
+[14:21:13.937] I (3078) LED_TOOLS: LED initialized on GPIO2 with LEDC (active_low=0)
+[14:21:13.937] I (3088) LED_TOOLS: Mode change: 0 -> 3
+[14:21:13.937] I (3108) MAIN: [TESTCASE] [PARTITION] loaded_offset=0x00020000
+[14:21:13.937] I (3108) MAIN: [TESTCASE] [SYS] app_start
+[14:21:13.937] I (3108) MAIN: === Robosen App (v1.1.34) Startup ===
+[14:21:13.937] I (3118) MAIN: [TESTCASE] [SYS] build_mode=offline
+[14:21:13.937] W (3118) MAIN: Build Mode: OFFLINE (BLE Only)
+[14:21:13.937] I (3128) MAIN: >> Phase 1: Platform Setup
+[14:21:13.937] I (3128) gpio: GPIO[4]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:13.937] I (3138) gpio: GPIO[5]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:13.937] I (3148) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:13.937] I (3148) gpio: GPIO[40]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:13.937] I (3158) AUDIO_THREAD: The esp_periph task allocate stack on internal memory
+[14:21:13.937] I (3168) gpio: GPIO[21]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:14.038] I (3188) SDCARD: Using 4-line SD mode,  base path=/sdcard
+[14:21:14.038] I (3188) gpio: GPIO[14]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:14.038] I (3188) gpio: GPIO[13]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:14.038] I (3198) gpio: GPIO[12]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:14.038] I (3208) gpio: GPIO[11]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:14.038] I (3218) gpio: GPIO[10]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:14.038] I (3228) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+[14:21:14.359] I (3558) gpio: GPIO[9]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:14.359] I (3558) SDCARD: CID name EASTC!
+[14:21:14.359] 
+[14:21:14.459] I (3678) MINIROBOT_BOARD: Initializing Power Control...
+[14:21:14.460] I (3678) gpio: GPIO[39]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+[14:21:14.460] I (3678) MINIROBOT_BOARD: Power Latch Enabled (GPIO 39 set HIGH)
+[14:21:14.460] I (3678) gpio: GPIO[40]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:14.460] I (3688) MINIROBOT_BOARD: Power Key Configured (GPIO 40 Input)
+[14:21:14.560] W (3698) i2c_bus_v2: I2C master handle is NULL, will create new one
+[14:21:14.560] I (3708) DRV8311: ES8311 in Slave mode
+[14:21:14.560] I (3718) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+[14:21:14.560] I (3718) DRV8311: CFG I2S: mode = 2, bits = 1, fmt = 0, samples = 2
+[14:21:14.560] I (3728) MINIROBOT_BOARD: Setting ES8311 MIC gain to 30dB...
+[14:21:14.560] I (3738) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:14.560] I (3738) MINIROBOT_BOARD: Configuring PA Speaker on GPIO 47...
+[14:21:14.560] I (3738) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+[14:21:14.560] I (3798) MINIROBOT_BOARD: MINIROBOT board initialized successfully
+[14:21:14.560] I (3798) MINIROBOT_BOARD: MINIROBOT board initialized successfully
+[14:21:14.560] I (3798) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:14.560] I (3808) pp: pp rom version: e7ae62f
+[14:21:14.661] I (3808) net80211: net80211 rom version: e7ae62f
+[14:21:14.661] I (3828) wifi_init: rx ba win: 6
+[14:21:14.661] I (3828) wifi_init: accept mbox: 6
+[14:21:14.661] I (3828) wifi_init: tcpip mbox: 32
+[14:21:14.661] I (3828) wifi_init: udp mbox: 6
+[14:21:14.661] I (3828) wifi_init: tcp mbox: 6
+[14:21:14.661] I (3828) wifi_init: tcp tx win: 5760
+[14:21:14.661] I (3828) wifi_init: tcp rx win: 5760
+[14:21:14.661] I (3838) wifi_init: tcp mss: 1440
+[14:21:14.661] I (3838) wifi_init: WiFi IRAM OP enabled
+[14:21:14.661] I (3838) wifi_init: WiFi RX IRAM OP enabled
+[14:21:14.661] W (3848) WIFI_MGR: Coexist preference API unavailable in current build; skip Wi-Fi preference tuning
+[14:21:14.661] I (3858) WIFI_MGR: Wi-Fi manager initialized
+[14:21:14.661] I (3858) SYS_INFO: Initializing system info...
+[14:21:14.661] I (3858) SYS_INFO: SN: MNWFCGD15V00CL (from NVS)
+[14:21:14.661] I (3868) SYS_INFO: WiFi MAC: E8:F6:0A:A6:83:84 (from efuse)
+[14:21:14.661] I (3868) SYS_INFO: BT MAC: E8:F6:0A:A6:83:86 (from efuse)
+[14:21:14.661] I (3878) SYS_INFO: FW Version: 1.1.34
+[14:21:14.762] I (3928) USB_MSC: Storage partition mounted at /mnt
+[14:21:14.762] I (3928) gpio: GPIO[4]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:14.762] I (3928) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:14.762] I (3938) FACTORY_DETECT: factory detect: enter_factory=0 usb_msc=0 (gpio=0 nvs_once=0 sn_empty=0 sn_invalid=0 file_marker=0 volume_hold=0 play_hold_reset=0 mode_hold_network=0)
+[14:21:14.762] I (3948) FACTORY_GATE: factory gate: normal boot path
+[14:21:14.762] I (3958) USB_MODE_SELECT: usb mode: select SERIAL/JTAG (default boot path)
+[14:21:14.762] I (3968) USB_MODE_SELECT: USB Serial/JTAG initialized
+[14:21:14.762] I (3968) USB_MSC: Storage already mounted at /mnt
+[14:21:14.762] I (3968) USB_MODE_SELECT: Storage mounted for local upgrade in SERIAL/JTAG mode
+[14:21:14.762] I (3978) SYSTEM_POWER: Power-key GPIO monitor started on GPIO 40 (diag alt GPIO 5)
+[14:21:14.762] I (3988) AUDIO_PLAYER: Initializing audio player...
+[14:21:14.762] W (3988) MINIROBOT_BOARD: Board already initialized
+[14:21:14.762] I (3998) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:14.762] 
+[14:21:14.862] I (3998) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:14.862] I (4018) AUDIO_PLAYER: Creating audio pipeline...
+[14:21:14.862] I (4018) AUDIO_PLAYER: Creating HTTP stream...
+[14:21:14.862] I (4018) AUDIO_PLAYER: Creating FATFS stream...
+[14:21:14.862] I (4018) AUDIO_PLAYER: Creating RAW stream...
+[14:21:14.862] I (4018) AUDIO_PLAYER: Creating MP3 decoder...
+[14:21:14.863] I (4028) MP3_DECODER: MP3 init
+[14:21:14.863] I (4028) AUDIO_PLAYER: Creating RAW OPUS decoder...
+[14:21:14.863] I (4038) AUDIO_PLAYER: Creating I2S stream...
+[14:21:14.863] E (4038) BOARD_PINS: i2s port 0 is set
+[14:21:14.863] I (4048) AUDIO_PLAYER: Creating Resample filter (target: 16000Hz)...
+[14:21:14.863] I (4048) AUDIO_PLAYER: listener attach result=ok (init)
+[14:21:14.863] I (4048) AUDIO_PLAYER: Audio player initialized successfully
+[14:21:14.863] I (4058) MCU_COMM: MCU comm initialized on UART1 (TX:42, RX:41)
+[14:21:14.863] I (4068) MCU_COMM: Sending MCU version query frame:
+[14:21:14.863] I (4068) MCU_COMM: ff ff 02 f5 f7
+[14:21:14.863] I (4068) MCU_COMM: MCU version query sent (cmd=0xF5), waiting response...
+[14:21:14.963] I (4178) MCU_COMM: RX version wait (10 bytes):
+[14:21:14.963] I (4178) MCU_COMM: ff ff 07 f5 31 2e 30 2e 39 f2
+[14:21:14.963] I (4178) MCU_COMM: Decoded RX frame: len=0x07 cmd=0xF5 total=10
+[14:21:14.963] I (4178) MCU_COMM: MCU version: 1.0.9
+[14:21:14.963] I (4178) MAIN: >> Phase 2: MCP Middleware
+[14:21:14.963] I (4188) MCP_REGISTRY: Registered Tool: playlist_add (in SPIRAM)
+[14:21:14.963] I (4188) MCP_REGISTRY: Registered Tool: playlist_clear (in SPIRAM)
+[14:21:14.963] I (4198) MCP_REGISTRY: Registered Tool: handle_play_btn (in SPIRAM)
+[14:21:15.051] I (4198) APP_AUDIO_PLAYER: App Audio Player Initialized with MCP Server
+[14:21:15.051] I (4208) APP_ALARM_PLAYER: Initializing alarm player component (UI only)
+[14:21:15.051] I (4218) MCP_REGISTRY: Registered Tool: get_free_mem (in SPIRAM)
+[14:21:15.051] I (4218) MCP_REGISTRY: Registered Tool: switch_app (in SPIRAM)
+[14:21:15.051] I (4228) MCP_REGISTRY: Registered Tool: set_idle_dnd (in SPIRAM)
+[14:21:15.051] I (4228) MCP_REGISTRY: Registered Tool: wifi (in SPIRAM)
+[14:21:15.051] I (4238) NET_TOOLS: Network tools registered
+[14:21:15.051] I (4238) MCP_REGISTRY: Registered Tool: reboot (in SPIRAM)
+[14:21:15.051] I (4248) MCP_REGISTRY: Registered Tool: enter_factory_test (in SPIRAM)
+[14:21:15.051] I (4248) MCP_REGISTRY: Registered Tool: play (in SPIRAM)
+[14:21:15.051] I (4258) MCP_REGISTRY: Registered Tool: pause (in SPIRAM)
+[14:21:15.051] I (4258) MCP_REGISTRY: Registered Tool: stop (in SPIRAM)
+[14:21:15.051] I (4268) MCP_REGISTRY: Registered Tool: volume (in SPIRAM)
+[14:21:15.051] I (4268) MCP_REGISTRY: Registered Tool: status (in SPIRAM)
+[14:21:15.051] I (4278) MCP_REGISTRY: Registered Tool: volume_cycle (in SPIRAM)
+[14:21:15.051] I (4278) MCP_REGISTRY: Registered Tool: led_control (in SPIRAM)
+[14:21:15.139] I (4288) MCP_REGISTRY: Registered Tool: get_led_status (in SPIRAM)
+[14:21:15.139] I (4298) MCP_REGISTRY: Registered Tool: get_device_info (in SPIRAM)
+[14:21:15.140] I (4298) MCP_REGISTRY: Registered Tool: set_sn (in SPIRAM)
+[14:21:15.140] I (4308) DEVINFO_TOOLS: Device info tools registered (2 active / 4 defined)
+[14:21:15.140] I (4308) MCP_REGISTRY: Registered Tool: servo_control (in SPIRAM)
+[14:21:15.140] I (4318) MCP_REGISTRY: Registered Tool: action_play (in SPIRAM)
+[14:21:15.140] I (4328) MCP_REGISTRY: Registered Tool: record_test (in SPIRAM)
+[14:21:15.140] I (4328) MCP_REGISTRY: Registered Tool: record_test_status (in SPIRAM)
+[14:21:15.140] I (4338) MCP_REGISTRY: Registered Tool: storage_list_files (in SPIRAM)
+[14:21:15.140] I (4338) XIMALAYA_TOOLS: Ximalaya tools disabled by config
+[14:21:15.140] I (4348) MAIN: >> Phase 3: Core Logic
+[14:21:15.140] I (4348) MP3_DECODER: MP3 init
+[14:21:15.140] I (4358) TONE_PLAYER: Creating Resample filter (target: 16000Hz)...
+[14:21:15.140] W (4358) I2S_STREAM_IDF5.x: I2S(2) already startup
+[14:21:15.140] I (4368) AUDIO_PIPELINE: link el->rb, el:0x3c1c77b0, tag:file, rb:0x3c1c7ef4
+[14:21:15.140] I (4368) AUDIO_PIPELINE: link el->rb, el:0x3c1c7940, tag:mp3, rb:0x3c1c9f3c
+[14:21:15.240] I (4378) AUDIO_PIPELINE: link el->rb, el:0x3c1c7ab4, tag:rsp, rb:0x3c1ca784
+[14:21:15.240] I (4428) BAT_MON: Battery monitor inited (gpio=1, unit=0, ch=0, low=3400mV, recover=3600mV)
+[14:21:15.240] I (4428) BAT_MON: Battery monitor task started
+[14:21:15.240] I (4428) MCU_COMM: Battery LED -> GREEN_ON_RED_OFF
+[14:21:15.240] I (4428) CTX_MGR: Created
+[14:21:15.240] I (4438) MCU_COMM: RX from GD32 (7 bytes):
+[14:21:15.240] I (4438) MCU_COMM: ff ff 04 02 4f 4b a0
+[14:21:15.240] I (4438) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x02 total=7
+[14:21:15.240] I (4448) CTX_MGR: Loaded from JSON
+[14:21:15.240] I (4448) CTX_MGR: Loaded context from file [/mnt/.context/main_config.json]
+[14:21:15.240] I (4458) MAIN: Restored volume: 60
+[14:21:15.240] I (4458) CORE_INTENT: [TESTCASE] [SDCARD] initial_status=0
+[14:21:15.240] I (4468) CORE_INTENT: Initial SD card status: 0 (not mounted)
+[14:21:15.240] I (4468) CORE_INTENT: Initial startup popup readiness: app=<null> ready=0
+[14:21:15.328] I (4478) CORE_INTENT: Core Intent Initialized (BT Engine)
+[14:21:15.329] I (4478) CORE_ALARM: Initializing Core Alarm checker with dual-layer JSON storage
+[14:21:15.329] I (4488) CORE_ALARM: Alarm store file /mnt/.context/alarms.json does not exist; starting with empty collection
+[14:21:15.329] I (4498) MCP_REGISTRY: Registered Tool: alarm_add (in SPIRAM)
+[14:21:15.329] I (4508) MCP_REGISTRY: Registered Tool: alarm_list (in SPIRAM)
+[14:21:15.329] I (4508) MCP_REGISTRY: Registered Tool: alarm_delete (in SPIRAM)
+[14:21:15.329] E (4518) MAIN: Rules file not found at /sdcard/system_behavior.json. No behavior rules loaded!
+[14:21:15.329] I (4528) TIMER_PROD: Timer Producer Started (Period: 1000ms)
+[14:21:15.329] I (4528) INPUT_PROD: Input Producer Initialized
+[14:21:15.329] I (4538) MAIN: [TESTCASE] [SDCARD] detected_doll_id=MINI-WOODY
+[14:21:15.329] I (4538) MAIN: Detected doll_id from SD card: MINI-WOODY
+[14:21:15.329] I (4548) CTX_MGR: Loaded from JSON
+[14:21:15.329] I (4548) MAIN: Synced dolls[] record (reason=doll_context_update)
+[14:21:15.329] I (4558) CORE_INTENT: [TESTCASE] [SDCARD] synced_status=1
+[14:21:15.329] I (4558) CORE_INTENT: SD card status synced from main: 1
+[14:21:15.329] I (4568) MAIN: >> Phase 4: Application Registration
+[14:21:15.429] I (4568) APP_MGR: Registered app: app_factory_test
+[14:21:15.429] I (4568) APP_MGR: Registered app: app_servo_tuning
+[14:21:15.429] I (4578) APP_MGR: Registered app: app_audio_player
+[14:21:15.429] I (4578) APP_MGR: Registered app: app_alarm_player
+[14:21:15.429] I (4588) APP_MGR: Registered app: network_config
+[14:21:15.429] I (4588) BLE_DRIVER: Init BLE Driver (Robosen Proto)...
+[14:21:15.429] I (4598) BLE_INIT: BT controller compile version [d752dea]
+[14:21:15.429] I (4598) BLE_INIT: Bluetooth MAC: e8:f6:0a:a6:83:86
+[14:21:15.429] I (4608) phy_init: phy_version 680,a6008b2,Jun  4 2024,16:41:10
+[14:21:15.429] I (4658) MAIN: >> Phase 5: System Start
+[14:21:15.429] I (4658) MCP_TX: MCP console transport initialized
+[14:21:15.429] I (4658) MCP_CONSOLE: Initializing MCP Console Adapter...
+[14:21:15.429] I (4658) MCP_CONSOLE: Registered console command: alarm_delete
+[14:21:15.429] I (4658) MCP_CONSOLE: Registered console command: alarm_list
+[14:21:15.518] I (4668) MCP_CONSOLE: Registered console command: alarm_add
+[14:21:15.518] I (4668) MCP_CONSOLE: Registered console command: storage_list_files
+[14:21:15.518] I (4678) MCP_CONSOLE: Registered console command: record_test_status
+[14:21:15.518] I (4688) MCP_CONSOLE: Registered console command: record_test
+[14:21:15.518] I (4688) MCP_CONSOLE: Registered console command: action_play
+[14:21:15.518] I (4698) MCP_CONSOLE: Registered console command: servo_control
+[14:21:15.518] I (4698) MCP_CONSOLE: Registered console command: set_sn
+[14:21:15.518] I (4708) MCP_CONSOLE: Registered console command: get_device_info
+[14:21:15.518] I (4708) MCP_CONSOLE: Registered console command: get_led_status
+[14:21:15.518] I (4718) MCP_CONSOLE: Registered console command: led_control
+[14:21:15.518] I (4728) MCP_CONSOLE: Registered console command: volume_cycle
+[14:21:15.518] I (4728) MCP_CONSOLE: Registered console command: status
+[14:21:15.518] I (4738) MCP_CONSOLE: Registered console command: volume
+[14:21:15.518] I (4738) MCP_CONSOLE: Registered console command: stop
+[14:21:15.518] I (4748) MCP_CONSOLE: Registered console command: pause
+[14:21:15.518] I (4748) MCP_CONSOLE: Registered console command: play
+[14:21:15.518] I (4758) MCP_CONSOLE: Registered console command: enter_factory_test
+[14:21:15.618] I (4758) MCP_CONSOLE: Registered console command: reboot
+[14:21:15.619] I (4768) MCP_CONSOLE: Registered console command: wifi
+[14:21:15.619] I (4768) MCP_CONSOLE: Registered console command: set_idle_dnd
+[14:21:15.619] I (4778) MCP_CONSOLE: Registered console command: switch_app
+[14:21:15.619] I (4778) MCP_CONSOLE: Registered console command: get_free_mem
+[14:21:15.619] I (4788) MCP_CONSOLE: Registered console command: playlist_clear
+[14:21:15.619] I (4788) MCP_CONSOLE: Registered console command: playlist_add
+[14:21:16.139] [5n
+[14:21:16.139] Type 'help' to get the list of commands.
+[14:21:16.139] Use UP/DOWN arrows to navigate through command history.
+[14:21:16.139] Press TAB when typing command name to auto-complete.
+[14:21:16.139] 
+[14:21:16.139] Your terminal application does not support escape sequences.
+[14:21:16.139] 
+[14:21:16.139] Line editing and history features are disabled.
+[14:21:16.139] 
+[14:21:16.139] On Windows, try using Putty instead.
+[14:21:16.139] mcp> I (5308) MCP_CONSOLE: [TESTCASE] [SYS] repl_started
+[14:21:16.139] I (5328) MCP_CONSOLE: Console REPL started.
+[14:21:16.140] E (5328) usb_serial_jtag: usb_serial_jtag_driver_install(165): Driver already installed
+[14:21:16.140] I (5348) MCP_USB: USB Serial/JTAG driver already installed
+[14:21:16.140] I (5348) MCP_USB: USB JTAG Config Task Started
+[14:21:16.140] I (5348) MCP_USB: USB Serial/JTAG Provisioning service registered
+[14:21:16.140] I (5358) MCP_ROUTER: Router Task Started (Optimized with QueueSet)
+[14:21:16.140] I (5358) APP_MGR: Starting with default app: network_config
+[14:21:16.140] I (5368) APP_MGR: [SW_TIMING] switch begin from=<none> to=network_config
+[14:21:16.140] I (5378) APP_MGR: [SW_TIMING] prepare_deinit done elapsed=10 ms
+[14:21:16.228] I (5378) APP_MGR: [SW_TIMING] global audio_player_stop done elapsed=0 ms
+[14:21:16.228] I (5388) APP_MGR: [SW_TIMING] global action_player_stop done elapsed=0 ms
+[14:21:16.228] I (5388) APP_MGR: [TESTCASE] [APP_MGR] initializing=network_config
+[14:21:16.228] I (5398) APP_MGR: Initializing: network_config
+[14:21:16.228] I (5408) APP_MGR: Func:app_manager_switch, Line:460, MEM Total:8313960 Bytes, Inter:76199 Bytes, Dram:76199 Bytes, Dram largest free:31744Bytes
+[14:21:16.228] 
+[14:21:16.228] I (5418) APP_NET_CFG: App Start
+[14:21:16.228] I (5418) APP_NET_CFG: Connect Task Started
+[14:21:16.228] I (5418) BLE_DRIVER: BLE device name set to: MNWF-00CL
+[14:21:16.228] I (5428) APP_NET_CFG: BLE advertising name: MNWF-00CL
+[14:21:16.229] I (5428) NimBLE: GAP procedure initiated: stop advertising.
+[14:21:16.229] 
+[14:21:16.229] I (5428) TONE_PLAYER: [TESTCASE] [AUDIO] play_prompt=net_config_start.mp3
+[14:21:16.229] I (5448) NimBLE: Failed to restore IRKs from store; status=8
+[14:21:16.229] 
+[14:21:16.229] I (5448) TONE_PLAYER: Playing: /resource/zh-CN/net_config_start.mp3
+[14:21:16.229] I (5458) NimBLE: GAP procedure initiated: advertise; 
+[14:21:16.229] I (5458) TONE_PLAYER: Tone I2S clock set to 16000Hz/16bit/1ch (main_audio_present=0)
+[14:21:16.229] I (5458) NimBLE: disc_mode=2
+[14:21:16.325] I (5468) NimBLE:  adv_channel_map=0 own_addr_type=0 adv_filter_policy=0 adv_itvl_min=0 adv_itvl_max=0
+[14:21:16.325] I (5468) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:16.325] I (5478) NimBLE: 
+[14:21:16.325] 
+[14:21:16.325] I (5488) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:16.325] 
+[14:21:16.325] I (5508) AUDIO_THREAD: The file task allocate stack on internal memory
+[14:21:16.325] I (5508) AUDIO_ELEMENT: [file-0x3c1c77b0] Element task created
+[14:21:16.325] I (5508) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:21:16.325] I (5518) AUDIO_ELEMENT: [mp3-0x3c1c7940] Element task created
+[14:21:16.326] I (5518) AUDIO_THREAD: The rsp task allocate stack on external memory
+[14:21:16.326] I (5528) AUDIO_ELEMENT: [rsp-0x3c1c7ab4] Element task created
+[14:21:16.326] I (5528) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:21:16.326] I (5538) AUDIO_ELEMENT: [i2s-0x3c1c7d70] Element task created
+[14:21:16.326] I (5538) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8294056 Bytes, Inter:57427 Bytes, Dram:57427 Bytes, Dram largest free:31744Bytes
+[14:21:16.326] 
+[14:21:16.326] I (5558) AUDIO_ELEMENT: [file] AEL_MSG_CMD_RESUME,state:1
+[14:21:16.326] I (5568) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:21:16.426] I (5568) MP3_DECODER: MP3 opened
+[14:21:16.426] I (5568) AUDIO_ELEMENT: [rsp] AEL_MSG_CMD_RESUME,state:1
+[14:21:16.426] I (5578) RSP_FILTER: sample rate of source data : 16000, channel of source data : 1, sample rate of destination data : 16000, channel of destination data : 1
+[14:21:16.426] I (5578) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:21:16.426] I (5588) AUDIO_PIPELINE: Pipeline started
+[14:21:16.426] I (5578) FATFS_STREAM: File size: 16994 byte, file position: 0
+[14:21:16.426] I (5608) CODEC_ELEMENT_HELPER: The element is 0x3c1c7940. The reserve data 2 is 0x0.
+[14:21:16.527] I (5678) DRV8311: Enter into es8311_mute(), mute = 0
+[14:21:16.527] 
+[14:21:16.527] I (5678) TONE_PLAYER: Tone fmt: 16000/16/1. Resampling to 16000Hz/1ch
+[14:21:18.283] W (7508) FATFS_STREAM: No more data, ret:0
+[14:21:18.283] I (7508) AUDIO_ELEMENT: IN-[file] AEL_IO_DONE,0
+[14:21:21.143] I (10318) AUDIO_ELEMENT: IN-[mp3] AEL_IO_DONE,-2
+[14:21:21.243] W (10428) APP_NET_CFG: Timed out waiting for net config start tone
+[14:21:21.243] I (10428) APP_NET_CFG: State -> ADVERTISING
+[14:21:21.243] I (10428) APP_MGR: [SW_TIMING] app init returned app=network_config ret=0 elapsed=5009 ms
+[14:21:21.243] I (10438) APP_MGR: [TESTCASE] [APP_MGR] now_running=network_config
+[14:21:21.243] I (10438) APP_MGR: Now running: network_config
+[14:21:21.243] I (10448) APP_MGR: [SW_TIMING] switch complete to=network_config total=5079 ms
+[14:21:21.243] I (10448) APP_MGR: Func:app_manager_switch, Line:486, MEM Total:8257668 Bytes, Inter:57427 Bytes, Dram:57427 Bytes, Dram largest free:31744Bytes
+[14:21:21.243] 
+[14:21:21.243] I (10458) CORE_INTENT: Event received: notifications/app_switch
+[14:21:21.243] I (10468) CORE_INTENT: App switched to: network_config, loading BT...
+[14:21:21.243] I (10468) CORE_INTENT: Attempting to load BT from: /sdcard/behavior_network_config.json
+[14:21:21.343] W (10488) CORE_INTENT: Failed to load /sdcard/behavior_network_config.json, using default BT
+[14:21:21.343] I (10498) CORE_INTENT: Using static default BT for network_config
+[14:21:21.343] I (10498) MAIN: Dispatch boot role event after default app start
+[14:21:21.343] I (10508) CORE_INTENT: Event received: notifications/system
+[14:21:21.343] I (10508) ACTION_PLAYER: Robot detected on boot, resetting posture silently...
+[14:21:21.343] I (10508) CORE_INTENT: Ticking BT: s_netcfg_bt_root
+[14:21:21.343] I (10518) ACTION_PLAYER: [TESTCASE] [POPUP] execute_insertion
+[14:21:21.343] I (10518) CORE_INTENT: BT Tick Result: 1
+[14:21:21.343] I (10528) ACTION_PLAYER: Executing insertion sequence: mcu_initial_pose -> wait 1s -> highest -> standby
+[14:21:21.343] I (10508) MAIN: Dispatched role system event: id=1 present=1
+[14:21:21.343] I (10538) MCU_COMM: Sending pose command frame (cmd=0x03):
+[14:21:21.343] I (10548) MCU_COMM: ff ff 32 03 68 68 68 13 00 00 00 00 00 00 00 00
+[14:21:21.343] I (10558) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:21:21.343] I (10558) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:21:21.343] I (10568) MCU_COMM: 00 00 00 00 80
+[14:21:21.343] I (10548) MAIN: [TESTCASE] [SYS] ready
+[14:21:21.343] I (10568) MAIN: System Ready & Running
+[14:21:21.444] I (10598) MCU_COMM: RX from GD32 (7 bytes):
+[14:21:21.444] I (10598) MCU_COMM: ff ff 04 03 4f 4b a1
+[14:21:21.444] I (10598) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x03 total=7
+[14:21:21.765] I (10978) MP3_DECODER: Closed
+[14:21:21.865] I (11088) AUDIO_ELEMENT: IN-[rsp] AEL_IO_DONE,-2
+[14:21:21.965] I (11188) AUDIO_ELEMENT: IN-[i2s] AEL_IO_DONE,-2
+[14:21:21.966] I (11188) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:21.966] 
+[14:21:22.066] W (11238) AUDIO_ELEMENT: [file] Element already stopped
+[14:21:22.066] W (11238) AUDIO_ELEMENT: [mp3] Element already stopped
+[14:21:22.066] W (11238) AUDIO_ELEMENT: [rsp] Element already stopped
+[14:21:22.066] W (11248) AUDIO_ELEMENT: [i2s] Element already stopped
+[14:21:22.066] I (11248) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:22.066] 
+[14:21:22.066] I (11248) TONE_PLAYER: [TONE_CALLBACK] tone=15 done=1 stopped=0 invoke=1
+[14:21:22.387] I (11568) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:21:22.387] I (11568) MCU_COMM: ff ff 07 00 68 68 68 13 00 52
+[14:21:23.371] I (12568) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:21:23.371] I (12568) MCU_COMM: ff ff 07 00 b4 b4 78 8c 00 73
+[14:21:23.371] I (12568) CORE_INTENT: Mounted popup FSM closed by action finished event (success=1)
+[14:21:28.991] I (18148) BLE_DRIVER: Connected status=0
+[14:21:28.991] I (18148) TONE_PLAYER: [TESTCASE] [AUDIO] play_prompt=ble_connected.mp3
+[14:21:28.991] I (18148) TONE_PLAYER: Playing: /resource/zh-CN/ble_connected.mp3
+[14:21:28.991] I (18158) TONE_PLAYER: Tone I2S clock set to 16000Hz/16bit/1ch (main_audio_present=0)
+[14:21:28.991] I (18158) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:28.991] I (18178) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:28.991] 
+[14:21:28.991] I (18198) AUDIO_THREAD: The file task allocate stack on internal memory
+[14:21:28.991] I (18198) AUDIO_ELEMENT: [file-0x3c1c77b0] Element task created
+[14:21:28.991] I (18198) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:21:28.991] I (18208) AUDIO_ELEMENT: [mp3-0x3c1c7940] Element task created
+[14:21:28.991] I (18208) AUDIO_THREAD: The rsp task allocate stack on external memory
+[14:21:28.991] I (18218) AUDIO_ELEMENT: [rsp-0x3c1c7ab4] Element task created
+[14:21:28.991] I (18218) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:21:28.991] I (18228) AUDIO_ELEMENT: [i2s-0x3c1c7d70] Element task created
+[14:21:29.091] I (18228) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8293328 Bytes, Inter:56903 Bytes, Dram:56903 Bytes, Dram largest free:31744Bytes
+[14:21:29.091] 
+[14:21:29.091] I (18248) AUDIO_ELEMENT: [file] AEL_MSG_CMD_RESUME,state:1
+[14:21:29.091] I (18258) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:21:29.091] I (18258) MP3_DECODER: MP3 opened
+[14:21:29.092] I (18258) AUDIO_ELEMENT: [rsp] AEL_MSG_CMD_RESUME,state:1
+[14:21:29.092] I (18268) RSP_FILTER: sample rate of source data : 16000, channel of source data : 1, sample rate of destination data : 16000, channel of destination data : 1
+[14:21:29.092] I (18268) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:21:29.092] I (18288) AUDIO_PIPELINE: Pipeline started
+[14:21:29.092] I (18268) FATFS_STREAM: File size: 6626 byte, file position: 0
+[14:21:29.092] I (18298) CODEC_ELEMENT_HELPER: The element is 0x3c1c7940. The reserve data 2 is 0x0.
+[14:21:29.092] W (18298) FATFS_STREAM: No more data, ret:0
+[14:21:29.092] I (18318) AUDIO_ELEMENT: IN-[file] AEL_IO_DONE,0
+[14:21:29.192] I (18368) DRV8311: Enter into es8311_mute(), mute = 0
+[14:21:29.192] 
+[14:21:29.192] I (18368) TONE_PLAYER: Tone fmt: 16000/16/1. Resampling to 16000Hz/1ch
+[14:21:30.286] I (19528) AUDIO_ELEMENT: IN-[mp3] AEL_IO_DONE,-2
+[14:21:31.049] I (20208) MP3_DECODER: Closed
+[14:21:31.149] I (20298) AUDIO_ELEMENT: IN-[rsp] AEL_IO_DONE,-2
+[14:21:31.249] I (20438) AUDIO_ELEMENT: IN-[i2s] AEL_IO_DONE,-2
+[14:21:31.249] I (20438) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:31.249] 
+[14:21:31.249] W (20488) AUDIO_ELEMENT: [file] Element already stopped
+[14:21:31.249] W (20488) AUDIO_ELEMENT: [mp3] Element already stopped
+[14:21:31.249] W (20488) AUDIO_ELEMENT: [rsp] Element already stopped
+[14:21:31.350] W (20498) AUDIO_ELEMENT: [i2s] Element already stopped
+[14:21:31.350] I (20498) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:31.350] 
+[14:21:31.450] I (20618) APP_NET_CFG: BLE RX: 175 bytes from handle 1
+[14:21:31.450] I (20628) APP_NET_CFG: 55 aa 00 ab 01 00 7b 22 62 73 73 69 64 22 3a 22
+[14:21:31.450] I (20628) APP_NET_CFG: 22 2c 22 63 6c 6f 75 64 53 65 72 76 65 72 52 65
+[14:21:31.450] I (20638) APP_NET_CFG: 67 69 6f 6e 22 3a 22 30 22 2c 22 70 73 6b 22 3a
+[14:21:31.450] I (20638) APP_NET_CFG: 22 4a 37 34 31 48 7a 6f 74 57 44 57 6a 30 4c 77
+[14:21:31.450] I (20648) APP_NET_CFG: 53 71 4c 44 66 68 41 5c 75 30 30 33 64 5c 75 30
+[14:21:31.450] I (20648) APP_NET_CFG: 30 33 64 22 2c 22 73 73 69 64 22 3a 22 72 6f 62
+[14:21:31.450] I (20658) APP_NET_CFG: 6f 73 65 6e 22 2c 22 75 73 65 72 69 64 22 3a 22
+[14:21:31.450] I (20668) APP_NET_CFG: e6 a3 ae e6 b1 89 5f 52 4d 4a 4f 5f 31 35 38 37
+[14:21:31.450] I (20668) APP_NET_CFG: 22 2c 22 77 73 5f 75 72 6c 22 3a 22 77 73 73 3a
+[14:21:31.450] I (20678) APP_NET_CFG: 2f 2f 77 73 73 2e 72 6f 62 6f 73 65 6e 2e 63 6e
+[14:21:31.450] I (20678) APP_NET_CFG: 2f 77 65 62 73 6f 63 6b 65 74 22 7d b5 ee 62
+[14:21:31.450] I (20698) BLE_PARSER: Detected JSON Payload
+[14:21:31.551] I (20698) BLE_PARSER: Decrypted PSK received (len=10)
+[14:21:31.551] I (20698) BLE_PARSER: Parsed ws_url='wss://wss.robosen.cn/websocket'
+[14:21:31.551] I (20708) BLE_PARSER: Parsed JSON Config: SSID='robosen', UserID='森汉_RMJO_1587', WS_URL='wss://wss.robosen.cn/websocket'
+[14:21:31.551] I (20718) APP_NET_CFG: Valid Config. Connecting to SSID: robosen
+[14:21:31.551] I (20718) APP_NET_CFG: Received Connect Request. Target SSID: robosen
+[14:21:31.551] I (20718) NimBLE: GATT procedure initiated: notify; 
+[14:21:31.551] I (20728) NimBLE: att_handle=20
+[14:21:31.551] 
+[14:21:31.551] I (20728) APP_NET_CFG: Sent Wi-Fi state over BLE: sub_cmd=1 state=1 err=0
+[14:21:31.551] I (20728) WIFI_MGR: Wi-Fi max retry set to 1
+[14:21:31.551] I (20748) APP_NET_CFG: Calling wifi_manager_reconfigure... SSID: robosen, password_len=10
+[14:21:31.551] I (20778) WIFI_MGR: Reconfiguring Wi-Fi to SSID: robosen
+[14:21:31.651] I (20828) WIFI_MGR: Wi-Fi STA started, connecting...
+[14:21:31.752] W (20928) WIFI_MGR: Scan completed but no AP records were returned for SSID=robosen
+[14:21:31.752] W (20968) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+[14:21:31.752] I (20968) WIFI_MGR: Connecting Wi-Fi with new config...
+[14:21:31.852] I (20988) WIFI_MGR: Saved Wi-Fi config to NVS
+[14:21:31.852] I (21078) CTX_MGR: Saved context to file [/mnt/.context/main_config.json]
+[14:21:31.852] I (21078) APP_NET_CFG: Persisted provisioning identity and cloud_ws_url to context file
+[14:21:31.852] I (21088) APP_NET_CFG: Saved UserID, Region and cloud_ws_url to Context Manager (Dirty: 0)
+[14:21:37.914] I (27158) esp_netif_handlers: sta ip: 192.168.1.81, mask: 255.255.254.0, gw: 192.168.1.1
+[14:21:38.000] I (27158) WIFI_MGR: Got IP: 192.168.1.81
+[14:21:38.001] I (27158) WIFI_MGR: Connected to BSSID=54:16:51:d0:37:af RSSI=-41 ch=6
+[14:21:38.001] I (27168) APP_NET_CFG: WiFi Event: Connected
+[14:21:38.001] I (27168) APP_NET_CFG: WiFi Connected! Switching to Online Partition...
+[14:21:38.001] I (27178) APP_NET_CFG: Sending Success JSON: {"sn":"MNWFCGD15V00CL","ip":"192.168.1.81","bt_mac":"e8:f6:0a:a6:83:86","wifi_mac":"e8:f6:0a:a6:83:84"}
+[14:21:38.001] I (27188) NimBLE: GATT procedure initiated: notify; 
+[14:21:38.001] I (27198) NimBLE: att_handle=20
+[14:21:38.001] 
+[14:21:38.001] I (27198) NimBLE: GATT procedure initiated: notify; 
+[14:21:38.001] I (27208) NimBLE: att_handle=20
+[14:21:38.001] 
+[14:21:38.001] I (27208) LED_TOOLS: Mode change: 3 -> 0
+[14:21:38.001] I (27208) APP_NET_CFG: Attempting to switch boot partition to latest online slot (APP1/APP2)...
+[14:21:38.001] I (27218) APP_NET_CFG: Online slot candidate details:
+[14:21:38.001] I (27218) APP_NET_CFG: APP0(offline): subtype=0x10 addr=0x00020000 ver=1.1.34 date=Nov 30 2026 time=10:38:18 project=robosen_app
+[14:21:38.001] I (27238) APP_NET_CFG: APP1(online): subtype=0x11 addr=0x00220000 ver=1.1.34 date=Nov 30 2026 time=10:39:31 project=robosen_app
+[14:21:38.101] I (27248) APP_NET_CFG: APP2(online): subtype=0x12 addr=0x00420000 ver=1.1.34 date=Nov 30 2026 time=10:39:31 project=robosen_app
+[14:21:38.101] I (27258) APP_NET_CFG: Version compare: APP1=1.1.34 APP2=1.1.34 cmp=0
+[14:21:38.101] I (27258) APP_NET_CFG: Version tie, date compare: APP1=Nov 30 2026 APP2=Nov 30 2026 cmp=0
+[14:21:38.101] I (27268) APP_NET_CFG: Date tie, time compare: APP1=10:39:31 APP2=10:39:31 cmp=0
+[14:21:38.101] I (27278) APP_NET_CFG: Selected online subtype by compare result: 0x11
+[14:21:38.101] I (27278) APP_NET_CFG: Found target online partition subtype=0x11. Address: 0x00220000, Size: 0x00200000
+[14:21:38.101] I (27298) esp_image: segment 0: paddr=00220020 vaddr=3c170020 size=70450h (459856) map
+[14:21:38.202] I (27348) esp_image: segment 1: paddr=00290478 vaddr=3fc97200 size=054b4h ( 21684) 
+[14:21:38.202] I (27358) esp_image: segment 2: paddr=00295934 vaddr=40374000 size=0a6e4h ( 42724) 
+[14:21:38.202] I (27358) esp_image: segment 3: paddr=002a0020 vaddr=42000020 size=167c44h (1473604) map
+[14:21:38.302] I (27538) esp_image: segment 4: paddr=00407c6c vaddr=4037e6e4 size=08abch ( 35516) 
+[14:21:38.402] I (27548) esp_image: segment 5: paddr=00410730 vaddr=600fe100 size=0001ch (    28) 
+[14:21:38.402] I (27208) TONE_PLAYER: [TESTCASE] [AUDIO] play_prompt=online_init.mp3
+[14:21:38.402] I (27558) APP_NET_CFG: Boot partition set to subtype=0x11. Restarting in 4 seconds...
+[14:21:38.402] I (27558) TONE_PLAYER: Playing: /resource/zh-CN/online_init.mp3
+[14:21:38.402] I (27568) TONE_PLAYER: Tone I2S clock set to 16000Hz/16bit/1ch (main_audio_present=0)
+[14:21:38.402] I (27568) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:38.402] I (27588) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:38.402] 
+[14:21:38.403] I (27618) AUDIO_THREAD: The file task allocate stack on internal memory
+[14:21:38.403] I (27618) AUDIO_ELEMENT: [file-0x3c1c77b0] Element task created
+[14:21:38.403] I (27618) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:21:38.403] I (27628) AUDIO_ELEMENT: [mp3-0x3c1c7940] Element task created
+[14:21:38.403] I (27628) AUDIO_THREAD: The rsp task allocate stack on external memory
+[14:21:38.403] I (27638) AUDIO_ELEMENT: [rsp-0x3c1c7ab4] Element task created
+[14:21:38.503] I (27638) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:21:38.503] I (27648) AUDIO_ELEMENT: [i2s-0x3c1c7d70] Element task created
+[14:21:38.503] I (27648) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8291248 Bytes, Inter:53903 Bytes, Dram:53903 Bytes, Dram largest free:26624Bytes
+[14:21:38.503] 
+[14:21:38.503] I (27668) AUDIO_ELEMENT: [file] AEL_MSG_CMD_RESUME,state:1
+[14:21:38.503] I (27678) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:21:38.503] I (27678) MP3_DECODER: MP3 opened
+[14:21:38.503] I (27678) AUDIO_ELEMENT: [rsp] AEL_MSG_CMD_RESUME,state:1
+[14:21:38.503] I (27688) RSP_FILTER: sample rate of source data : 16000, channel of source data : 1, sample rate of destination data : 16000, channel of destination data : 1
+[14:21:38.503] I (27688) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:21:38.503] I (27708) AUDIO_PIPELINE: Pipeline started
+[14:21:38.503] I (27708) FATFS_STREAM: File size: 11270 byte, file position: 0
+[14:21:38.503] I (27718) CODEC_ELEMENT_HELPER: The element is 0x3c1c7940. The reserve data 2 is 0x0.
+[14:21:38.503] W (27738) FATFS_STREAM: No more data, ret:0
+[14:21:38.503] I (27738) AUDIO_ELEMENT: IN-[file] AEL_IO_DONE,0
+[14:21:38.604] I (27788) DRV8311: Enter into es8311_mute(), mute = 0
+[14:21:38.604] 
+[14:21:38.604] I (27788) TONE_PLAYER: Tone fmt: 16000/16/1. Resampling to 16000Hz/1ch
+[14:21:38.604] I (27818) APP_NET_CFG: BLE RX: 9 bytes from handle 1
+[14:21:38.604] I (27818) APP_NET_CFG: 55 aa 00 05 01 02 74 90 0b
+[14:21:40.140] I (29378) BLE_DRIVER: Disconnected reason=531
+[14:21:40.240] I (29378) BLE_DRIVER: Restarting BLE advertising after disconnect
+[14:21:40.240] I (29388) NimBLE: GAP procedure initiated: advertise; 
+[14:21:40.240] I (29398) NimBLE: disc_mode=2
+[14:21:40.240] I (29398) NimBLE:  adv_channel_map=0 own_addr_type=0 adv_filter_policy=0 adv_itvl_min=0 adv_itvl_max=0
+[14:21:40.240] I (29398) NimBLE: 
+[14:21:40.240] 
+[14:21:41.334] I (30518) AUDIO_ELEMENT: IN-[mp3] AEL_IO_DONE,-2
+[14:21:41.986] I (31178) MP3_DECODER: Closed
+[14:21:42.086] I (31298) AUDIO_ELEMENT: IN-[rsp] AEL_IO_DONE,-2
+[14:21:42.187] I (31408) AUDIO_ELEMENT: IN-[i2s] AEL_IO_DONE,-2
+[14:21:42.187] I (31418) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:42.187] 
+[14:21:42.287] W (31468) AUDIO_ELEMENT: [file] Element already stopped
+[14:21:42.287] W (31468) AUDIO_ELEMENT: [mp3] Element already stopped
+[14:21:42.287] W (31468) AUDIO_ELEMENT: [rsp] Element already stopped
+[14:21:42.287] W (31478) AUDIO_ELEMENT: [i2s] Element already stopped
+[14:21:42.287] I (31478) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:42.287] 
+[14:21:42.388] W (31558) MCU_COMM: Sending MCU restart command:
+[14:21:42.388] I (31558) MCU_COMM: ff ff 02 f6 f8
+[14:21:42.388] I (31578) MCU_COMM: RX from GD32 (7 bytes):
+[14:21:42.388] I (31578) MCU_COMM: ff ff 04 f6 4f 4b 94
+[14:21:42.388] I (31578) MCU_COMM: Decoded RX frame: len=0x04 cmd=0xF6 total=7
+[14:21:42.598] ���ESP-ROM:esp32s3-20210327
+[14:21:42.599] Build:Mar 27 2021
+[14:21:42.599] rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+[14:21:42.599] Saved PC:0x40375a79
+[14:21:42.599] SPIWP:0xee
+[14:21:42.599] mode:DIO, clock div:1
+[14:21:42.599] load:0x3fce2810,len:0x1788
+[14:21:42.599] load:0x403c8700,len:0x4
+[14:21:42.686] load:0x403c8704,len:0xe7c
+[14:21:42.686] load:0x403cb700,len:0x2ee4
+[14:21:42.686] entry 0x403c8954
+[14:21:42.686] I (31) boot: ESP-IDF v5.4-dirty 2nd stage bootloader
+[14:21:42.686] I (31) boot: compile time Nov 30 2026 10:39:37
+[14:21:42.686] I (31) boot: Multicore bootloader
+[14:21:42.686] I (32) boot: chip revision: v0.2
+[14:21:42.686] I (35) boot: efuse block revision: v1.3
+[14:21:42.686] I (38) boot.esp32s3: Boot SPI Speed : 80MHz
+[14:21:42.686] I (42) boot.esp32s3: SPI Mode       : DIO
+[14:21:42.686] I (46) boot.esp32s3: SPI Flash Size : 16MB
+[14:21:42.686] I (50) boot: Enabling RNG early entropy source...
+[14:21:42.686] I (54) PWR_BOOT_GUARD: Boot power guard skipped: power key not pressed at boot
+[14:21:42.686] I (61) boot: Partition Table:
+[14:21:42.686] I (64) boot: ## Label            Usage          Type ST Offset   Length
+[14:21:42.686] I (70) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+[14:21:42.686] I (77) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+[14:21:42.686] I (83) boot:  2 otadata          OTA data         01 00 00010000 00002000
+[14:21:42.686] I (90) boot:  3 app0             OTA app          00 10 00020000 00200000
+[14:21:42.686] I (96) boot:  4 app1             OTA app          00 11 00220000 00200000
+[14:21:42.787] I (103) boot:  5 app2             OTA app          00 12 00420000 00200000
+[14:21:42.787] I (109) boot:  6 resource         Unknown data     01 82 00620000 00100000
+[14:21:42.787] I (116) boot:  7 storage          Unknown data     01 81 00720000 00800000
+[14:21:42.787] I (122) boot: End of partition table
+[14:21:42.787] I (126) esp_image: segment 0: paddr=00220020 vaddr=3c170020 size=70450h (459856) map
+[14:21:42.887] I (214) esp_image: segment 1: paddr=00290478 vaddr=3fc97200 size=054b4h ( 21684) load
+[14:21:42.887] I (219) esp_image: segment 2: paddr=00295934 vaddr=40374000 size=0a6e4h ( 42724) load
+[14:21:42.887] I (229) esp_image: segment 3: paddr=002a0020 vaddr=42000020 size=167c44h (1473604) map
+[14:21:43.098] I (489) esp_image: segment 4: paddr=00407c6c vaddr=4037e6e4 size=08abch ( 35516) load
+[14:21:43.098] I (497) esp_image: segment 5: paddr=00410730 vaddr=600fe100 size=0001ch (    28) load
+[14:21:43.098] I (505) boot: Loaded app from partition at offset 0x220000
+[14:21:43.098] I (505) boot: Disabling RNG early entropy source...
+[14:21:43.098] I (515) octal_psram: vendor id    : 0x0d (AP)
+[14:21:43.098] I (515) octal_psram: dev id       : 0x02 (generation 3)
+[14:21:43.198] I (515) octal_psram: density      : 0x03 (64 Mbit)
+[14:21:43.198] I (517) octal_psram: good-die     : 0x01 (Pass)
+[14:21:43.198] I (522) octal_psram: Latency      : 0x01 (Fixed)
+[14:21:43.198] I (526) octal_psram: VCC          : 0x01 (3V)
+[14:21:43.198] I (530) octal_psram: SRF          : 0x01 (Fast Refresh)
+[14:21:43.199] I (535) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+[14:21:43.199] I (540) octal_psram: BurstLen     : 0x01 (32 Byte)
+[14:21:43.199] I (544) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+[14:21:43.199] I (550) octal_psram: DriveStrength: 0x00 (1/1)
+[14:21:43.199] I (554) MSPI Timing: PSRAM timing tuning index: 5
+[14:21:43.199] I (558) esp_psram: Found 8MB PSRAM device
+[14:21:43.199] I (562) esp_psram: Speed: 80MHz
+[14:21:43.199] I (565) cpu_start: Multicore app
+[14:21:43.630] I (991) esp_psram: SPI SRAM memory test OK
+[14:21:43.630] I (1000) cpu_start: Pro cpu start user code
+[14:21:43.630] I (1000) cpu_start: cpu freq: 240000000 Hz
+[14:21:43.630] I (1000) app_init: Application information:
+[14:21:43.630] I (1001) app_init: Project name:     robosen_app
+[14:21:43.630] I (1005) app_init: App version:      1.1.34
+[14:21:43.630] I (1009) app_init: Compile time:     Nov 30 2026 10:39:31
+[14:21:43.630] I (1014) app_init: ELF file SHA256:  66073153c...
+[14:21:43.630] I (1019) app_init: ESP-IDF:          v5.4-dirty
+[14:21:43.630] I (1023) efuse_init: Min chip rev:     v0.0
+[14:21:43.630] I (1027) efuse_init: Max chip rev:     v0.99 
+[14:21:43.630] I (1031) efuse_init: Chip rev:         v0.2
+[14:21:43.630] I (1035) heap_init: Initializing. RAM available for dynamic allocation:
+[14:21:43.630] I (1041) heap_init: At 3FCA8390 len 00041380 (260 KiB): RAM
+[14:21:43.731] I (1046) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+[14:21:43.731] I (1052) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+[14:21:43.731] I (1057) heap_init: At 600FE11C len 00001ECC (7 KiB): RTCRAM
+[14:21:43.731] I (1063) esp_psram: Adding pool of 8159K of PSRAM memory to heap allocator
+[14:21:43.731] I (1070) spi_flash: detected chip: generic
+[14:21:43.731] I (1073) spi_flash: flash io: dio
+[14:21:43.731] I (1076) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+[14:21:43.731] I (1082) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+[14:21:43.731] I (1089) main_task: Started on CPU0
+[14:21:43.731] I (1099) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+[14:21:43.731] I (1099) main_task: Calling app_main()
+[14:21:43.731] I (1099) LED_TOOLS: LED initialized on GPIO2 with LEDC (active_low=0)
+[14:21:43.731] I (1109) LED_TOOLS: Mode change: 0 -> 3
+[14:21:43.731] I (1129) MAIN: [TESTCASE] [PARTITION] loaded_offset=0x00220000
+[14:21:43.731] I (1139) MAIN: [TESTCASE] [SYS] app_start
+[14:21:43.731] I (1139) MAIN: === Robosen App (v1.1.34) Startup ===
+[14:21:43.731] I (1139) MAIN: [TESTCASE] [SYS] build_mode=online
+[14:21:43.731] W (1139) MAIN: Build Mode: ONLINE (WiFi + Chat)
+[14:21:43.820] I (1149) MAIN: >> Phase 1: Platform Setup
+[14:21:43.820] I (1149) gpio: GPIO[4]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:43.820] I (1159) gpio: GPIO[5]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:43.820] I (1169) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:43.820] I (1179) gpio: GPIO[40]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:43.820] I (1179) AUDIO_THREAD: The esp_periph task allocate stack on internal memory
+[14:21:43.820] I (1189) gpio: GPIO[21]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:43.820] I (1209) SDCARD: Using 4-line SD mode,  base path=/sdcard
+[14:21:43.820] I (1209) gpio: GPIO[14]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:43.820] I (1209) gpio: GPIO[13]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:43.820] I (1219) gpio: GPIO[12]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:43.920] I (1229) gpio: GPIO[11]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:43.920] I (1239) gpio: GPIO[10]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:43.920] I (1249) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+[14:21:43.920] I (1299) gpio: GPIO[9]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:43.920] I (1299) SDCARD: CID name EASTC!
+[14:21:43.920] 
+[14:21:44.352] I (1699) MINIROBOT_BOARD: Initializing Power Control...
+[14:21:44.352] I (1699) gpio: GPIO[39]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+[14:21:44.352] I (1699) MINIROBOT_BOARD: Power Latch Enabled (GPIO 39 set HIGH)
+[14:21:44.352] I (1699) gpio: GPIO[40]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:3 
+[14:21:44.352] I (1709) MINIROBOT_BOARD: Power Key Configured (GPIO 40 Input)
+[14:21:44.352] W (1719) i2c_bus_v2: I2C master handle is NULL, will create new one
+[14:21:44.352] I (1729) DRV8311: ES8311 in Slave mode
+[14:21:44.352] I (1739) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+[14:21:44.352] I (1739) DRV8311: CFG I2S: mode = 2, bits = 1, fmt = 0, samples = 2
+[14:21:44.352] I (1749) MINIROBOT_BOARD: Setting ES8311 MIC gain to 30dB...
+[14:21:44.352] I (1749) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:44.352] I (1759) MINIROBOT_BOARD: Configuring PA Speaker on GPIO 47...
+[14:21:44.352] I (1759) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+[14:21:44.452] I (1819) MINIROBOT_BOARD: MINIROBOT board initialized successfully
+[14:21:44.452] I (1819) MINIROBOT_BOARD: MINIROBOT board initialized successfully
+[14:21:44.452] I (1819) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:44.453] I (1829) pp: pp rom version: e7ae62f
+[14:21:44.453] I (1829) net80211: net80211 rom version: e7ae62f
+[14:21:44.453] I (1849) wifi_init: rx ba win: 6
+[14:21:44.453] I (1849) wifi_init: accept mbox: 6
+[14:21:44.453] I (1849) wifi_init: tcpip mbox: 32
+[14:21:44.453] I (1849) wifi_init: udp mbox: 6
+[14:21:44.453] I (1849) wifi_init: tcp mbox: 12
+[14:21:44.453] I (1849) wifi_init: tcp tx win: 16384
+[14:21:44.453] I (1849) wifi_init: tcp rx win: 16384
+[14:21:44.453] I (1859) wifi_init: tcp mss: 1440
+[14:21:44.453] I (1859) wifi_init: WiFi IRAM OP enabled
+[14:21:44.453] I (1859) wifi_init: WiFi RX IRAM OP enabled
+[14:21:44.553] W (1869) WIFI_MGR: Coexist preference API unavailable in current build; skip Wi-Fi preference tuning
+[14:21:44.553] I (1879) WIFI_MGR: Wi-Fi manager initialized
+[14:21:44.553] I (1879) SYS_INFO: Initializing system info...
+[14:21:44.553] I (1879) SYS_INFO: SN: MNWFCGD15V00CL (from NVS)
+[14:21:44.553] I (1889) SYS_INFO: WiFi MAC: E8:F6:0A:A6:83:84 (from efuse)
+[14:21:44.553] I (1889) SYS_INFO: BT MAC: E8:F6:0A:A6:83:86 (from efuse)
+[14:21:44.553] I (1899) SYS_INFO: FW Version: 1.1.34
+[14:21:44.553] I (1949) USB_MSC: Storage partition mounted at /mnt
+[14:21:44.553] I (1949) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:44.553] I (1949) FACTORY_DETECT: factory detect: enter_factory=0 usb_msc=0 (gpio=0 nvs_once=0 sn_empty=0 sn_invalid=0 file_marker=0 volume_hold=0 play_hold_reset=0 mode_hold_network=0)
+[14:21:44.639] I (1969) USB_MODE_SELECT: usb mode: select SERIAL/JTAG (default boot path)
+[14:21:44.640] I (1969) USB_MODE_SELECT: USB Serial/JTAG initialized
+[14:21:44.640] I (1979) USB_MSC: Storage already mounted at /mnt
+[14:21:44.640] I (1979) USB_MODE_SELECT: Storage mounted for local upgrade in SERIAL/JTAG mode
+[14:21:44.640] I (1989) SYSTEM_POWER: Power-key GPIO monitor started on GPIO 40 (diag alt GPIO 5)
+[14:21:44.640] I (1999) AUDIO_PLAYER: Initializing audio player...
+[14:21:44.640] W (1999) MINIROBOT_BOARD: Board already initialized
+[14:21:44.640] I (2009) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:44.640] 
+[14:21:44.640] I (2009) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:44.640] I (2019) AUDIO_PLAYER: Creating audio pipeline...
+[14:21:44.640] I (2019) AUDIO_PLAYER: Creating HTTP stream...
+[14:21:44.640] I (2019) AUDIO_PLAYER: Creating FATFS stream...
+[14:21:44.640] I (2029) AUDIO_PLAYER: Creating RAW stream...
+[14:21:44.640] I (2029) AUDIO_PLAYER: Creating MP3 decoder...
+[14:21:44.640] I (2039) MP3_DECODER: MP3 init
+[14:21:44.640] I (2039) AUDIO_PLAYER: Creating RAW OPUS decoder...
+[14:21:44.640] I (2039) AUDIO_PLAYER: Creating I2S stream...
+[14:21:44.640] E (2049) BOARD_PINS: i2s port 0 is set
+[14:21:44.740] I (2049) AUDIO_PLAYER: Creating Resample filter (target: 16000Hz)...
+[14:21:44.740] I (2059) AUDIO_PLAYER: listener attach result=ok (init)
+[14:21:44.740] I (2059) AUDIO_PLAYER: Audio player initialized successfully
+[14:21:44.741] I (2069) LOCAL_UPG: State load: cycle=10 state=IDLE last_slot=2 pending=0x0 last_err=0
+[14:21:44.741] I (2079) LOCAL_UPG: Storage mounted at /mnt but update package not found: /mnt/update.bin
+[14:21:44.741] I (2079) LOCAL_UPG: State load: cycle=10 state=IDLE last_slot=2 pending=0x0 last_err=0
+[14:21:44.741] I (2089) LOCAL_UPG: Scan storage files: offline=0 online=0 resource=0 mcu=0 pending_mask=0x0
+[14:21:44.741] I (2099) MCU_COMM: MCU comm initialized on UART1 (TX:42, RX:41)
+[14:21:44.741] I (2109) MCU_COMM: Sending MCU version query frame:
+[14:21:44.741] I (2109) MCU_COMM: ff ff 02 f5 f7
+[14:21:44.741] I (2109) MCU_COMM: MCU version query sent (cmd=0xF5), waiting response...
+[14:21:44.841] I (2219) MCU_COMM: RX version wait (10 bytes):
+[14:21:44.841] I (2219) MCU_COMM: ff ff 07 f5 31 2e 30 2e 39 f2
+[14:21:44.841] I (2219) MCU_COMM: Decoded RX frame: len=0x07 cmd=0xF5 total=10
+[14:21:44.841] I (2219) MCU_COMM: MCU version: 1.0.9
+[14:21:44.841] I (2219) MAIN: >> Phase 2: MCP Middleware
+[14:21:44.841] I (2229) MCP_REGISTRY: Registered Tool: playlist_add (in SPIRAM)
+[14:21:44.841] I (2229) MCP_REGISTRY: Registered Tool: playlist_clear (in SPIRAM)
+[14:21:44.841] I (2239) MCP_REGISTRY: Registered Tool: handle_play_btn (in SPIRAM)
+[14:21:44.841] I (2239) APP_AUDIO_PLAYER: App Audio Player Initialized with MCP Server
+[14:21:44.841] I (2249) APP_ALARM_PLAYER: Initializing alarm player component (UI only)
+[14:21:44.927] I (2259) MCP_REGISTRY: Registered Tool: get_free_mem (in SPIRAM)
+[14:21:44.928] I (2259) MCP_REGISTRY: Registered Tool: switch_app (in SPIRAM)
+[14:21:44.928] I (2269) MCP_REGISTRY: Registered Tool: set_idle_dnd (in SPIRAM)
+[14:21:44.928] I (2269) MCP_REGISTRY: Registered Tool: wifi (in SPIRAM)
+[14:21:44.928] I (2279) NET_TOOLS: Network tools registered
+[14:21:44.928] I (2279) MCP_REGISTRY: Registered Tool: reboot (in SPIRAM)
+[14:21:44.928] I (2289) MCP_REGISTRY: Registered Tool: play (in SPIRAM)
+[14:21:44.928] I (2289) MCP_REGISTRY: Registered Tool: pause (in SPIRAM)
+[14:21:44.928] I (2299) MCP_REGISTRY: Registered Tool: stop (in SPIRAM)
+[14:21:44.928] I (2299) MCP_REGISTRY: Registered Tool: volume (in SPIRAM)
+[14:21:44.928] I (2309) MCP_REGISTRY: Registered Tool: volume_cycle (in SPIRAM)
+[14:21:44.928] I (2309) MCP_REGISTRY: Registered Tool: led_control (in SPIRAM)
+[14:21:44.928] I (2319) MCP_REGISTRY: Registered Tool: get_device_info (in SPIRAM)
+[14:21:44.928] I (2319) MCP_REGISTRY: Registered Tool: set_sn (in SPIRAM)
+[14:21:44.928] I (2329) DEVINFO_TOOLS: Device info tools registered (2 active / 4 defined)
+[14:21:44.928] I (2339) MCP_REGISTRY: Registered Tool: servo_control (in SPIRAM)
+[14:21:45.016] I (2339) MCP_REGISTRY: Registered Tool: action_play (in SPIRAM)
+[14:21:45.016] I (2349) MCP_REGISTRY: Registered Tool: ximalaya_play (in SPIRAM)
+[14:21:45.016] I (2349) MCP_REGISTRY: Registered Tool: ximalaya_get_subscriptions (in SPIRAM)
+[14:21:45.016] I (2359) MCP_REGISTRY: Registered Tool: ximalaya_get_user_albums (in SPIRAM)
+[14:21:45.017] I (2369) MCP_REGISTRY: Registered Tool: ximalaya_get_history (in SPIRAM)
+[14:21:45.017] I (2369) MCP_REGISTRY: Registered Tool: ximalaya_get_album_history (in SPIRAM)
+[14:21:45.017] I (2379) MCP_REGISTRY: Registered Tool: ximalaya_get_subscribe_status (in SPIRAM)
+[14:21:45.017] I (2389) MCP_REGISTRY: Registered Tool: ximalaya_ctrl_subscribe (in SPIRAM)
+[14:21:45.017] I (2389) MCP_REGISTRY: Registered Tool: ximalaya_update_auth_entity (in SPIRAM)
+[14:21:45.017] I (2399) MCP_REGISTRY: Registered Tool: ximalaya_play_content (in SPIRAM)
+[14:21:45.017] I (2409) MCP_REGISTRY: Registered Tool: ximalaya_refresh_access_token (in SPIRAM)
+[14:21:45.017] I (2419) MCP_REGISTRY: Registered Tool: ximalaya_stop (in SPIRAM)
+[14:21:45.017] I (2419) MCP_REGISTRY: Registered Tool: ximalaya_status (in SPIRAM)
+[14:21:45.017] I (2429) MCP_REGISTRY: Registered Tool: ximalaya_auth_clear (in SPIRAM)
+[14:21:45.117] I (2429) MCP_REGISTRY: Registered Tool: ximalaya_auth_status (in SPIRAM)
+[14:21:45.117] I (2439) MCP_REGISTRY: Registered Tool: ximalaya_get_auth_status (in SPIRAM)
+[14:21:45.117] I (2449) MCP_REGISTRY: Registered Tool: custom_agent_get (in SPIRAM)
+[14:21:45.117] I (2449) MCP_REGISTRY: Registered Tool: custom_agent_set (in SPIRAM)
+[14:21:45.117] I (2459) MCP_REGISTRY: Registered Tool: custom_agent_reset (in SPIRAM)
+[14:21:45.117] I (2469) MAIN: >> Phase 3: Core Logic
+[14:21:45.117] I (2469) MP3_DECODER: MP3 init
+[14:21:45.117] I (2469) TONE_PLAYER: Creating Resample filter (target: 16000Hz)...
+[14:21:45.117] W (2479) I2S_STREAM_IDF5.x: I2S(2) already startup
+[14:21:45.117] I (2479) AUDIO_PIPELINE: link el->rb, el:0x3c20aa34, tag:file, rb:0x3c20b178
+[14:21:45.117] I (2489) AUDIO_PIPELINE: link el->rb, el:0x3c20abc4, tag:mp3, rb:0x3c20d1c0
+[14:21:45.117] I (2499) AUDIO_PIPELINE: link el->rb, el:0x3c20ad38, tag:rsp, rb:0x3c20da08
+[14:21:45.205] I (2549) BAT_MON: Battery monitor inited (gpio=1, unit=0, ch=0, low=3400mV, recover=3600mV)
+[14:21:45.205] I (2549) BAT_MON: Battery monitor task started
+[14:21:45.205] I (2549) MCU_COMM: Battery LED -> GREEN_ON_RED_OFF
+[14:21:45.205] I (2549) CTX_MGR: Created
+[14:21:45.205] I (2559) MCU_COMM: RX from GD32 (7 bytes):
+[14:21:45.205] I (2559) MCU_COMM: ff ff 04 02 4f 4b a0
+[14:21:45.205] I (2559) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x02 total=7
+[14:21:45.205] I (2569) CTX_MGR: Loaded from JSON
+[14:21:45.205] I (2569) CTX_MGR: Loaded context from file [/mnt/.context/main_config.json]
+[14:21:45.205] I (2579) MAIN: Restored volume: 60
+[14:21:45.205] W (2579) CLOUD: Cloud server URL updated: wss://wss.robosen.cn/websocket
+[14:21:45.205] I (2589) MAIN: Applied cloud WS URL from context [cloud_ws_url]: wss://wss.robosen.cn/websocket
+[14:21:45.205] I (2599) CLOUD_CRYPTO: RSA keys loaded from NVS
+[14:21:45.205] I (2599) CLOUD: Platform cloud initialized
+[14:21:45.205] I (2599) CLOUD_CTRL: Cloud controller initialized
+[14:21:45.205] I (2609) CORE_INTENT: [TESTCASE] [SDCARD] initial_status=0
+[14:21:45.205] I (2609) CORE_INTENT: Initial SD card status: 0 (not mounted)
+[14:21:45.305] I (2619) CORE_INTENT: Initial startup popup readiness: app=<null> ready=0
+[14:21:45.306] I (2619) CORE_INTENT: Core Intent Initialized (BT Engine)
+[14:21:45.306] I (2629) CORE_ALARM: Initializing Core Alarm checker with dual-layer JSON storage
+[14:21:45.306] I (2639) CORE_ALARM: Alarm store file /mnt/.context/alarms.json does not exist; starting with empty collection
+[14:21:45.306] I (2649) MCP_REGISTRY: Registered Tool: alarm_add (in SPIRAM)
+[14:21:45.306] I (2649) MCP_REGISTRY: Registered Tool: alarm_list (in SPIRAM)
+[14:21:45.306] I (2659) MCP_REGISTRY: Registered Tool: alarm_delete (in SPIRAM)
+[14:21:45.406] I (2729) RTC_PROFILE: Loaded editable realtime profile: doll=MINI-WOODY source=sdcard mode=custom_1 inherited_resource=1
+[14:21:45.406] W (2729) RTC_PROFILE: No readable /sdcard/aliyun_realtime.json; using doll/default service: ws_url=wss://dashscope.aliyuncs.com/api-ws/v1/inference speaker=cosyvoice-v3.5-plus-hudi-a528aa91d91e4beab1ef260045ed923e
+[14:21:45.406] E (2749) MAIN: Rules file not found at /sdcard/system_behavior.json. No behavior rules loaded!
+[14:21:45.406] I (2759) TIMER_PROD: Timer Producer Started (Period: 1000ms)
+[14:21:45.406] I (2759) INPUT_PROD: Input Producer Initialized
+[14:21:45.406] I (2769) MAIN: [TESTCASE] [SDCARD] detected_doll_id=MINI-WOODY
+[14:21:45.406] I (2769) MAIN: Detected doll_id from SD card: MINI-WOODY
+[14:21:45.406] I (2779) CTX_MGR: Loaded from JSON
+[14:21:45.406] I (2779) MAIN: Synced dolls[] record (reason=doll_context_update)
+[14:21:45.406] I (2819) RTC_PROFILE: Loaded editable realtime profile: doll=MINI-WOODY source=sdcard mode=custom_1 inherited_resource=1
+[14:21:45.494] W (2829) RTC_PROFILE: No readable /sdcard/aliyun_realtime.json; using doll/default service: ws_url=wss://dashscope.aliyuncs.com/api-ws/v1/inference speaker=cosyvoice-v3.5-plus-hudi-a528aa91d91e4beab1ef260045ed923e
+[14:21:45.495] I (2839) CLOUD: Cached doll_id: MINI-WOODY
+[14:21:45.495] I (2849) MAIN: Loaded user_doll_name from /sdcard/.config/DEVICENAME (len=10)
+[14:21:45.495] I (2859) CTX_MGR: Loaded from JSON
+[14:21:45.495] I (2859) MAIN: Synced dolls[] record (reason=load_user_doll_name)
+[14:21:45.495] I (2859) CORE_INTENT: [TESTCASE] [SDCARD] synced_status=1
+[14:21:45.495] I (2869) CORE_INTENT: SD card status synced from main: 1
+[14:21:45.495] I (2869) MAIN: >> Phase 4: Application Registration
+[14:21:45.495] I (2879) APP_MGR: Registered app: app_idle
+[14:21:45.495] I (2879) APP_MGR: Registered app: app_audio_player
+[14:21:45.495] I (2879) APP_MGR: Registered app: app_alarm_player
+[14:21:45.495] I (2889) APP_MGR: Registered app: app_ota
+[14:21:45.495] I (2889) APP_MGR: Registered app: app_ximalaya
+[14:21:45.495] I (2899) APP_MGR: Registered app: app_realtime_chat
+[14:21:45.495] I (2899) MCP_REGISTRY: Registered Tool: ximalaya_handle_play_btn (in SPIRAM)
+[14:21:45.583] I (2909) MCP_REGISTRY: Registered Tool: chat_interrupt (in SPIRAM)
+[14:21:45.583] I (2909) MCP_REGISTRY: Registered Tool: chat_force_exit (in SPIRAM)
+[14:21:45.583] I (2919) MCP_REGISTRY: Registered Tool: chat_memory_set (in SPIRAM)
+[14:21:45.583] I (2929) MCP_REGISTRY: Registered Tool: chat_memory_get (in SPIRAM)
+[14:21:45.583] I (2929) MCP_REGISTRY: Registered Tool: chat_memory_delete (in SPIRAM)
+[14:21:45.583] I (2939) MCP_REGISTRY: Registered Tool: RequestRealtimeResponse (in SPIRAM)
+[14:21:45.583] I (2949) MCP_REGISTRY: Registered Tool: set_dialect (in SPIRAM)
+[14:21:45.584] I (2949) MAIN: >> Phase 5: System Start
+[14:21:45.584] E (2949) usb_serial_jtag: usb_serial_jtag_driver_install(165): Driver already installed
+[14:21:45.584] I (2959) MCP_USB: USB Serial/JTAG driver already installed
+[14:21:45.584] I (2969) MCP_USB: USB JTAG Config Task Started
+[14:21:45.584] I (2969) MCP_USB: USB Serial/JTAG Provisioning service registered
+[14:21:45.584] I (2979) MCP_ROUTER: Router Task Started (Optimized with QueueSet)
+[14:21:45.584] I (2979) APP_MGR: Starting with default app: app_idle
+[14:21:45.584] I (2989) APP_MGR: [SW_TIMING] switch begin from=<none> to=app_idle
+[14:21:45.584] I (2989) APP_MGR: [SW_TIMING] prepare_deinit done elapsed=5 ms
+[14:21:45.672] I (2999) APP_MGR: [SW_TIMING] global audio_player_stop done elapsed=0 ms
+[14:21:45.672] I (3009) APP_MGR: [SW_TIMING] global action_player_stop done elapsed=0 ms
+[14:21:45.672] I (3009) APP_MGR: [TESTCASE] [APP_MGR] initializing=app_idle
+[14:21:45.672] I (3019) APP_MGR: Initializing: app_idle
+[14:21:45.672] I (3019) APP_MGR: Func:app_manager_switch, Line:460, MEM Total:8381128 Bytes, Inter:155611 Bytes, Dram:155611 Bytes, Dram largest free:48128Bytes
+[14:21:45.672] 
+[14:21:45.672] I (3029) APP_IDLE: Entering Idle Mode
+[14:21:45.672] I (3039) SW_TIMING: ximalaya history forced flush app_ret=ESP_ERR_INVALID_STATE sdk_ret=0 elapsed=0 ms
+[14:21:45.672] I (3059) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:21:45.672] I (3059) MCU_COMM: ff ff 07 00 b4 b4 78 8c 00 73
+[14:21:45.672] I (3059) ACTION_PLAYER: [TESTCASE] [ACTION] servos_reset
+[14:21:45.672] I (3059) ACTION_PLAYER: Resetting servos to standby pose (5 bytes): [180, 180, 120, 140, 0]
+[14:21:45.672] I (3069) APP_IDLE: Shutting down peripherals (audio, LED)
+[14:21:45.672] I (3079) APP_IDLE: Loaded 3 pose action file(s) from /sdcard/SysAction
+[14:21:45.673] I (3079) APP_IDLE: Scheduled next pose action in 120000 ms
+[14:21:45.761] I (3089) APP_MGR: [SW_TIMING] app init returned app=app_idle ret=0 elapsed=52 ms
+[14:21:45.761] I (3089) APP_MGR: [TESTCASE] [APP_MGR] now_running=app_idle
+[14:21:45.761] I (3099) APP_MGR: Now running: app_idle
+[14:21:45.761] I (3099) APP_MGR: [SW_TIMING] switch complete to=app_idle total=114 ms
+[14:21:45.761] I (3109) APP_MGR: Func:app_manager_switch, Line:486, MEM Total:8380920 Bytes, Inter:155403 Bytes, Dram:155403 Bytes, Dram largest free:48128Bytes
+[14:21:45.761] 
+[14:21:45.761] I (3119) CORE_INTENT: Event received: notifications/app_switch
+[14:21:45.761] I (3129) CORE_INTENT: App switched to: app_idle, loading BT...
+[14:21:45.761] I (3129) CORE_INTENT: Attempting to load BT from: /sdcard/behavior_app_idle.json
+[14:21:45.762] W (3139) CORE_INTENT: Failed to load /sdcard/behavior_app_idle.json, using default BT
+[14:21:45.762] I (3149) CORE_INTENT: Using static default BT for app_idle
+[14:21:45.762] I (3149) TONE_PLAYER: [TESTCASE] [AUDIO] play_prompt=boot.mp3
+[14:21:45.762] I (3159) TONE_PLAYER: Playing: /resource/zh-CN/boot.mp3
+[14:21:45.762] I (3159) TONE_PLAYER: Tone I2S clock set to 16000Hz/16bit/1ch (main_audio_present=0)
+[14:21:45.762] I (3169) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:45.855] I (3179) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:45.855] 
+[14:21:45.855] I (3199) AUDIO_THREAD: The file task allocate stack on internal memory
+[14:21:45.855] I (3199) AUDIO_ELEMENT: [file-0x3c20aa34] Element task created
+[14:21:45.855] I (3199) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:21:45.855] I (3199) AUDIO_ELEMENT: [mp3-0x3c20abc4] Element task created
+[14:21:45.855] I (3209) AUDIO_THREAD: The rsp task allocate stack on external memory
+[14:21:45.855] I (3209) AUDIO_ELEMENT: [rsp-0x3c20ad38] Element task created
+[14:21:45.855] I (3219) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:21:45.856] I (3229) AUDIO_ELEMENT: [i2s-0x3c20aff4] Element task created
+[14:21:45.856] I (3229) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8358932 Bytes, Inter:146323 Bytes, Dram:146323 Bytes, Dram largest free:44032Bytes
+[14:21:45.856] 
+[14:21:45.856] I (3249) AUDIO_ELEMENT: [file] AEL_MSG_CMD_RESUME,state:1
+[14:21:45.856] I (3249) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:21:45.856] I (3249) MP3_DECODER: MP3 opened
+[14:21:45.856] I (3259) AUDIO_ELEMENT: [rsp] AEL_MSG_CMD_RESUME,state:1
+[14:21:45.956] I (3259) RSP_FILTER: sample rate of source data : 16000, channel of source data : 1, sample rate of destination data : 16000, channel of destination data : 1
+[14:21:45.956] I (3269) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:21:45.956] I (3279) AUDIO_PIPELINE: Pipeline started
+[14:21:45.956] I (3309) FATFS_STREAM: File size: 8462 byte, file position: 0
+[14:21:45.956] I (3309) CODEC_ELEMENT_HELPER: The element is 0x3c20abc4. The reserve data 2 is 0x0.
+[14:21:45.956] W (3319) FATFS_STREAM: No more data, ret:0
+[14:21:45.956] I (3319) AUDIO_ELEMENT: IN-[file] AEL_IO_DONE,0
+[14:21:45.956] I (3369) DRV8311: Enter into es8311_mute(), mute = 0
+[14:21:45.956] 
+[14:21:45.956] I (3369) TONE_PLAYER: Tone fmt: 16000/16/1. Resampling to 16000Hz/1ch
+[14:21:47.823] I (5189) AUDIO_ELEMENT: IN-[mp3] AEL_IO_DONE,-2
+[14:21:48.475] I (5859) MP3_DECODER: Closed
+[14:21:48.575] I (5969) AUDIO_ELEMENT: IN-[rsp] AEL_IO_DONE,-2
+[14:21:48.675] I (6049) AUDIO_ELEMENT: IN-[i2s] AEL_IO_DONE,-2
+[14:21:48.675] I (6049) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:48.675] 
+[14:21:48.676] W (6099) AUDIO_ELEMENT: [file] Element already stopped
+[14:21:48.776] W (6099) AUDIO_ELEMENT: [mp3] Element already stopped
+[14:21:48.776] W (6099) AUDIO_ELEMENT: [rsp] Element already stopped
+[14:21:48.776] W (6099) AUDIO_ELEMENT: [i2s] Element already stopped
+[14:21:48.776] I (6099) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:48.776] 
+[14:21:48.776] I (6109) TONE_PLAYER: [TONE_CALLBACK] tone=0 done=1 stopped=0 invoke=1
+[14:21:48.776] I (6109) MAIN: Starting Wi-Fi (phase5_core_start)
+[14:21:48.776] I (6119) WIFI_MGR: Loaded Wi-Fi config from NVS
+[14:21:48.776] I (6119) phy_init: phy_version 680,a6008b2,Jun  4 2024,16:41:10
+[14:21:48.776] I (6169) WIFI_MGR: Wi-Fi STA started, connecting...
+[14:21:48.776] I (6169) TONE_PLAYER: [TESTCASE] [AUDIO] play_prompt=wifi_connecting.mp3
+[14:21:48.776] I (6169) TONE_PLAYER: Playing: /resource/zh-CN/wifi_connecting.mp3
+[14:21:48.776] I (6169) TONE_PLAYER: Tone I2S clock set to 16000Hz/16bit/1ch (main_audio_present=0)
+[14:21:48.776] I (6179) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:48.776] I (6179) MAIN: Dispatch boot role event after default app start
+[14:21:48.862] I (6189) CORE_INTENT: Event received: notifications/system
+[14:21:48.863] I (6199) ACTION_PLAYER: Robot detected on boot, resetting posture silently...
+[14:21:48.863] I (6199) CORE_INTENT: Ticking BT: idle_bt_root
+[14:21:48.863] I (6209) CORE_INTENT: BT Tick Result: 1
+[14:21:48.863] I (6209) MAIN: Dispatched role system event: id=1 present=1
+[14:21:48.863] I (6209) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:48.863] 
+[14:21:48.863] I (6209) ACTION_PLAYER: [TESTCASE] [POPUP] execute_insertion
+[14:21:48.863] I (6219) OTA_MCU_UPDATE: Skip MCU OTA trigger: doll_id=MINI-WOODY reason=1 duplicate=0 target=MINI-EVE
+[14:21:48.863] I (6219) ACTION_PLAYER: Executing insertion sequence: mcu_initial_pose -> wait 1s -> highest -> standby
+[14:21:48.863] I (6239) AUDIO_THREAD: The file task allocate stack on internal memory
+[14:21:48.863] I (6249) MCU_COMM: Sending pose command frame (cmd=0x03):
+[14:21:48.863] I (6249) AUDIO_ELEMENT: [file-0x3c20aa34] Element task created
+[14:21:48.863] I (6249) MCU_COMM: ff ff 32 03 68 68 68 13 00 00 00 00 00 00 00 00
+[14:21:48.863] I (6259) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:21:48.863] W (6269) WIFI_MGR: Scan completed but no AP records were returned for SSID=robosen
+[14:21:48.951] I (6269) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:21:48.951] W (6279) wifi:I (6289) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:21:48.951] Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2I (6289) MCU_COMM: 00 00 00 00 80
+[14:21:48.951] 
+[14:21:48.951] I (6269) AUDIO_ELEMENT: [mp3-0x3c20abc4] Element task created
+[14:21:48.951] I (6309) WIFI_MGR: Wi-Fi connecting to SSID: robosen
+[14:21:48.951] I (6309) AUDIO_THREAD: The rsp task allocate stack on external memory
+[14:21:48.951] I (6319) AUDIO_ELEMENT: [rsp-0x3c20ad38] Element task created
+[14:21:48.951] I (6319) MCU_COMM: RX from GD32 (7 bytes):
+[14:21:48.951] I (6329) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:21:48.951] I (6329) MCU_COMM: ff ff 04 03 4f 4b a1
+[14:21:48.951] I (6329) AUDIO_ELEMENT: [i2s-0x3c20aff4] Element task created
+[14:21:48.951] I (6339) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x03 total=7
+[14:21:48.951] I (6339) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8352696 Bytes, Inter:144331 Bytes, Dram:144331 Bytes, Dram largest free:39936Bytes
+[14:21:48.951] 
+[14:21:48.951] I (6359) AUDIO_ELEMENT: [file] AEL_MSG_CMD_RESUME,state:1
+[14:21:49.052] I (6369) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:21:49.052] I (6369) MP3_DECODER: MP3 opened
+[14:21:49.052] I (6379) AUDIO_ELEMENT: [rsp] AEL_MSG_CMD_RESUME,state:1
+[14:21:49.052] I (6379) RSP_FILTER: sample rate of source data : 16000, channel of source data : 1, sample rate of destination data : 16000, channel of destination data : 1
+[14:21:49.052] I (6389) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:21:49.052] I (6399) AUDIO_PIPELINE: Pipeline started
+[14:21:49.052] I (6429) FATFS_STREAM: File size: 6410 byte, file position: 0
+[14:21:49.052] I (6429) CODEC_ELEMENT_HELPER: The element is 0x3c20abc4. The reserve data 2 is 0x0.
+[14:21:49.052] W (6439) FATFS_STREAM: No more data, ret:0
+[14:21:49.052] I (6439) AUDIO_ELEMENT: IN-[file] AEL_IO_DONE,0
+[14:21:49.052] I (6249) MAIN: [TESTCASE] [SYS] ready
+[14:21:49.052] I (6449) MAIN: System Ready & Running
+[14:21:49.152] I (6479) DRV8311: Enter into es8311_mute(), mute = 0
+[14:21:49.152] 
+[14:21:49.152] I (6479) TONE_PLAYER: Tone fmt: 16000/16/1. Resampling to 16000Hz/1ch
+[14:21:49.915] I (7299) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:21:49.915] I (7299) MCU_COMM: ff ff 07 00 68 68 68 13 00 52
+[14:21:50.125] I (7519) AUDIO_ELEMENT: IN-[mp3] AEL_IO_DONE,-2
+[14:21:50.888] I (8299) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:21:50.888] I (8299) MCU_COMM: ff ff 07 00 b4 b4 78 8c 00 73
+[14:21:50.888] I (8299) CORE_INTENT: Mounted popup FSM closed by action finished event (success=1)
+[14:21:50.988] I (8299) APP_IDLE: Action finished, keeping action player task alive
+[14:21:50.989] I (8319) MP3_DECODER: Closed
+[14:21:51.089] I (8419) AUDIO_ELEMENT: IN-[rsp] AEL_IO_DONE,-2
+[14:21:51.089] I (8489) AUDIO_ELEMENT: IN-[i2s] AEL_IO_DONE,-2
+[14:21:51.089] I (8489) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:51.089] 
+[14:21:51.189] W (8539) AUDIO_ELEMENT: [file] Element already stopped
+[14:21:51.189] W (8539) AUDIO_ELEMENT: [mp3] Element already stopped
+[14:21:51.189] W (8539) AUDIO_ELEMENT: [rsp] Element already stopped
+[14:21:51.189] W (8539) AUDIO_ELEMENT: [i2s] Element already stopped
+[14:21:51.189] I (8539) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:51.190] 
+[14:21:53.166] I (10529) esp_netif_handlers: sta ip: 192.168.1.81, mask: 255.255.254.0, gw: 192.168.1.1
+[14:21:53.166] I (10529) WIFI_MGR: Got IP: 192.168.1.81
+[14:21:53.166] I (10529) WIFI_MGR: Connected to BSSID=54:16:51:d0:37:af RSSI=-35 ch=6
+[14:21:53.166] I (10529) MAIN: Wi-Fi Connected
+[14:21:53.166] I (10539) LED_TOOLS: Mode change: 3 -> 0
+[14:21:53.166] I (10539) CLOUD_CTRL: Timezone configured: CST-8
+[14:21:53.166] I (10539) APP_XIMALAYA: [XIMALAYA_BENEFIT] network ready; schedule boot status query
+[14:21:53.166] I (10549) ntp_sync: ntp_sync_start() called with timezone: CST-8
+[14:21:53.166] I (10559) ntp_sync: Initializing SNTP, Timezone: CST-8
+[14:21:53.166] I (10559) CLOUD: Connecting to: wss://wss.robosen.cn/websocket?sn=MNWFCGD15V00CL&bt_mac=E8:F6:0A:A6:83:86
+[14:21:53.166] I (10569) CLOUD: WSS enabled: using ESP x509 cert bundle
+[14:21:53.166] I (10559) ntp_sync: Trying HTTP NTP sync from robosen server...
+[14:21:53.255] I (10579) websocket_client: Started
+[14:21:53.255] I (10579) CLOUD_CTRL: OTA check URL: https://intelligentcloud.robosen.cn/cloud/firmware/find/
+[14:21:53.255] I (10589) OTA_CORE: Init
+[14:21:53.255] I (10599) OTA_CORE: State Change -> 0
+[14:21:53.255] I (10599) CLOUD_CTRL: OTA check started: Wi-Fi + NTP flow
+[14:21:53.255] I (10599) OTA_CORE: [TESTCASE] [OTA] task_started
+[14:21:53.255] I (10599) OTA_MCU_UPDATE: Skip MCU OTA trigger: doll_id=MINI-WOODY reason=1 duplicate=0 target=MINI-EVE
+[14:21:53.255] I (10619) WIFI_MGR: Successfully configured backup DNS: 223.5.5.5
+[14:21:53.255] I (10609) OTA_CORE: OTA Task Started
+[14:21:53.255] I (10619) WIFI_MGR: Successfully configured fallback DNS: 8.8.8.8
+[14:21:53.255] I (10559) TONE_PLAYER: [TESTCASE] [AUDIO] play_prompt=wifi_connected.mp3
+[14:21:53.255] I (10639) TONE_PLAYER: Playing: /resource/zh-CN/wifi_connected.mp3
+[14:21:53.255] I (10649) TONE_PLAYER: Tone I2S clock set to 16000Hz/16bit/1ch (main_audio_present=0)
+[14:21:53.255] I (10629) APP_IDLE: Idle DND mode enabled
+[14:21:53.255] I (10649) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:53.255] I (10659) OTA_CORE: State Change -> 1
+[14:21:53.255] I (10659) OTA_TRANS: Checking OTA update sn=MNWFCGD15V00CL version=1.1.34 resourceType=6
+[14:21:53.355] I (10669) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:53.355] 
+[14:21:53.355] I (10699) AUDIO_THREAD: The file task allocate stack on internal memory
+[14:21:53.355] I (10699) AUDIO_ELEMENT: [file-0x3c20aa34] Element task created
+[14:21:53.355] I (10699) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:21:53.355] I (10699) AUDIO_ELEMENT: [mp3-0x3c20abc4] Element task created
+[14:21:53.355] I (10709) AUDIO_THREAD: The rsp task allocate stack on external memory
+[14:21:53.355] I (10719) AUDIO_ELEMENT: [rsp-0x3c20ad38] Element task created
+[14:21:53.355] I (10729) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:21:53.355] I (10729) AUDIO_ELEMENT: [i2s-0x3c20aff4] Element task created
+[14:21:53.355] I (10729) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8252464 Bytes, Inter:82555 Bytes, Dram:82555 Bytes, Dram largest free:31744Bytes
+[14:21:53.355] 
+[14:21:53.355] I (10749) AUDIO_ELEMENT: [file] AEL_MSG_CMD_RESUME,state:1
+[14:21:53.355] I (10749) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:21:53.355] I (10759) MP3_DECODER: MP3 opened
+[14:21:53.355] I (10759) AUDIO_ELEMENT: [rsp] AEL_MSG_CMD_RESUME,state:1
+[14:21:53.456] I (10769) RSP_FILTER: sample rate of source data : 16000, channel of source data : 1, sample rate of destination data : 16000, channel of destination data : 1
+[14:21:53.456] I (10779) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:21:53.456] I (10779) esp-x509-crt-bundle: Certificate validated
+[14:21:53.456] I (10779) AUDIO_PIPELINE: Pipeline started
+[14:21:53.456] I (10789) FATFS_STREAM: File size: 5870 byte, file position: 0
+[14:21:53.456] I (10799) CODEC_ELEMENT_HELPER: The element is 0x3c20abc4. The reserve data 2 is 0x0.
+[14:21:53.456] W (10819) FATFS_STREAM: No more data, ret:0
+[14:21:53.456] I (10829) AUDIO_ELEMENT: IN-[file] AEL_IO_DONE,0
+[14:21:53.456] I (10869) DRV8311: Enter into es8311_mute(), mute = 0
+[14:21:53.456] 
+[14:21:53.456] I (10879) TONE_PLAYER: Tone fmt: 16000/16/1. Resampling to 16000Hz/1ch
+[14:21:53.556] I (10939) esp-x509-crt-bundle: Certificate validated
+[14:21:53.767] I (11159) ntp_sync: HTTP Time synchronized successfully: Tue Dec  1 14:21:53 2026
+[14:21:53.767] I (11159) CLOUD_CTRL: [TESTCASE] [NET] ntp_sync_completed
+[14:21:53.767] I (11159) CLOUD_CTRL: NTP sync completed, success=1
+[14:21:53.767] W (11159) CLOUD: Cloud client is stale and reconnect is already pending
+[14:21:53.978] I (11309) APP_XIMALAYA: [XIMALAYA_BENEFIT] begin probe time_synced=true wait_ms=750
+[14:21:53.978] I (11309) APP_XM_BRIDGE: Loaded Ximalaya app history: records=3 normalized=3 bytes=8808
+[14:21:53.978] W (11319) AUDIO_PLAYER: Audio player already initialized
+[14:21:53.978] I (11319) APP_XM_BRIDGE: [XIMALAYA_BENEFIT] request server status
+[14:21:53.978] I (11359) XY_HTTP: XmIotHttp---> GET /ximalayaos-openapi-xm/device/benefits/exchange_status
+[14:21:53.978] I (11369) CLOUD: WebSocket CONNECTED
+[14:21:53.978] I (11379) CLOUD: Sending AES key request
+[14:21:54.079] I (11379) CLOUD: AES key request body: {"sn":"MNWFCGD15V00CL","type":"request","identity":"dev","data":{"param":"880b583aa0e37ec58bfec388a5400c02","timestamp":"1796106113","key":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0uvaGiRWNSZpeadQLfGHOBvwy9iqWeSpFJwEuV3f7uFxr8uT6KStKfEFZA1Gxwl17rJr9z30BYMgfWv2yXW/xUnhtpPdlGV0Rfu4qN0KcTSYttf2oFBfH2x1eiZL/C8mCgo49w4VlN5GqOGLjnqOAIrHj/Tsz5XPWLsJsSS77vtMwYUCzsJ2lTrzFK3a15/6pRZlKqPYngyB062Q+rvR29/5jXR1/925OpzBBs/vOnY9B79ScznyBVVLjU6MDv0ikCwYeNrsrWmtqc9d9ztqnCnDTXVPnO76tOyGle/bp8vsWeJfJOiylQHdo8C1SA7jGcIbxRMdhTS8WuOnxJq5kQIDAQAB","flag":"33e580b337e083f5bc8981d2870565ad"}}
+[14:21:54.079] I (11429) CLOUD_CTRL: Cloud connected
+[14:21:54.079] I (11429) APP_XIMALAYA: [XIMALAYA_BENEFIT] network ready; schedule boot status query
+[14:21:54.279] I (11579) OTA_TRANS: Got response (335 bytes): {"code":2000,"msg":"","data":{"newversioninfo":[{"version":"1130","updatetype":6,"type":2,"description":"MINI全网升级调整智能体","path":"https://robotstatic.robosen.cn/IntelligentCloudFiles/MINIAICN_1130_20260921_162725.bin","size":4704067,"md5":"adffdf6643e1e2d3ef4421f71831c23a","created":"2026-09-18 15:08:45"}]},"total":1}
+[14:21:54.279] I (11609) OTA_CORE: Server Version: 1130, Current Version: 1.1.34
+[14:21:54.279] I (11609) OTA_CORE: No update needed (server=1130 current=1.1.34 cmp=-4)
+[14:21:54.279] I (11619) CLOUD: MSG type=request ret_code=2000
+[14:21:54.279] I (11619) APP_IDLE: Idle DND mode disabled
+[14:21:54.279] I (11619) CLOUD_CTRL: Cloud request ack received
+[14:21:54.279] I (11629) APP_IDLE: Loaded 3 pose action file(s) from /sdcard/SysAction
+[14:21:54.279] I (11639) APP_IDLE: Scheduled next pose action in 120000 ms
+[14:21:54.279] I (11639) OTA_CORE: State Change -> 0
+[14:21:54.380] I (11719) XY_HTTP: exchange_status response: transport=ESP_OK http_status=200 len=87 body={"code":0,"ret":0,"msg":"success","data":{"value":3,"name":"设备已参与过活动"}}
+[14:21:54.380] I (11729) APP_XM_BRIDGE: [XIMALAYA_BENEFIT] status response rc=0
+[14:21:54.380] I (11729) APP_XIMALAYA: [XIMALAYA_BENEFIT] server status=claimed persisted=true
+[14:21:54.380] I (11749) XY_HTTP: XmIotHttp---> GET /ximalayaos-openapi-xm/xfm/user/get_all_vip
+[14:21:54.380] I (11759) CORE_INTENT: Event received: notifications/time_tick
+[14:21:54.380] I (11759) CORE_ALARM: Doll inserted: MINI-WOODY (was: <none>)
+[14:21:54.380] I (11759) CORE_ALARM: Alarm store file /sdcard/.context/alarms.json does not exist; starting with empty collection
+[14:21:54.380] I (11779) AUDIO_ELEMENT: IN-[mp3] AEL_IO_DONE,-2
+[14:21:54.480] I (11839) APP_XIMALAYA: [XIMALAYA_BENEFIT] release temporary boot SDK service
+[14:21:54.480] I (11839) SW_TIMING: bridge deinit history retained in PSRAM elapsed=0 ms
+[14:21:54.480] I (11839) SW_TIMING: bridge exit buried upload=skipped
+[14:21:54.480] I (11849) SW_TIMING: sdk app deinit timer/buried cleanup=0 ms
+[14:21:54.691] I (12109) CLOUD_CRYPTO: RSA decryption OK, len=32
+[14:21:54.791] I (12109) CLOUD_CRYPTO: AES session key set
+[14:21:54.791] I (12109) CLOUD: [TESTCASE] [NET] rsa_handshake_done
+[14:21:54.791] I (12119) CLOUD: AES key obtained via RSA handshake
+[14:21:54.791] I (12129) CLOUD: Sent report msgtype=1001
+[14:21:54.891] I (12249) SW_TIMING: sdk http thread stop wait=396 ms polls=0
+[14:21:54.891] I (12249) SW_TIMING: sdk http thread stop cleanup=0 ms total=398 ms
+[14:21:54.891] I (12249) SW_TIMING: sdk app deinit http thread=398 ms
+[14:21:54.891] I (12249) SW_TIMING: sdk player core stop/destroy=0 ms
+[14:21:54.891] I (12259) SW_TIMING: sdk player core runtime free=0 ms
+[14:21:54.891] I (12259) SW_TIMING: sdk player core history cache ret=0 bytes=336 elapsed=0 ms
+[14:21:54.891] I (12269) SW_TIMING: sdk player core deinit total=15 ms
+[14:21:54.891] I (12269) SW_TIMING: sdk player task destroy wait=21 ms polls=0 send_ret=0
+[14:21:54.892] I (12279) SW_TIMING: sdk player task destroy cleanup=0 ms total=28 ms
+[14:21:54.892] I (12289) SW_TIMING: sdk player interface deinit total=35 ms
+[14:21:54.892] I (12289) SW_TIMING: sdk app deinit player=39 ms
+[14:21:54.892] I (12299) SW_TIMING: sdk app deinit complete total=451 ms
+[14:21:54.892] I (12299) SW_TIMING: sdk main task destroy wait=459 ms polls=0 send_ret=0
+[14:21:54.979] I (12309) CLOUD: MSG type=report ret_code=2000
+[14:21:54.979] I (12309) SW_TIMING: sdk main task destroy cleanup=0 ms total=463 ms
+[14:21:54.980] I (12309) CLOUD: [TESTCASE] [NET] cloud_registered
+[14:21:54.980] I (12319) SW_TIMING: sdk sdk unified shutdown params=0 ms total=474 ms ret=0
+[14:21:54.980] I (12319) CLOUD: Device registered with cloud
+[14:21:54.980] I (12329) SW_TIMING: bridge sdk unified shutdown ret=0 elapsed=489 ms
+[14:21:54.980] I (12329) CLOUD_CTRL: Cloud report ack ret=2000 msgtype=2001
+[14:21:54.980] I (12349) CLOUD_CTRL: Cloud registered
+[14:21:54.980] I (12339) SW_TIMING: bridge deinit complete total=502 ms
+[14:21:54.980] I (12349) APP_REALTIME_CHAT: [VIP_PLAN] HTTP+WSS query trigger=ws_registered user_present=1
+[14:21:54.980] I (12359) APP_REALTIME_CHAT: [VIP_PLAN][QUERY][BEGIN] user_id=森汉_RMJO_1587 wait=0 http=1 encrypted_ready=1
+[14:21:54.980] I (12369) CLOUD: [MINIAIVIP][QUERY][TX] payload={"operation":1,"user_id":"森汉_RMJO_1587"}
+[14:21:54.980] I (12379) CLOUD: [MINIAIVIP][QUERY][TX] plaintext_frame={"sn":"MNWFCGD15V00CL","type":"miniAIVIP","identity":"dev","data":{"operation":1,"user_id":"森汉_RMJO_1587"}}
+[14:21:55.068] I (12399) CLOUD: [MINIAIVIP][QUERY][TX] wire_frame={"sn":"MNWFCGD15V00CL","type":"miniAIVIP","identity":"dev","data":"vRJNvcnJ3ACg+7o/SUKFchqF4iMmSvJH4iftlmM/G3RkbYfBKz5H7cHTGJ31Kghu"}
+[14:21:55.068] I (12419) CLOUD: [MINIAIVIP][QUERY][TX] websocket_result=133
+[14:21:55.068] I (12419) CLOUD: [VIP_PLAN] operation=1 query sent
+[14:21:55.068] I (12419) APP_REALTIME_CHAT: [VIP_PLAN] dual query started: WSS operation=1 + HTTP detail
+[14:21:55.068] I (12429) CLOUD: [MINIAI][UPLOAD] payload={"user_id":"森汉_RMJO_1587","device_id":"c71dd135c5a04c558c3bd7a0ff8ad960","doll_id":"MINI-WOODY","user_doll_name":"胡迪","current_status":1}
+[14:21:55.068] I (12429) CLOUD: Sending heartbeat for now-playing state change
+[14:21:55.068] I (12449) CLOUD: [TESTCASE] [NET] miniai_doll_update
+[14:21:55.068] I (12449) CLOUD: [TESTCASE] [NET] heartbeat_sent
+[14:21:55.068] I (12459) CLOUD: Sent miniAI doll update: device_id_present=1 doll_id_present=1 user_doll_name_len=6 current_status=1
+[14:21:55.167] I (12459) CLOUD: Heartbeat payload: {"version":"V1.1.34","buildid":"0","suspend_enable":"on","suspend_time":180,"robot_list":[],"env":"product","wakeup_hi":"on","role":"","tts_speaker":0,"poweroff_time":10,"speed":100,"pitch":100,"spark_model":1,"doll_id":"MINI-WOODY","user_doll_name":"胡迪","wiFi_info":"robosen","volume":60,"chat_state":2,"play_status":2}
+[14:21:55.167] I (12469) CLOUD_CTRL: miniAI doll update retry on cloud registered sent
+[14:21:55.167] I (12499) CLOUD: Heartbeat encrypted message len=513
+[14:21:55.167] I (12459) MP3_DECODER: Closed
+[14:21:55.168] I (12429) RTC_VIP_HTTP: [VIP_HTTP][QUERY][TX] env=prod url=https://mini.robosenhub.cn/mini/vip/device/detail/ body={"sn":"MNWFCGD15V00CL","user_id":"森汉_RMJO_1587"}
+[14:21:55.168] I (12539) APP_XIMALAYA: Ximalaya VIP info: result=ok login=1 is_vip=0 data_valid_flag=1 vip_expires_in=1789919999 vip_expires_in_str=2026-09-20 now=1796106114 expired=1 active=0 status=2
+[14:21:55.168] I (12549) CLOUD_CTRL: Business response: seq=7 bytes=365 chunks=1
+[14:21:55.168] I (12569) CLOUD: MSG type=miniAIVIP ret_code=2000
+[14:21:55.256] I (12569) CLOUD: [MINIAIVIP][RX] wire_frame={"ret_code": 2000, "type": "miniAIVIP", "data": "n8kwdp1L2HhblY8r31RaGemDMxVF13HvJDuDmiqURaD7Ia2TVw6HOhgeOg5IzvxHOU6X1GKFpR7M6ObymHwrvD7f4WodtEe6Bw/27/OqJlhWr5e0INbkJDNjja247RHaz+zeBgv/hJOUUnFHfIusGeFJVPqRPWv470hGX5qzE2CwBcKRVImRtOTS5udF0p+3ey5M/rVK/pPzIjgL506C6P4Z0VJedPrqjZxp/BYz0WY6BfMWv09C9QdO54bji3WG/Q8tZjI7HcgeO4DSwbFHtyIZ70j04WInYbINUt8irN9OapcmUFRH573Vxek3nNqQN0N5kAhofmre3zd/VvPbjhNcxeWV+ivqKcNv5TJboTA0D/acF0T7u4nANDRVexh5EPcZFtZahR2w8u3ldTzRQeiVjXSUrDCEXDGtRBX6IzM1afcfX0gyfksNYSbKBQ0nyev1kBWGh5pPuxJa9JgiHGMLHKRa5RSjHKWQcnS86QYYonSZSTrdOV0nmlx0UBXPOEA2GSrDvUjnB85iPTxF9w=="}
+[14:21:55.256] I (12589) AUDIO_ELEMENT: IN-[rsp] AEL_IO_DONE,-2
+[14:21:55.256] I (12629) CLOUD: [MINIAIVIP][QUERY][RX] ret_code=2000 identity= decrypted_data={"package_info":{"charge_type":0,"sn":"MNWFCGD15V00CL","package_id":"basic_001","package_code":"BASIC_STANDARD","package_name":"基础版","plan_type":1,"duration_type":null},"daily_info":{"daily_limit":150,"daily_remaining":150,"daily_remaining_percent":100},"quota_info":{"total_quota":null,"remaining_quota":null,"remaining_percent":null,"period_end":null}}
+[14:21:55.345] I (12669) APP_REALTIME_CHAT: [VIP_PLAN][QUERY][RX_EVENT] inflight=1 user_id=森汉_RMJO_1587 payload={"type":"miniAIVIP","ret_code":2000,"identity":"","data":{"package_info":{"charge_type":0,"sn":"MNWFCGD15V00CL","package_id":"basic_001","package_code":"BASIC_STANDARD","package_name":"基础版","plan_type":1,"duration_type":null},"daily_info":{"daily_limit":150,"daily_remaining":150,"daily_remaining_percent":100},"quota_info":{"total_quota":null,"remaining_quota":null,"remaining_percent":null,"period_end":null}}}
+[14:21:55.345] I (12689) AUDIO_ELEMENT: IN-[i2s] AEL_IO_DONE,-2
+[14:21:55.345] I (12709) APP_REALTIME_CHAT: [VIP_PLAN][QUERY][PROCESS] source=WSS transport=ESP_OK code=2000 inflight=1 data={"package_info":{"charge_type":0,"sn":"MNWFCGD15V00CL","package_id":"basic_001","package_code":"BASIC_STANDARD","package_name":"基础版","plan_type":1,"duration_type":null},"daily_info":{"daily_limit":150,"daily_remaining":150,"daily_remaining_percent":100},"quota_info":{"total_quota":null,"remaining_quota":null,"remaining_percent":null,"period_end":null}}
+[14:21:55.345] I (12719) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:55.345] 
+[14:21:55.445] I (12759) CORE_INTENT: Event received: notifications/time_tick
+[14:21:55.445] I (12729) esp-x509-crt-bundle: Certificate validated
+[14:21:55.445] I (12809) RTC_USAGE: [VIP_PLAN] applied charge=0 plan=1 daily_limit=0 total_quota=0 period_end=0
+[14:21:55.445] I (12809) APP_REALTIME_CHAT: [VIP_PLAN] WSS valid package code=2000 apply=ESP_OK
+[14:21:55.445] I (12819) APP_REALTIME_CHAT: [VIP_PLAN][QUERY][DONE] user_id=森汉_RMJO_1587 result=ESP_OK http_done=0 ws_started=1 ws_done=1 no_package=0
+[14:21:55.445] W (12829) AUDIO_ELEMENT: [file] Element already stopped
+[14:21:55.445] W (12829) AUDIO_ELEMENT: [mp3] Element already stopped
+[14:21:55.445] W (12839) AUDIO_ELEMENT: [rsp] Element already stopped
+[14:21:55.446] I (12839) CLOUD: MSG type=miniAI ret_code=2000
+[14:21:55.446] W (12839) AUDIO_ELEMENT: [i2s] Element already stopped
+[14:21:55.446] I (12849) CLOUD: miniAI ack doll_id=(missing)
+[14:21:55.446] I (12859) CLOUD_CTRL: Cloud miniAI ack doll_id=(missing)
+[14:21:55.546] I (12859) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:55.546] 
+[14:21:55.546] I (12859) CLOUD: MSG type=heart ret_code=2000
+[14:21:55.546] I (12879) CLOUD_CTRL: Unsupported Ximalaya sub_type=albums_get
+[14:21:55.546] I (12879) CLOUD_CTRL: Business response: seq=8 bytes=155 chunks=1
+[14:21:55.546] I (12909) CLOUD_CTRL: Business response: seq=9 bytes=1012 chunks=1
+[14:21:56.088] I (13429) RTC_VIP_HTTP: [VIP_HTTP][QUERY][RX] transport=ESP_OK http_status=200 body={"code": 2000, "data": {"package_info": {"charge_type": 0, "sn": "MNWFCGD15V00CL", "package_id": "basic_001", "package_code": "BASIC_STANDARD", "package_name": "基础版", "plan_type": 1, "duration_type": null}, "daily_info": {"daily_limit": 150, "daily_remaining": 150, "daily_remaining_percent": 100.0}, "quota_info": {"total_quota": null, "remaining_quota": null, "remaining_percent": null, "period_end": null}}}
+[14:21:56.088] W (13459) APP_REALTIME_CHAT: [VIP_PLAN] discard stale HTTP query response
+[14:21:56.299] I (13699) INPUT_PROD: Raw button event: source=4 mapped_key=2 cmd=PRESSED
+[14:21:56.399] I (13729) INPUT_PROD: Raw button event: source=6 mapped_key=0 cmd=PRESSED
+[14:21:56.399] I (13729) INPUT_PROD: Clearing pending input debounce: key=2 val=1 (combo_matched)
+[14:21:56.399] I (13729) INPUT_PROD: Input Event sent: ID=99, Val=1
+[14:21:56.399] I (13729) CORE_INTENT: Event received: notifications/input
+[14:21:56.399] I (13729) INPUT_PROD: Combo Event: Play + VolUp sent
+[14:21:56.399] I (13739) CORE_INTENT: [TESTCASE] [POPUP] combo_authorized
+[14:21:56.399] I (13749) CORE_INTENT: Popup authorized for 15s via combo.
+[14:21:56.399] I (13749) ACTION_PLAYER: Executing Robot Popup Request...
+[14:21:56.399] I (13759) CORE_INTENT: Event received: notifications/time_tick
+[14:21:56.399] I (13769) ACTION_PLAYER: Executing extraction sequence: highest -> lowest
+[14:21:56.399] I (13769) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:21:56.399] I (13779) MCU_COMM: ff ff 07 00 68 68 68 13 00 52
+[14:21:56.499] I (13859) INPUT_PROD: Raw button event: source=4 mapped_key=2 cmd=RELEASE
+[14:21:56.500] I (13859) INPUT_PROD: Suppressing individual key while combo latched: key=2 cmd=2
+[14:21:56.600] I (13979) INPUT_PROD: Raw button event: source=6 mapped_key=0 cmd=RELEASE
+[14:21:56.600] I (13979) INPUT_PROD: Combo latch released
+[14:21:56.600] I (13979) INPUT_PROD: Suppressing individual key while combo latched: key=0 cmd=2
+[14:21:57.363] I (14759) CORE_INTENT: Event received: notifications/time_tick
+[14:21:57.363] I (14779) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:21:57.363] I (14779) MCU_COMM: ff ff 07 00 fa fa fa fa 00 ef
+[14:21:57.363] I (14779) APP_IDLE: Action finished, keeping action player task alive
+[14:21:57.457] I (14779) TONE_PLAYER: [TESTCASE] [AUDIO] play_prompt=robot_can_popup.mp3
+[14:21:57.457] I (14789) TONE_PLAYER: Playing: /resource/zh-CN/robot_can_popup.mp3
+[14:21:57.458] I (14789) TONE_PLAYER: Tone I2S clock set to 16000Hz/16bit/1ch (main_audio_present=0)
+[14:21:57.458] I (14799) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:21:57.458] I (14809) DRV8311: Enter into es8311_mute(), mute = 1
+[14:21:57.458] 
+[14:21:57.458] I (14829) AUDIO_THREAD: The file task allocate stack on internal memory
+[14:21:57.458] I (14829) AUDIO_ELEMENT: [file-0x3c20aa34] Element task created
+[14:21:57.458] I (14829) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:21:57.458] I (14829) AUDIO_ELEMENT: [mp3-0x3c20abc4] Element task created
+[14:21:57.458] I (14839) AUDIO_THREAD: The rsp task allocate stack on external memory
+[14:21:57.458] I (14849) AUDIO_ELEMENT: [rsp-0x3c20ad38] Element task created
+[14:21:57.458] I (14849) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:21:57.458] I (14859) AUDIO_ELEMENT: [i2s-0x3c20aff4] Element task created
+[14:21:57.558] I (14859) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8272976 Bytes, Inter:103479 Bytes, Dram:103479 Bytes, Dram largest free:31744Bytes
+[14:21:57.558] 
+[14:21:57.558] I (14879) AUDIO_ELEMENT: [file] AEL_MSG_CMD_RESUME,state:1
+[14:21:57.558] I (14879) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:21:57.558] I (14889) MP3_DECODER: MP3 opened
+[14:21:57.558] I (14889) AUDIO_ELEMENT: [rsp] AEL_MSG_CMD_RESUME,state:1
+[14:21:57.558] I (14899) RSP_FILTER: sample rate of source data : 16000, channel of source data : 1, sample rate of destination data : 16000, channel of destination data : 1
+[14:21:57.558] I (14909) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:21:57.558] I (14909) AUDIO_PIPELINE: Pipeline started
+[14:21:57.558] I (14939) FATFS_STREAM: File size: 17642 byte, file position: 0
+[14:21:57.559] I (14949) CODEC_ELEMENT_HELPER: The element is 0x3c20abc4. The reserve data 2 is 0x0.
+[14:21:57.659] I (14999) DRV8311: Enter into es8311_mute(), mute = 0
+[14:21:57.659] 
+[14:21:57.659] I (14999) TONE_PLAYER: Tone fmt: 16000/16/1. Resampling to 16000Hz/1ch
+[14:21:58.421] I (15759) CORE_INTENT: Event received: notifications/time_tick
+[14:21:59.294] I (16649) gpio: GPIO[14]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.294] I (16649) gpio: GPIO[13]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.294] I (16649) gpio: GPIO[12]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.294] I (16659) gpio: GPIO[11]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.295] I (16669) gpio: GPIO[10]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.295] I (16679) gpio: GPIO[9]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.295] I (16689) gpio: GPIO[0]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.295] I (16689) gpio: GPIO[0]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.295] I (16699) gpio: GPIO[0]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.395] I (16709) gpio: GPIO[0]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:21:59.395] I (16719) INPUT_PROD: SD Card raw event cmd=3
+[14:21:59.395] I (16759) CORE_INTENT: Event received: notifications/time_tick
+[14:21:59.716] W (17059) FATFS_STREAM: No more data, ret:0
+[14:21:59.716] I (17059) AUDIO_ELEMENT: IN-[file] AEL_IO_DONE,0
+[14:21:59.716] I (17119) CORE_INTENT: Event received: notifications/input
+[14:21:59.717] I (17119) CORE_INTENT: Robot removal authorized and completed.
+[14:21:59.717] W (17119) ACTION_PLAYER: Emergency abort: dropped 0 pending action request(s)
+[14:21:59.717] I (17119) ACTION_PLAYER: Resetting popup servos to lowest angle=250
+[14:21:59.803] I (17129) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:21:59.803] I (17119) INPUT_PROD: Stable SD Card Input Event sent: Val=0
+[14:21:59.803] I (17129) MCU_COMM: ff ff 07 00 fa fa fa fa 00 ef
+[14:21:59.803] I (17139) CORE_INTENT: [TESTCASE] [SDCARD] synced_status=0
+[14:21:59.803] I (17139) CORE_INTENT: Ticking BT: idle_bt_root
+[14:21:59.803] I (17149) CORE_INTENT: SD card status synced from main: 0
+[14:21:59.803] I (17149) CORE_INTENT: BT Tick Result: 1
+[14:21:59.803] I (17159) APP_IDLE: Doll removed or mount error, cleared SysAction sequence state
+[14:21:59.803] I (17169) CLOUD: [MINIAI][UPLOAD] payload={"user_id":"森汉_RMJO_1587","device_id":"c71dd135c5a04c558c3bd7a0ff8ad960","doll_id":"MINI-WOODY","user_doll_name":"胡迪","current_status":2}
+[14:21:59.803] I (17189) CLOUD: [TESTCASE] [NET] miniai_doll_update
+[14:21:59.803] I (17189) CLOUD: Sent miniAI doll update: device_id_present=1 doll_id_present=1 user_doll_name_len=6 current_status=2
+[14:21:59.803] W (17199) MAIN: Start popup-lowest guard (trigger=sdcard_absent_or_error)
+[14:21:59.803] I (17209) MAIN: Dispatched role system event: id=1 present=0
+[14:21:59.803] I (17209) ACTION_PLAYER: Resetting popup servos to lowest angle=250
+[14:21:59.904] I (17219) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:21:59.904] I (17219) MAIN: SD card status worker handled status=0 stack_hwm=10184 words
+[14:21:59.904] I (17219) MCU_COMM: ff ff 07 00 fa fa fa fa 00 ef
+[14:21:59.904] I (17209) CORE_INTENT: Event received: notifications/system
+[14:21:59.904] I (17239) MAIN: Popup-lowest guard success on attempt 1/6
+[14:21:59.904] I (17239) CLOUD: MSG type=heart ret_code=2000
+[14:21:59.904] I (17249) CORE_INTENT: Ticking BT: idle_bt_root
+[14:21:59.904] I (17249) CORE_INTENT: BT Tick Result: 1
+[14:21:59.904] I (17299) CLOUD: MSG type=miniAI ret_code=2000
+[14:21:59.904] I (17299) CLOUD: miniAI ack doll_id=(missing)
+[14:21:59.904] I (17299) CLOUD_CTRL: Cloud miniAI ack doll_id=(missing)
+[14:22:00.335] I (17759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:00.436] I (17759) CORE_ALARM: Doll removed: MINI-WOODY
+[14:22:01.309] I (18629) CLOUD_CTRL: Unsupported Ximalaya sub_type=albums_get
+[14:22:01.309] I (18629) CLOUD_CTRL: Business response: seq=10 bytes=156 chunks=1
+[14:22:01.409] I (18729) CLOUD_CTRL: Business response: seq=11 bytes=151 chunks=1
+[14:22:01.409] I (18759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:02.392] I (19759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:02.493] I (19869) AUDIO_ELEMENT: IN-[mp3] AEL_IO_DONE,-2
+[14:22:03.145] I (20549) MP3_DECODER: Closed
+[14:22:03.245] I (20659) AUDIO_ELEMENT: IN-[rsp] AEL_IO_DONE,-2
+[14:22:03.345] I (20759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:03.345] I (20759) AUDIO_ELEMENT: IN-[i2s] AEL_IO_DONE,-2
+[14:22:03.346] I (20759) DRV8311: Enter into es8311_mute(), mute = 1
+[14:22:03.346] 
+[14:22:03.446] W (20809) AUDIO_ELEMENT: [file] Element already stopped
+[14:22:03.446] W (20809) AUDIO_ELEMENT: [mp3] Element already stopped
+[14:22:03.446] W (20809) AUDIO_ELEMENT: [rsp] Element already stopped
+[14:22:03.446] W (20809) AUDIO_ELEMENT: [i2s] Element already stopped
+[14:22:03.446] I (20809) DRV8311: Enter into es8311_mute(), mute = 1
+[14:22:03.446] 
+[14:22:04.429] I (21759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:05.192] I (22579) CLOUD: MSG type=heart ret_code=2000
+[14:22:05.403] I (22759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:06.386] I (23759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:07.369] I (24759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:08.353] I (25759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:09.336] I (26759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:09.767] I (27099) SDCARD: Using 4-line SD mode,  base path=/sdcard
+[14:22:09.767] I (27099) gpio: GPIO[14]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:22:09.768] I (27099) gpio: GPIO[13]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:22:09.768] I (27109) gpio: GPIO[12]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:22:09.768] I (27129) gpio: GPIO[11]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:22:09.768] I (27129) gpio: GPIO[10]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:22:09.768] I (27139) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+[14:22:09.868] I (27279) CLOUD: MSG type=heart ret_code=2000
+[14:22:10.078] I (27469) gpio: GPIO[9]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+[14:22:10.079] I (27469) SDCARD: CID name EASTC!
+[14:22:10.079] 
+[14:22:10.079] I (27469) INPUT_PROD: SD Card raw event cmd=2
+[14:22:10.400] I (27759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:10.500] I (27869) CORE_INTENT: Event received: notifications/input
+[14:22:10.500] I (27869) ACTION_PLAYER: Robot detected on boot, resetting posture silently...
+[14:22:10.500] I (27869) CORE_INTENT: Ticking BT: idle_bt_root
+[14:22:10.500] I (27869) INPUT_PROD: Stable SD Card Input Event sent: Val=1
+[14:22:10.500] I (27869) CORE_INTENT: BT Tick Result: 1
+[14:22:10.500] I (27869) ACTION_PLAYER: [TESTCASE] [POPUP] execute_insertion
+[14:22:10.500] I (27889) MAIN: [TESTCASE] [SDCARD] detected_doll_id=MINI-WOODY
+[14:22:10.500] I (27889) ACTION_PLAYER: Executing insertion sequence: mcu_initial_pose -> wait 1s -> highest -> standby
+[14:22:10.500] I (27889) MAIN: Detected doll_id from SD card: MINI-WOODY
+[14:22:10.500] I (27899) MCU_COMM: Sending pose command frame (cmd=0x03):
+[14:22:10.500] I (27909) MCU_COMM: ff ff 32 03 68 68 68 13 00 00 00 00 00 00 00 00
+[14:22:10.600] I (27909) CTX_MGR: Loaded from JSON
+[14:22:10.600] I (27919) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:10.600] I (27919) MAIN: Synced dolls[] record (reason=doll_context_update)
+[14:22:10.600] I (27929) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:10.601] I (27939) MCU_COMM: 00 00 00 00 80
+[14:22:10.601] I (27959) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:10.601] I (27959) MCU_COMM: ff ff 04 03 4f 4b a1
+[14:22:10.601] I (27959) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x03 total=7
+[14:22:10.601] I (28009) RTC_PROFILE: Loaded editable realtime profile: doll=MINI-WOODY source=sdcard mode=custom_1 inherited_resource=1
+[14:22:10.687] W (28009) RTC_PROFILE: No readable /sdcard/aliyun_realtime.json; using doll/default service: ws_url=wss://dashscope.aliyuncs.com/api-ws/v1/inference speaker=cosyvoice-v3.5-plus-hudi-a528aa91d91e4beab1ef260045ed923e
+[14:22:10.687] I (28029) CLOUD: Cached doll_id: MINI-WOODY
+[14:22:10.687] I (28039) MAIN: Loaded user_doll_name from /sdcard/.config/DEVICENAME (len=10)
+[14:22:10.687] I (28039) CTX_MGR: Loaded from JSON
+[14:22:10.687] I (28039) MAIN: Synced dolls[] record (reason=load_user_doll_name)
+[14:22:10.687] I (28039) CLOUD: [MINIAI][UPLOAD] payload={"user_id":"森汉_RMJO_1587","device_id":"c71dd135c5a04c558c3bd7a0ff8ad960","doll_id":"MINI-WOODY","user_doll_name":"胡迪","current_status":1}
+[14:22:10.687] I (28069) CLOUD: [TESTCASE] [NET] miniai_doll_update
+[14:22:10.687] I (28069) CLOUD: Sent miniAI doll update: device_id_present=1 doll_id_present=1 user_doll_name_len=6 current_status=1
+[14:22:10.688] I (28079) CORE_INTENT: [TESTCASE] [SDCARD] synced_status=1
+[14:22:10.688] I (28079) CORE_INTENT: SD card status synced from main: 1
+[14:22:10.688] I (28089) APP_IDLE: Doll mounted, marked SysAction sequence as pending
+[14:22:10.688] I (28099) RTC_PROFILE: Detected /sdcard/MINI-WOODY.json; reloading realtime chat profile
+[14:22:10.688] I (28099) MAIN: No SD card realtime profile reload was scheduled
+[14:22:10.788] I (28109) OTA_MCU_UPDATE: Skip MCU OTA trigger: doll_id=MINI-WOODY reason=1 duplicate=0 target=MINI-EVE
+[14:22:10.788] I (28109) MAIN: Dispatched role system event: id=1 present=1
+[14:22:10.788] I (28109) CORE_INTENT: Event received: notifications/system
+[14:22:10.788] I (28119) MAIN: SD card status worker handled status=1 stack_hwm=8904 words
+[14:22:10.788] I (28129) CORE_INTENT: Skip duplicate mounted popup within 1500 ms (reason=role_inserted)
+[14:22:10.788] I (28139) CORE_INTENT: Ticking BT: idle_bt_root
+[14:22:10.788] I (28139) CORE_INTENT: BT Tick Result: 1
+[14:22:10.888] I (28239) CLOUD: MSG type=miniAI ret_code=2000
+[14:22:10.888] I (28239) CLOUD: miniAI ack doll_id=(missing)
+[14:22:10.888] I (28239) CLOUD_CTRL: Cloud miniAI ack doll_id=(missing)
+[14:22:10.989] I (28399) CLOUD_CTRL: Unsupported Ximalaya sub_type=albums_get
+[14:22:11.089] I (28409) CLOUD_CTRL: Business response: seq=12 bytes=156 chunks=1
+[14:22:11.089] I (28499) CLOUD_CTRL: Business response: seq=13 bytes=1013 chunks=1
+[14:22:11.410] I (28759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:11.410] I (28759) CORE_ALARM: Doll inserted: MINI-WOODY (was: <none>)
+[14:22:11.410] I (28759) CORE_ALARM: Alarm store file /sdcard/.context/alarms.json does not exist; starting with empty collection
+[14:22:11.611] I (28939) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:22:11.611] I (28939) MCU_COMM: ff ff 07 00 68 68 68 13 00 52
+[14:22:12.373] I (29759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:12.584] I (29939) MCU_COMM: Sending servo frame: len=0x07 cmd=0x00 total=10
+[14:22:12.584] I (29939) MCU_COMM: ff ff 07 00 b4 b4 78 8c 00 73
+[14:22:12.584] I (29939) CORE_INTENT: Mounted popup FSM closed by action finished event (success=1)
+[14:22:12.584] I (29939) APP_IDLE: Action finished, keeping action player task alive
+[14:22:12.584] I (29949) APP_IDLE: Loaded 3 pose action file(s) from /sdcard/SysAction
+[14:22:12.584] I (29959) APP_IDLE: Started SysAction playback: /sdcard/SysAction/StartAction.sh
+[14:22:13.221] I (30559) ACTION_PLAYER: Playing action file: /sdcard/SysAction/StartAction.sh
+[14:22:13.221] W (30559) AUDIO_PLAYER: Audio player already initialized
+[14:22:13.221] I (30559) APP_IDLE: SysAction audio play: /sdcard/02/031.mp3
+[14:22:13.221] I (30559) AUDIO_PLAYER: Start seq=1 begin need_stop=0 state=0 inter=112107 largest=31744
+[14:22:13.221] I (30569) ACTION_PLAYER: Waiting for audio ready event...
+[14:22:13.221] I (30569) AUDIO_PLAYER: [TESTCASE] [AUDIO] start_fatfs_playback
+[14:22:13.222] I (30579) AUDIO_PLAYER: Starting FATFS playback
+[14:22:13.222] I (30589) AUDIO_PIPELINE: link el->rb, el:0x3c207cd0, tag:fatfs, rb:0x3c20013c
+[14:22:13.222] I (30589) AUDIO_PIPELINE: link el->rb, el:0x3c207f90, tag:mp3, rb:0x3c213a5c
+[14:22:13.222] I (30599) AUDIO_PLAYER: listener attach result=ok (start_file_http)
+[14:22:13.222] I (30609) DRV8311: Enter into es8311_mute(), mute = 1
+[14:22:13.222] 
+[14:22:13.222] I (30629) AUDIO_THREAD: The fatfs task allocate stack on internal memory
+[14:22:13.222] I (30629) AUDIO_ELEMENT: [fatfs-0x3c207cd0] Element task created
+[14:22:13.222] I (30629) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:22:13.222] I (30629) AUDIO_ELEMENT: [mp3-0x3c207f90] Element task created
+[14:22:13.322] I (30639) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:22:13.322] I (30639) AUDIO_ELEMENT: [i2s-0x3c208398] Element task created
+[14:22:13.322] I (30649) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8268368 Bytes, Inter:102807 Bytes, Dram:102807 Bytes, Dram largest free:31744Bytes
+[14:22:13.322] 
+[14:22:13.322] I (30659) AUDIO_ELEMENT: [fatfs] AEL_MSG_CMD_RESUME,state:1
+[14:22:13.322] I (30669) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:22:13.322] I (30669) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:22:13.322] I (30679) AUDIO_PIPELINE: Pipeline started
+[14:22:13.322] I (30679) MP3_DECODER: MP3 opened
+[14:22:13.322] I (30689) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:22:13.322] I (30689) FATFS_STREAM: File size: 35108 byte, file position: 0
+[14:22:13.322] I (30699) CODEC_ELEMENT_HELPER: The element is 0x3c207f90. The reserve data 2 is 0x0.
+[14:22:13.323] I (30719) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:22:13.323] I (30739) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:22:13.423] I (30759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:13.423] I (30759) AUDIO_PLAYER: Music info: sample_rates=44100, bits=16, ch=2
+[14:22:13.423] I (30779) DRV8311: Enter into es8311_mute(), mute = 0
+[14:22:13.423] 
+[14:22:13.423] I (30779) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_PAUSE
+[14:22:13.423] I (30779) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:4
+[14:22:13.423] I (30789) AUDIO_PLAYER: Start complete (task=sys_evt)
+[14:22:13.423] I (30789) ACTION_PLAYER: Sending action frame 1/4 (flag=0, steps=10)
+[14:22:13.423] I (30789) MCU_COMM: Sending action frame (flag=0):
+[14:22:13.423] I (30799) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 05 05 46 50 00
+[14:22:13.423] I (30799) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:13.423] I (30809) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:13.423] I (30819) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 02 1f 00
+[14:22:13.423] I (30819) MCU_COMM: 0a
+[14:22:13.423] I (30789) AUDIO_PLAYER: I2S clock set to native rate 44100Hz/16bit/2ch
+[14:22:13.423] I (30829) AUDIO_PLAYER: Event: cmd=9, data=0x0, src_type=131072
+[14:22:13.523] I (30859) AUDIO_PLAYER: Event: cmd=8, data=0xd, src_type=131072
+[14:22:13.524] I (30879) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:22:13.955] I (31289) ACTION_PLAYER: Sending action frame 2/4 (flag=1, steps=10)
+[14:22:13.955] I (31289) MCU_COMM: Sending action frame (flag=1):
+[14:22:13.955] I (31289) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 05 05 05 50 00
+[14:22:13.955] I (31289) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:13.955] I (31299) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:13.955] I (31309) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 01 fc fc 01
+[14:22:13.955] I (31309) MCU_COMM: a2
+[14:22:13.955] I (31339) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:13.955] I (31339) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:13.955] I (31339) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:14.387] I (31759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:14.487] I (31839) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:14.487] I (31839) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:14.487] I (31839) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:14.487] I (31889) ACTION_PLAYER: Sending action frame 3/4 (flag=1, steps=8)
+[14:22:14.488] I (31889) MCU_COMM: Sending action frame (flag=1):
+[14:22:14.488] I (31889) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 28 28 46 50 00
+[14:22:14.488] I (31889) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:14.488] I (31899) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:14.589] I (31899) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 08 0c fc fc 01
+[14:22:14.589] I (31909) MCU_COMM: 32
+[14:22:14.910] I (32269) CLOUD: MSG type=heart ret_code=2000
+[14:22:14.910] W (32289) FATFS_STREAM: No more data, ret:0
+[14:22:14.910] I (32299) AUDIO_ELEMENT: IN-[fatfs] AEL_IO_DONE,0
+[14:22:14.910] I (32309) AUDIO_PLAYER: Event: cmd=9, data=0x0, src_type=131072
+[14:22:14.910] I (32329) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:14.910] I (32329) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:14.910] I (32329) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:15.010] I (32329) AUDIO_PLAYER: Event: cmd=8, data=0xf, src_type=131072
+[14:22:15.221] I (32579) MAIN: Skip context auto-save while audio is active
+[14:22:15.432] I (32759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:15.432] I (32789) AUDIO_ELEMENT: IN-[mp3] AEL_IO_DONE,-2
+[14:22:15.532] I (32939) MP3_DECODER: Closed
+[14:22:15.532] I (32949) AUDIO_PLAYER: Event: cmd=11, data=0x3c213f50, src_type=131072
+[14:22:15.633] I (32959) AUDIO_ELEMENT: IN-[i2s] AEL_IO_DONE,-2
+[14:22:15.633] I (32969) AUDIO_PLAYER: Event: cmd=8, data=0xf, src_type=131072
+[14:22:15.633] I (32989) AUDIO_PLAYER: Event: cmd=11, data=0x3c213f94, src_type=131072
+[14:22:15.633] I (33009) AUDIO_PLAYER: Event: cmd=8, data=0xf, src_type=131072
+[14:22:15.633] I (33009) AUDIO_PLAYER: Playback finished
+[14:22:15.633] I (33009) AUDIO_PLAYER: Stopping audio player (task=main)
+[14:22:15.633] I (33009) DRV8311: Enter into es8311_mute(), mute = 1
+[14:22:15.633] 
+[14:22:15.633] W (33049) AUDIO_ELEMENT: [fatfs] Element already stopped
+[14:22:15.633] W (33049) AUDIO_ELEMENT: [mp3] Element already stopped
+[14:22:15.633] W (33049) AUDIO_ELEMENT: [i2s] Element already stopped
+[14:22:15.733] I (33049) AUDIO_PIPELINE: audio_pipeline_unlinked
+[14:22:15.733] I (33049) AUDIO_PLAYER: I2S clock restored to 16000Hz/16bit/1ch
+[14:22:15.733] I (33059) AUDIO_PLAYER: [SW_TIMING] audio stop complete core=53 ms callback=0 ms total=53 ms cb=0x4205ce8c
+[14:22:16.165] I (33489) ACTION_PLAYER: Sending action frame 4/4 (flag=2, steps=10)
+[14:22:16.165] I (33489) MCU_COMM: Sending action frame (flag=2):
+[14:22:16.165] I (33489) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:22:16.165] I (33489) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:16.165] I (33499) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:16.165] I (33499) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 02
+[14:22:16.165] I (33509) MCU_COMM: 47
+[14:22:16.266] I (33649) CLOUD_CTRL: Unsupported Ximalaya sub_type=albums_get
+[14:22:16.266] I (33649) CLOUD_CTRL: Business response: seq=14 bytes=156 chunks=1
+[14:22:16.366] I (33749) CLOUD_CTRL: Business response: seq=15 bytes=1013 chunks=1
+[14:22:16.366] I (33759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:16.576] I (33989) ACTION_PLAYER: Action frames finished, stop synced audio playback.
+[14:22:16.577] I (33989) APP_IDLE: Action finished, keeping action player task alive
+[14:22:16.577] I (33989) APP_IDLE: StartAction finished, 3 pose action(s) remaining
+[14:22:16.677] I (33989) APP_IDLE: Scheduled next pose action in 120000 ms
+[14:22:16.677] I (34039) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:16.677] I (34039) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:16.677] I (34039) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:17.429] I (34759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:18.413] I (35759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:19.397] I (36759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:19.938] I (37309) CLOUD: MSG type=heart ret_code=2000
+[14:22:20.370] I (37759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:21.353] I (38759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:21.674] I (39019) CUSTOM_AGENT_TOOLS: [CUSTOM_AGENT_MEM] seq=1 op=config_get stage=enter total_free=8322343 internal_free=107871 internal_largest=31744 internal_min=30503 spiram_free=8214472
+[14:22:21.674] I (39029) APP_XIMALAYA: Switching to app_ximalaya for Ximalaya request: subscriptions
+[14:22:21.674] I (39029) APP_MGR: Switch enqueue seq=1 target=app_ximalaya q_wait=0 inter=107871 largest=31744
+[14:22:21.675] I (39039) APP_MGR: [TESTCASE] [APP_MGR] switch_req=app_ximalaya
+[14:22:21.675] I (39049) APP_MGR: Async switch request: app_ximalaya
+[14:22:21.675] I (39049) APP_MGR: [SW_TIMING] switch begin from=app_idle to=app_ximalaya
+[14:22:21.675] I (39059) APP_MGR: [SW_TIMING] prepare_deinit done elapsed=6 ms
+[14:22:21.675] I (39059) APP_MGR: [SW_TIMING] global audio_player_stop done elapsed=0 ms
+[14:22:21.675] I (39069) APP_MGR: [SW_TIMING] global action_player_stop done elapsed=0 ms
+[14:22:21.675] I (39079) APP_MGR: Deinitializing: app_idle
+[14:22:21.675] I (39079) APP_IDLE: Exiting Idle Mode
+[14:22:21.761] I (39089) APP_MGR: [SW_TIMING] app deinit done app=app_idle elapsed=3 ms
+[14:22:21.761] I (39089) APP_MGR: Func:app_manager_switch, Line:447, MEM Total:8290476 Bytes, Inter:108035 Bytes, Dram:108035 Bytes, Dram largest free:31744Bytes
+[14:22:21.761] 
+[14:22:21.761] I (39099) APP_MGR: [TESTCASE] [APP_MGR] initializing=app_ximalaya
+[14:22:21.761] I (39109) APP_MGR: Initializing: app_ximalaya
+[14:22:21.761] I (39109) APP_MGR: Func:app_manager_switch, Line:460, MEM Total:8290476 Bytes, Inter:108035 Bytes, Dram:108035 Bytes, Dram largest free:31744Bytes
+[14:22:21.761] 
+[14:22:21.761] I (39129) APP_XIMALAYA: Initializing Ximalaya app
+[14:22:21.761] W (39129) AUDIO_PLAYER: Audio player already initialized
+[14:22:21.761] I (39139) APP_XIMALAYA: Ximalaya request waiting for SDK ready
+[14:22:21.761] W (39139) AUDIO_PLAYER: Audio player already initialized
+[14:22:21.761] I (39139) APP_MGR: [SW_TIMING] app init returned app=app_ximalaya ret=0 elapsed=15 ms
+[14:22:21.761] I (39149) XM_TOKEN: check reason=app_enter login=1 time_valid=1 remaining=5672 threshold=300 force=1
+[14:22:21.761] I (39149) APP_MGR: [TESTCASE] [APP_MGR] now_running=app_ximalaya
+[14:22:21.761] I (39159) XM_TOKEN: refresh_start reason=app_enter
+[14:22:21.761] I (39169) APP_MGR: Now running: app_ximalaya
+[14:22:21.862] I (39179) APP_MGR: [SW_TIMING] switch complete to=app_ximalaya total=125 ms
+[14:22:21.862] I (39179) XY_HTTP: XmIotHttp---> POST /xmly-iot-xlog/api/xlog/sends
+[14:22:21.862] I (39169) APP_XM_BRIDGE: Force Ximalaya access-token refresh requested
+[14:22:21.862] I (39179) APP_MGR: Func:app_manager_switch, Line:486, MEM Total:8244204 Bytes, Inter:78335 Bytes, Dram:78335 Bytes, Dram largest free:31744Bytes
+[14:22:21.862] 
+[14:22:21.862] I (39199) XY_HTTP: XmIotHttp---> GET /ximalayaos-openapi-xm/oauth2/refresh_token
+[14:22:21.862] I (39209) CORE_INTENT: Event received: notifications/app_switch
+[14:22:21.862] I (39219) CORE_INTENT: App switched to: app_ximalaya, loading BT...
+[14:22:21.862] I (39229) CORE_INTENT: Attempting to load BT from: /sdcard/behavior_app_ximalaya.json
+[14:22:21.862] W (39239) CORE_INTENT: Failed to load /sdcard/behavior_app_ximalaya.json, using default BT
+[14:22:21.862] I (39239) CORE_INTENT: Using static default BT for app_ximalaya
+[14:22:22.404] I (39759) APP_XM_BRIDGE: Force Ximalaya access-token refresh completed: sdk_code=0
+[14:22:22.404] I (39759) XM_TOKEN: refresh_done reason=app_enter sdk_code=0
+[14:22:22.404] I (39759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:22.835] I (40259) APP_XIMALAYA: Starting staged Ximalaya request
+[14:22:22.936] I (40259) APP_XM_BRIDGE: [XIMALAYA_USER_ALBUMS] request type=1 (subscription) page=1
+[14:22:22.936] I (40259) XY_HTTP: XmIotHttp---> GET /ximalayaos-openapi-xm/xxm/subscribe/list
+[14:22:23.036] I (40439) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] page=1 page_count=9 total=9
+[14:22:23.036] I (40439) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] item=0 album_id=11008436 title=保林叔叔讲《西游记》全集｜儿童畅听版｜免费 subscribed=false
+[14:22:23.124] I (40449) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] item=1 album_id=91442815 title=开心锤锤|趣味成语|儿童故事|免费故事 subscribed=false
+[14:22:23.124] I (40459) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] item=2 album_id=80549121 title=小耳朵的MorningCall—讲给孩子听的新闻 subscribed=false
+[14:22:23.124] I (40459) CUSTOM_AGENT_TOOLS: [CUSTOM_AGENT_MEM] seq=1 op=config_get stage=done total_free=8283891 internal_free=77127 internal_largest=31744 internal_min=30503 spiram_free=8206764
+[14:22:23.124] I (40469) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] item=3 album_id=71836213 title=冰雪奇缘｜迪士尼经典动画故事｜睡前故事 subscribed=false
+[14:22:23.124] I (40489) CLOUD_CTRL: custom_agent config response: sub_type=config_get handler_ret=0 result_type=object
+[14:22:23.124] I (40499) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] item=4 album_id=25171945 title=保林叔叔讲《三国演义》|免费|单播 subscribed=false
+[14:22:23.124] I (40509) CLOUD_CTRL: Business response: seq=16 bytes=1963 chunks=2
+[14:22:23.224] I (40519) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] item=5 album_id=49189636 title=猫小九历险记 | 免费畅享版 | 第1季 完结 subscribed=false
+[14:22:23.224] I (40539) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] item=6 album_id=83642426 title=机器人总动员|睡前故事|迪士尼经典故事 subscribed=false
+[14:22:23.224] I (40559) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] item=7 album_id=93051130 title=蜡笔小新 | 动画免费畅享版 | 官方原声音频 subscribed=false
+[14:22:23.224] I (40559) CLOUD_CTRL: Custom-agent: deferring switch to app_idle while Ximalaya subscription fetch is in flight
+[14:22:23.224] I (40569) APP_XM_BRIDGE: [XIMALAYA_SUBSCRIPTIONS] item=8 album_id=77844570 title=变形金刚：领袖之证 | 男孩必听 | 汽车人冒险【天马座动画】 subscribed=false
+[14:22:23.224] I (40599) CLOUD_CTRL: NTP already synced, stopping retry timer
+[14:22:23.435] I (40759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:24.418] I (41759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:24.960] I (42289) CLOUD: MSG type=heart ret_code=2000
+[14:22:25.392] I (42759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:26.375] I (43759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:27.359] I (44759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:28.342] I (45759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:29.436] I (46759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:29.757] I (47099) APP_XIMALAYA: [RADIO_INFO] Reset radio_info for non-keyword playback: album_id=83642426 track_id=757952330
+[14:22:29.757] I (47099) NOW_PLAYING: Updated: source=ximalaya title="第01集 被遗弃的星球(上)" subtitle="" album_id=83642426 track_id=757952330
+[14:22:29.858] I (47189) TONE_PLAYER: [TESTCASE] [AUDIO] play_prompt=xm_source.mp3
+[14:22:29.858] I (47189) TONE_PLAYER: Playing: /resource/zh-CN/xm_source.mp3
+[14:22:29.858] I (47189) TONE_PLAYER: Tone I2S clock set to 16000Hz/16bit/1ch (main_audio_present=0)
+[14:22:29.858] I (47209) AUDIO_HAL: Codec mode is 2, Ctrl:1
+[14:22:29.958] I (47329) DRV8311: Enter into es8311_mute(), mute = 1
+[14:22:29.958] 
+[14:22:29.958] I (47349) AUDIO_THREAD: The file task allocate stack on internal memory
+[14:22:29.958] I (47349) AUDIO_ELEMENT: [file-0x3c20aa34] Element task created
+[14:22:30.058] I (47349) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:22:30.059] I (47399) AUDIO_ELEMENT: [mp3-0x3c20abc4] Element task created
+[14:22:30.059] I (47399) AUDIO_THREAD: The rsp task allocate stack on external memory
+[14:22:30.059] I (47419) AUDIO_ELEMENT: [rsp-0x3c20ad38] Element task created
+[14:22:30.059] I (47419) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:22:30.059] I (47429) AUDIO_ELEMENT: [i2s-0x3c20aff4] Element task created
+[14:22:30.059] I (47429) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8248060 Bytes, Inter:68751 Bytes, Dram:68751 Bytes, Dram largest free:31744Bytes
+[14:22:30.059] 
+[14:22:30.059] I (47449) AUDIO_ELEMENT: [file] AEL_MSG_CMD_RESUME,state:1
+[14:22:30.059] I (47449) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:22:30.059] I (47459) MP3_DECODER: MP3 opened
+[14:22:30.059] I (47459) AUDIO_ELEMENT: [rsp] AEL_MSG_CMD_RESUME,state:1
+[14:22:30.159] I (47489) RSP_FILTER: sample rate of source data : 16000, channel of source data : 1, sample rate of destination data : 16000, channel of destination data : 1
+[14:22:30.159] I (47509) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:22:30.159] I (47529) AUDIO_PIPELINE: Pipeline started
+[14:22:30.159] W (47549) APP_XIMALAYA: Failed to persist Ximalaya source prompt date
+[14:22:30.159] I (47549) APP_XIMALAYA: Queued Ximalaya source prompt before playback
+[14:22:30.159] I (47559) FATFS_STREAM: File size: 11810 byte, file position: 0
+[14:22:30.159] I (47569) CLOUD: Sent transfer frame main=0x02 sub=0x0C len=214
+[14:22:30.159] I (47569) CLOUD_CTRL: Business response: seq=17 bytes=137 chunks=1
+[14:22:30.260] I (47579) CLOUD_CTRL: Ximalaya play_content album_id=83642426 track_id=757952330 result=ESP_OK
+[14:22:30.260] I (47589) CLOUD: Sent transfer frame main=0x02 sub=0x0C len=212
+[14:22:30.260] I (47589) CLOUD: MSG type=heart ret_code=2000
+[14:22:30.260] I (47599) CODEC_ELEMENT_HELPER: The element is 0x3c20abc4. The reserve data 2 is 0x0.
+[14:22:30.260] I (47609) DRV8311: Enter into es8311_mute(), mute = 0
+[14:22:30.260] 
+[14:22:30.260] I (47609) TONE_PLAYER: Tone fmt: 16000/16/1. Resampling to 16000Hz/1ch
+[14:22:30.260] I (47669) CLOUD: Sending heartbeat for now-playing state change
+[14:22:30.360] I (47759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:30.360] I (47779) CLOUD: MSG type=heart ret_code=2000
+[14:22:30.461] W (47799) FATFS_STREAM: No more data, ret:0
+[14:22:30.461] I (47799) AUDIO_ELEMENT: IN-[file] AEL_IO_DONE,0
+[14:22:31.333] I (48759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:32.427] I (49759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:33.080] I (50489) AUDIO_ELEMENT: IN-[mp3] AEL_IO_DONE,-2
+[14:22:33.401] I (50759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:33.943] I (51289) MP3_DECODER: Closed
+[14:22:33.943] I (51289) AUDIO_ELEMENT: IN-[rsp] AEL_IO_DONE,-2
+[14:22:34.043] I (51459) AUDIO_ELEMENT: IN-[i2s] AEL_IO_DONE,-2
+[14:22:34.144] I (51459) DRV8311: Enter into es8311_mute(), mute = 1
+[14:22:34.144] 
+[14:22:34.144] W (51509) AUDIO_ELEMENT: [file] Element already stopped
+[14:22:34.144] W (51509) AUDIO_ELEMENT: [mp3] Element already stopped
+[14:22:34.144] W (51509) AUDIO_ELEMENT: [rsp] Element already stopped
+[14:22:34.144] W (51509) AUDIO_ELEMENT: [i2s] Element already stopped
+[14:22:34.144] I (51509) DRV8311: Enter into es8311_mute(), mute = 1
+[14:22:34.144] 
+[14:22:34.144] I (51519) TONE_PLAYER: [TONE_CALLBACK] tone=44 done=1 stopped=0 invoke=1
+[14:22:34.144] I (51529) APP_XIMALAYA: Ximalaya source prompt finished; starting pending playback
+[14:22:34.354] I (51759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:34.676] I (52029) APP_XIMALAYA: Starting staged Ximalaya request
+[14:22:34.676] I (52029) APP_XM_BRIDGE: Start Ximalaya direct content playback: album_id=83642426 track_id=757952330 title=第01集 被遗弃的星球(上) break=0 duration=240 audio_type=3
+[14:22:34.676] I (52039) APP_XIMALAYA: [RADIO_INFO] Updated radio_info in PSRAM: keyword="", album="", track="第01集 被遗弃的星球(上)", album_id=83642426, track_id=757952330
+[14:22:34.676] I (52039) XY_HTTP: XmIotHttp---> GET /xmly-iot-api/content/album/query
+[14:22:34.676] I (52049) NOW_PLAYING: Updated: source=ximalaya title="" subtitle="第01集 被遗弃的星球(上)" album_id=83642426 track_id=757952330
+[14:22:34.886] I (52229) CLOUD: MSG type=heart ret_code=2000
+[14:22:34.886] I (52269) XY_HTTP: XmIotHttp---> GET /ximalayaos-openapi-xm/device/benefits/exchange_status
+[14:22:34.987] I (52329) CLOUD: Sending heartbeat for now-playing state change
+[14:22:35.087] I (52439) CLOUD: MSG type=heart ret_code=2000
+[14:22:35.188] I (52539) XY_HTTP: exchange_status response: transport=ESP_OK http_status=200 len=87 body={"code":0,"ret":0,"msg":"success","data":{"value":3,"name":"设备已参与过活动"}}
+[14:22:35.188] I (52549) XY_HTTP: XmIotHttp---> GET /ximalayaos-openapi-xm/xfm/play/query_play_urls
+[14:22:35.288] I (52669) APP_XIMALAYA: [RADIO_INFO] Updated radio_info in PSRAM: keyword="", album="", track="第01集 被遗弃的星球(上)", album_id=83642426, track_id=757952330
+[14:22:35.288] I (52669) NOW_PLAYING: Updated: source=ximalaya title="" subtitle="第01集 被遗弃的星球(上)" album_id=83642426 track_id=757952330
+[14:22:35.288] I (52679) AUDIO_PLAYER: Start seq=2 begin need_stop=0 state=0 inter=82759 largest=31744
+[14:22:35.288] I (52689) AUDIO_PLAYER: Starting HTTP playback
+[14:22:35.288] I (52699) AUDIO_PIPELINE: link el->rb, el:0x3c207b94, tag:http, rb:0x3c213ee0
+[14:22:35.381] I (52699) AUDIO_PIPELINE: link el->rb, el:0x3c207f90, tag:mp3, rb:0x3c21475c
+[14:22:35.381] I (52709) AUDIO_PLAYER: listener attach result=ok (start_file_http)
+[14:22:35.381] I (52719) DRV8311: Enter into es8311_mute(), mute = 1
+[14:22:35.381] 
+[14:22:35.381] I (52739) AUDIO_THREAD: The http task allocate stack on external memory
+[14:22:35.381] I (52739) AUDIO_ELEMENT: [http-0x3c207b94] Element task created
+[14:22:35.381] I (52739) AUDIO_THREAD: The mp3 task allocate stack on external memory
+[14:22:35.381] I (52739) AUDIO_ELEMENT: [mp3-0x3c207f90] Element task created
+[14:22:35.381] I (52749) AUDIO_THREAD: The i2s task allocate stack on internal memory
+[14:22:35.381] I (52749) AUDIO_ELEMENT: [i2s-0x3c208398] Element task created
+[14:22:35.381] I (52759) AUDIO_PIPELINE: Func:audio_pipeline_run, Line:359, MEM Total:8114052 Bytes, Inter:77571 Bytes, Dram:77571 Bytes, Dram largest free:31744Bytes
+[14:22:35.381] 
+[14:22:35.381] I (52759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:35.381] I (52769) AUDIO_ELEMENT: [http] AEL_MSG_CMD_RESUME,state:1
+[14:22:35.381] I (52789) AUDIO_ELEMENT: [mp3] AEL_MSG_CMD_RESUME,state:1
+[14:22:35.381] I (52789) MP3_DECODER: MP3 opened
+[14:22:35.482] I (52789) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:1
+[14:22:35.482] I (52799) AUDIO_PIPELINE: Pipeline started
+[14:22:35.482] I (52799) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:22:35.482] I (52899) DRV8311: Enter into es8311_mute(), mute = 0
+[14:22:35.482] 
+[14:22:35.582] I (52939) AUDIO_PLAYER: Start complete (task=xy_player)
+[14:22:35.582] I (52939) esp-x509-crt-bundle: Certificate validated
+[14:22:35.582] I (52959) APP_XIMALAYA: [XM_MOTION] request type=START old=1 new=3 gen=5
+[14:22:35.582] I (52969) XM_RANDOM_ACT: Submitted random action: doll=MINI-WOODY profile=MINI-WOODY id=101 frames=4 duration=2200 ms
+[14:22:35.582] I (52969) APP_XIMALAYA: [XM_MOTION] play_random type=START doll_id=MINI-WOODY action_id=101 gen=5 duration=2200
+[14:22:35.582] I (52979) APP_XIMALAYA: [XM_RANDOM] next action scheduled in 17200 ms gen=5
+[14:22:35.582] I (52989) ACTION_PLAYER: Starting stream playback, 4 frames
+[14:22:35.683] I (52999) ACTION_PLAYER: Stream base pose: [70, 70, 40, 80, 0]
+[14:22:35.683] I (52999) ACTION_PLAYER: Sending action frame 1/4 (flag=0, steps=10)
+[14:22:35.683] I (53009) MCU_COMM: Sending action frame (flag=0):
+[14:22:35.683] I (53009) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:22:35.683] I (53019) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:35.683] I (53019) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:35.683] I (53029) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 00
+[14:22:35.683] I (53039) MCU_COMM: 45
+[14:22:35.683] I (53059) CLOUD: Sending heartbeat for now-playing state change
+[14:22:35.783] I (53189) APP_XIMALAYA: [RADIO_INFO] Updated radio_info in PSRAM: keyword="", album="机器人总动员|睡前故事|迪士尼经典故事", track="第01集 被遗弃的星球(上)", album_id=83642426, track_id=757952330
+[14:22:35.884] I (53199) NOW_PLAYING: Updated: source=ximalaya title="机器人总动员|睡前故事|迪士尼经典故事" subtitle="第01集 被遗弃的星球(上)" album_id=83642426 track_id=757952330
+[14:22:35.884] I (53219) CLOUD: Sent transfer frame main=0x02 sub=0x0C len=265
+[14:22:35.884] I (53229) CLOUD_CTRL: Business response: seq=17 bytes=136 chunks=1
+[14:22:35.884] I (53249) XY_HTTP: XmIotHttp---> GET /ximalayaos-openapi-xm/hub/record/batch_records
+[14:22:35.884] I (53249) CLOUD: MSG type=heart ret_code=2000
+[14:22:35.984] I (53319) CLOUD: Sending heartbeat for now-playing state change
+[14:22:35.984] I (53319) CLOUD: [TESTCASE] [NET] heartbeat_sent
+[14:22:35.984] I (53319) CLOUD: Heartbeat payload: {"version":"V1.1.34","buildid":"0","suspend_enable":"on","suspend_time":180,"robot_list":[],"env":"product","wakeup_hi":"on","role":"","tts_speaker":0,"poweroff_time":10,"speed":100,"pitch":100,"spark_model":1,"doll_id":"MINI-WOODY","user_doll_name":"胡迪","wiFi_info":"robosen","volume":60,"chat_state":2,"play_status":1,"now_playing":{"source":"ximalaya","title":"机器人总动员|睡前故事|迪士尼经典故事","subtitle":"第01集 被遗弃的星球(上)","album_id":"83642426","track_id":"757952330","is_subscribed":false,"duration":240,"position":0}}
+[14:22:35.984] I (53369) CLOUD: Heartbeat encrypted message len=833
+[14:22:35.984] I (53379) HTTP_STREAM: total_bytes=1926208
+[14:22:35.984] I (53389) AUDIO_PLAYER: Event: cmd=10, data=0x0, src_type=131072
+[14:22:36.084] I (53409) CODEC_ELEMENT_HELPER: The element is 0x3c207f90. The reserve data 2 is 0x0.
+[14:22:36.085] I (53419) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:22:36.085] I (53439) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:22:36.085] I (53459) AUDIO_PLAYER: Music info: sample_rates=44100, bits=16, ch=2
+[14:22:36.085] I (53489) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_PAUSE
+[14:22:36.085] I (53499) CLOUD: MSG type=heart ret_code=2000
+[14:22:36.185] I (53509) ACTION_PLAYER: Sending action frame 2/4 (flag=1, steps=8)
+[14:22:36.185] I (53509) MCU_COMM: Sending action frame (flag=1):
+[14:22:36.185] I (53509) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 44 44 32 4c 00
+[14:22:36.185] I (53509) AUDIO_ELEMENT: [i2s] AEL_MSG_CMD_RESUME,state:4
+[14:22:36.185] I (53519) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:36.185] I (53529) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:36.185] I (53529) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 08 02 fc fc 01
+[14:22:36.185] I (53539) MCU_COMM: 48
+[14:22:36.185] W (53509) AUDIO_ELEMENT: [i2s-0x3c208398] RESUME timeout
+[14:22:36.185] I (53549) AUDIO_PLAYER: I2S clock set to native rate 44100Hz/16bit/2ch
+[14:22:36.185] I (53549) AUDIO_PLAYER: Event: cmd=9, data=0x0, src_type=131072
+[14:22:36.185] I (53559) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:36.185] I (53559) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:36.185] I (53569) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:36.185] I (53599) AUDIO_PLAYER: Event: cmd=8, data=0xd, src_type=131072
+[14:22:36.286] I (53619) AUDIO_PLAYER: Event: cmd=8, data=0xc, src_type=131072
+[14:22:36.386] I (53759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:36.597] I (53969) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:36.597] I (53969) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:36.597] I (53969) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:36.697] I (54109) ACTION_PLAYER: Sending action frame 3/4 (flag=1, steps=8)
+[14:22:36.697] I (54109) MCU_COMM: Sending action frame (flag=1):
+[14:22:36.697] I (54109) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 45 45 1e 54 00
+[14:22:36.798] I (54109) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:36.798] I (54119) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:36.798] I (54119) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 08 02 fc fc 01
+[14:22:36.798] I (54129) MCU_COMM: 3e
+[14:22:37.229] I (54559) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:37.229] I (54559) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:37.229] I (54559) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:37.329] I (54709) ACTION_PLAYER: Sending action frame 4/4 (flag=2, steps=10)
+[14:22:37.329] I (54709) MCU_COMM: Sending action frame (flag=2):
+[14:22:37.329] I (54709) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:22:37.329] I (54709) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:37.329] I (54719) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:37.329] I (54719) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 02
+[14:22:37.329] I (54729) MCU_COMM: 47
+[14:22:37.430] I (54759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:37.861] I (55249) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:37.861] I (55249) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:37.861] I (55249) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:38.403] I (55759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:39.387] I (56759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:39.928] I (57289) CLOUD: MSG type=heart ret_code=2000
+[14:22:40.360] I (57759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:40.792] I (58209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=5 duration=240
+[14:22:41.334] I (58759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:42.427] I (59759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:43.411] I (60759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:44.394] I (61759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:44.936] I (62269) CLOUD: MSG type=heart ret_code=2000
+[14:22:45.367] I (62759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:45.799] I (63209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=10 duration=240
+[14:22:46.341] I (63759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:47.435] I (64759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:48.419] I (65759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:49.402] I (66759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:49.944] I (67279) CLOUD: MSG type=heart ret_code=2000
+[14:22:50.376] I (67759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:50.807] I (68209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=15 duration=240
+[14:22:51.349] I (68759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:52.332] I (69759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:52.874] I (70239) ACTION_PLAYER: Starting stream playback, 4 frames
+[14:22:52.874] I (70239) XM_RANDOM_ACT: Submitted random action: doll=MINI-WOODY profile=MINI-WOODY id=102 frames=4 duration=2300 ms
+[14:22:52.874] I (70239) ACTION_PLAYER: Stream base pose: [70, 70, 40, 80, 0]
+[14:22:52.874] I (70239) APP_XIMALAYA: [XM_RANDOM] play doll_id=MINI-WOODY action_id=102 duration=2300 gen=5
+[14:22:52.874] I (70249) ACTION_PLAYER: Sending action frame 1/4 (flag=0, steps=10)
+[14:22:52.875] I (70259) APP_XIMALAYA: [XM_RANDOM] next action scheduled in 17300 ms gen=5
+[14:22:52.875] I (70259) MCU_COMM: Sending action frame (flag=0):
+[14:22:52.875] I (70269) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:22:52.875] I (70279) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:52.875] I (70279) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:52.975] I (70289) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 00
+[14:22:52.975] I (70299) MCU_COMM: 45
+[14:22:53.407] I (70759) ACTION_PLAYER: Sending action frame 2/4 (flag=1, steps=9)
+[14:22:53.407] I (70759) MCU_COMM: Sending action frame (flag=1):
+[14:22:53.407] I (70759) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 44 44 26 68 00
+[14:22:53.407] I (70759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:53.407] I (70759) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:53.407] I (70769) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:53.407] I (70779) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 09 02 fc fc 01
+[14:22:53.407] I (70789) MCU_COMM: 59
+[14:22:53.407] I (70809) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:53.407] I (70809) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:53.407] I (70809) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:53.949] I (71269) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:53.949] I (71269) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:53.949] I (71269) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:54.049] I (71409) ACTION_PLAYER: Sending action frame 3/4 (flag=1, steps=9)
+[14:22:54.049] I (71409) MCU_COMM: Sending action frame (flag=1):
+[14:22:54.049] I (71409) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 45 45 2a 38 00
+[14:22:54.049] I (71409) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:54.049] I (71419) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:54.049] I (71419) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 09 02 fc fc 01
+[14:22:54.049] I (71429) MCU_COMM: 2f
+[14:22:54.370] I (71759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:54.571] I (71899) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:54.571] I (71899) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:54.571] I (71899) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:54.671] I (72059) ACTION_PLAYER: Sending action frame 4/4 (flag=2, steps=10)
+[14:22:54.671] I (72059) MCU_COMM: Sending action frame (flag=2):
+[14:22:54.671] I (72059) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:22:54.671] I (72059) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:54.671] I (72069) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:22:54.672] I (72069) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 02
+[14:22:54.672] I (72079) MCU_COMM: 47
+[14:22:54.983] I (72309) CLOUD: MSG type=heart ret_code=2000
+[14:22:55.193] I (72599) MCU_COMM: RX from GD32 (7 bytes):
+[14:22:55.194] I (72599) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:22:55.194] I (72599) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:22:55.404] I (72759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:55.836] I (73209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=20 duration=240
+[14:22:56.378] I (73759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:57.361] I (74759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:58.345] I (75759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:59.439] I (76759) CORE_INTENT: Event received: notifications/time_tick
+[14:22:59.870] I (77239) CLOUD: MSG type=heart ret_code=2000
+[14:23:00.412] I (77759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:00.844] I (78209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=25 duration=240
+[14:23:01.386] I (78759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:02.369] I (79759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:03.353] I (80759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:04.336] I (81759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:04.878] I (82269) CLOUD: MSG type=heart ret_code=2000
+[14:23:05.420] I (82759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:05.852] I (83209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=30 duration=240
+[14:23:06.393] I (83759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:07.377] I (84759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:08.360] I (85759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:09.344] I (86759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:10.216] I (87559) ACTION_PLAYER: Starting stream playback, 4 frames
+[14:23:10.217] I (87559) XM_RANDOM_ACT: Submitted random action: doll=MINI-WOODY profile=MINI-WOODY id=104 frames=4 duration=2300 ms
+[14:23:10.217] I (87559) ACTION_PLAYER: Stream base pose: [70, 70, 40, 80, 0]
+[14:23:10.217] I (87559) APP_XIMALAYA: [XM_RANDOM] play doll_id=MINI-WOODY action_id=104 duration=2300 gen=5
+[14:23:10.217] I (87569) ACTION_PLAYER: Sending action frame 1/4 (flag=0, steps=10)
+[14:23:10.217] I (87579) APP_XIMALAYA: [XM_RANDOM] next action scheduled in 17300 ms gen=5
+[14:23:10.217] I (87579) MCU_COMM: Sending action frame (flag=0):
+[14:23:10.217] I (87589) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:23:10.217] I (87599) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:10.217] I (87609) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:10.217] I (87609) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 00
+[14:23:10.217] I (87619) MCU_COMM: 45
+[14:23:10.427] I (87759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:10.428] I (87809) CLOUD: MSG type=heart ret_code=2000
+[14:23:10.749] I (88079) ACTION_PLAYER: Sending action frame 2/4 (flag=1, steps=9)
+[14:23:10.749] I (88079) MCU_COMM: Sending action frame (flag=1):
+[14:23:10.749] I (88079) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 44 44 20 64 00
+[14:23:10.749] I (88079) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:10.749] I (88089) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:10.749] I (88089) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 09 02 fc fc 01
+[14:23:10.749] I (88099) MCU_COMM: 4f
+[14:23:10.749] I (88139) MCU_COMM: RX from GD32 (7 bytes):
+[14:23:10.749] I (88139) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:23:10.749] I (88139) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:23:10.849] I (88209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=35 duration=240
+[14:23:11.170] I (88579) MCU_COMM: RX from GD32 (7 bytes):
+[14:23:11.170] I (88579) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:23:11.170] I (88579) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:23:11.381] I (88729) ACTION_PLAYER: Sending action frame 3/4 (flag=1, steps=9)
+[14:23:11.381] I (88729) MCU_COMM: Sending action frame (flag=1):
+[14:23:11.381] I (88729) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 45 45 30 3c 00
+[14:23:11.381] I (88729) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:11.381] I (88739) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:11.381] I (88739) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 09 02 fc fc 01
+[14:23:11.381] I (88749) MCU_COMM: 39
+[14:23:11.381] I (88759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:11.813] I (89229) MCU_COMM: RX from GD32 (7 bytes):
+[14:23:11.813] I (89229) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:23:11.813] I (89229) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:23:12.023] I (89379) ACTION_PLAYER: Sending action frame 4/4 (flag=2, steps=10)
+[14:23:12.023] I (89379) MCU_COMM: Sending action frame (flag=2):
+[14:23:12.023] I (89379) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:23:12.024] I (89379) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:12.024] I (89389) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:12.024] I (89389) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 02
+[14:23:12.024] I (89399) MCU_COMM: 47
+[14:23:12.345] I (89759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:12.555] I (89919) MCU_COMM: RX from GD32 (7 bytes):
+[14:23:12.556] I (89919) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:23:12.556] I (89919) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:23:13.429] I (90759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:14.412] I (91759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:14.954] I (92299) CLOUD: MSG type=heart ret_code=2000
+[14:23:15.386] I (92759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:15.818] I (93209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=40 duration=240
+[14:23:16.360] I (93759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:17.343] I (94759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:18.437] I (95759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:19.421] I (96759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:20.404] I (97749) CLOUD: MSG type=heart ret_code=2000
+[14:23:20.404] I (97759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:20.836] I (98209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=45 duration=240
+[14:23:21.378] I (98759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:22.361] I (99759) XM_TOKEN: check reason=expiring login=1 time_valid=1 remaining=7140 threshold=300 force=0
+[14:23:22.361] I (99759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:23.344] I (100759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:24.438] I (101759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:24.970] I (102289) CLOUD: MSG type=heart ret_code=2000
+[14:23:25.401] I (102759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:25.832] I (103209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=50 duration=240
+[14:23:26.374] I (103759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:27.357] I (104759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:27.457] I (104879) ACTION_PLAYER: Starting stream playback, 4 frames
+[14:23:27.558] I (104879) XM_RANDOM_ACT: Submitted random action: doll=MINI-WOODY profile=MINI-WOODY id=102 frames=4 duration=2300 ms
+[14:23:27.558] I (104879) ACTION_PLAYER: Stream base pose: [70, 70, 40, 80, 0]
+[14:23:27.558] I (104879) APP_XIMALAYA: [XM_RANDOM] play doll_id=MINI-WOODY action_id=102 duration=2300 gen=5
+[14:23:27.558] I (104889) ACTION_PLAYER: Sending action frame 1/4 (flag=0, steps=10)
+[14:23:27.558] I (104899) APP_XIMALAYA: [XM_RANDOM] next action scheduled in 17300 ms gen=5
+[14:23:27.558] I (104899) MCU_COMM: Sending action frame (flag=0):
+[14:23:27.558] I (104909) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:23:27.558] I (104919) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:27.558] I (104929) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:27.558] I (104929) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 00
+[14:23:27.558] I (104939) MCU_COMM: 45
+[14:23:27.989] I (105399) ACTION_PLAYER: Sending action frame 2/4 (flag=1, steps=9)
+[14:23:27.989] I (105399) MCU_COMM: Sending action frame (flag=1):
+[14:23:27.989] I (105399) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 44 44 26 68 00
+[14:23:28.089] I (105399) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:28.090] I (105409) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:28.090] I (105409) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 09 02 fc fc 01
+[14:23:28.090] I (105419) MCU_COMM: 59
+[14:23:28.090] I (105459) MCU_COMM: RX from GD32 (7 bytes):
+[14:23:28.090] I (105459) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:23:28.090] I (105459) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:23:28.411] I (105759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:28.511] I (105919) MCU_COMM: RX from GD32 (7 bytes):
+[14:23:28.511] I (105919) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:23:28.511] I (105919) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:23:28.722] I (106049) ACTION_PLAYER: Sending action frame 3/4 (flag=1, steps=9)
+[14:23:28.722] I (106049) MCU_COMM: Sending action frame (flag=1):
+[14:23:28.722] I (106049) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 45 45 2a 38 00
+[14:23:28.722] I (106049) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:28.722] I (106059) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:28.722] I (106059) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 09 02 fc fc 01
+[14:23:28.722] I (106069) MCU_COMM: 2f
+[14:23:29.153] I (106549) MCU_COMM: RX from GD32 (7 bytes):
+[14:23:29.153] I (106549) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:23:29.154] I (106549) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:23:29.364] I (106699) ACTION_PLAYER: Sending action frame 4/4 (flag=2, steps=10)
+[14:23:29.364] I (106699) MCU_COMM: Sending action frame (flag=2):
+[14:23:29.364] I (106699) MCU_COMM: ff ff 3e 01 00 00 00 00 00 00 00 46 46 28 50 00
+[14:23:29.364] I (106699) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:29.364] I (106709) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[14:23:29.364] I (106709) MCU_COMM: 00 00 00 00 00 00 00 00 00 00 00 0a 00 fc fc 02
+[14:23:29.364] I (106719) MCU_COMM: 47
+[14:23:29.364] I (106759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:29.906] I (107219) CLOUD: MSG type=heart ret_code=2000
+[14:23:29.906] I (107239) MCU_COMM: RX from GD32 (7 bytes):
+[14:23:29.906] I (107239) MCU_COMM: ff ff 04 01 4f 4b 9f
+[14:23:29.906] I (107239) MCU_COMM: Decoded RX frame: len=0x04 cmd=0x01 total=7
+[14:23:30.337] I (107759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:30.879] I (108209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=55 duration=240
+[14:23:31.421] I (108759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:32.404] I (109759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:33.387] I (110759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:34.370] I (111759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:34.801] I (112119) CLOUD: [TESTCASE] [NET] heartbeat_sent
+[14:23:34.801] I (112119) CLOUD: Heartbeat payload: {"version":"V1.1.34","buildid":"0","suspend_enable":"on","suspend_time":180,"robot_list":[],"env":"product","wakeup_hi":"on","role":"","tts_speaker":0,"poweroff_time":10,"speed":100,"pitch":100,"spark_model":1,"doll_id":"MINI-WOODY","user_doll_name":"胡迪","wiFi_info":"robosen","volume":60,"chat_state":2,"play_status":1,"now_playing":{"source":"ximalaya","title":"机器人总动员|睡前故事|迪士尼经典故事","subtitle":"第01集 被遗弃的星球(上)","album_id":"83642426","track_id":"757952330","is_subscribed":false,"duration":240,"position":58}}
+[14:23:34.801] I (112169) CLOUD: Heartbeat encrypted message len=833
+[14:23:34.902] I (112319) CLOUD: MSG type=heart ret_code=2000
+[14:23:35.433] I (112759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:35.864] I (113209) APP_XM_BRIDGE: Update Ximalaya history in RAM: album_id=83642426 track_id=757952330 offset=60 duration=240
+[14:23:36.406] I (113759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:37.390] I (114759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:38.373] I (115759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:39.356] I (116759) CORE_INTENT: Event received: notifications/time_tick
+[14:23:39.897] I (117289) CLOUD: MSG type=heart ret_code=2000

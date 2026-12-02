@@ -1,0 +1,100 @@
+.ml-page {
+ max-width: 960px;
+ margin: 24px auto 48px;
+ padding: 0 20px;
+ display: grid;
+ gap: 16px;
+}
+
+.ml-header {
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 16px;
+}
+
+.ml-header h1 {
+ margin: 0 0 4px;
+}
+
+.ml-login {
+ max-width: 420px;
+}
+
+.ml-upload-panel {
+ display: grid;
+ gap: 12px;
+}
+
+.ml-upload-panel h2 {
+ margin: 0;
+ font-size: 1.05rem;
+}
+
+.ml-upload-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+ gap: 12px;
+}
+
+.ml-toolbar {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ margin-top: 12px;
+}
+
+.ml-toolbar .search {
+ max-width: 360px;
+}
+
+.ml-tracks {
+ display: grid;
+ gap: 12px;
+ margin-top: 12px;
+}
+
+.ml-card {
+ display: grid;
+ gap: 10px;
+}
+
+.ml-card-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ flex-wrap: wrap;
+}
+
+.ml-card-title {
+ margin: 0;
+ font-size: 1rem;
+ font-weight: 600;
+}
+
+.ml-card-meta {
+ margin: 2px 0 0;
+ font-size: 0.85rem;
+ opacity: 0.72;
+}
+
+.ml-card audio {
+ width: 100%;
+ height: 38px;
+}
+
+.ml-card-actions {
+ display: flex;
+ gap: 8px;
+ flex-wrap: wrap;
+}
+
+.ml-danger {
+ color: #b91c1c;
+ border-color: #fecaca;
+}
+
+.ml-danger:hover {
+ background: #fef2f2;
+}

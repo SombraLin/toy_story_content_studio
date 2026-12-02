@@ -1,0 +1,49 @@
+{
+  "works": [
+    {
+      "id": "945c1c2e-3370-402e-824e-15f55d80f5c3",
+      "revision": 3,
+      "title": "巴斯 VS 胡迪 · 巡逻争执",
+      "main_role": "buzz",
+      "partner": "woody",
+      "audio_duration_ms": [
+        7320,
+        6744,
+        2112,
+        2352
+      ],
+      "job_id": "77165074-c037-437e-967d-3d7c99ddb723",
+      "start_offset_ms": 6168,
+      "normalized_first_duration_ms": 7368,
+      "version": 50132,
+      "script_id": 1,
+      "content_id": "cp-fb0f75e917f11b518ce0112c4943993b",
+      "timing_mode": "sync_groups_v1"
+    },
+    {
+      "id": "779a6223-7dd6-44b4-8c40-c4cce1e95d70",
+      "revision": 3,
+      "title": "胡迪 VS 巴斯 · 帽子争夺战",
+      "main_role": "woody",
+      "partner": "buzz",
+      "audio_duration_ms": [
+        9480,
+        7704,
+        2352,
+        2112
+      ],
+      "job_id": "7ca33afa-4150-4f17-9462-f35a1048a86e",
+      "start_offset_ms": 8328,
+      "normalized_first_duration_ms": 9528,
+      "version": 50133,
+      "script_id": 1,
+      "content_id": "cp-a49c06eacc49e9ce93be37c9fa71e489",
+      "timing_mode": "sync_groups_v1"
+    }
+  ],
+  "studio_release": "studio-709d87a7c492b5ee",
+  "service_code_release": "realtime-19780-20261117T030106Z-588248e705c7",
+  "service_release_after_publication": "realtime-19780-20261117T030446Z-21751334d5aa",
+  "url": "http://182.92.117.29/toy-studio/",
+  "hardware_validation": false
+}

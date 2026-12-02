@@ -1,0 +1,242 @@
+/* ==========================================================================
+   玩具剧场 · 用户创作 (User Creation Interface)
+   Wikipedia-Inspired Typography & Balanced Layout Guidelines
+   ========================================================================== */
+
+main {
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 40px 36px;
+  box-sizing: border-box;
+}
+
+#workspace {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  height: 44px;
+  margin: 0 0 16px 0;
+  padding: 0;
+}
+
+.heading h1 {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.heading > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  margin: 0 0 14px 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.fields label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.fields select {
+  height: 35px;
+  padding: 5px 10px;
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+
+#requirements {
+  min-height: 72px;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 10px 14px;
+  color: var(--ink-primary);
+}
+
+#syncHint {
+  padding: 8px 14px;
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-sm);
+  color: var(--primary-hover);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+details {
+  margin: 10px 0;
+  padding: 10px 16px;
+  background-color: #fafbfc;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  outline: none;
+}
+
+summary:hover {
+  color: var(--primary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.actions button {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+.line {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.line-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.line-head strong {
+  margin-right: auto;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink-primary);
+}
+
+.line-head select {
+  width: auto;
+  min-width: 110px;
+  height: 32px;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 13px;
+  background-color: var(--bg-subtle);
+}
+
+.line textarea {
+  min-height: 56px;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 8px 12px;
+}
+
+.lock {
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.lock input[type=checkbox] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+audio {
+  width: 100%;
+  margin-top: 10px;
+  height: 30px;
+}
+
+#status {
+  color: var(--primary-hover);
+  background-color: var(--primary-subtle);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary-border);
+  white-space: pre-wrap;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+#error {
+  color: var(--danger);
+  white-space: pre-wrap;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.work {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.work span {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 13.5px;
+}
+
+@media (max-width: 1440px) {
+  main {
+    padding: 12px 24px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    padding: 8px 12px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

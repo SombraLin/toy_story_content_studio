@@ -1,0 +1,19 @@
+{
+  "reviewed_audio_recognized": true,
+  "exact_five_impacts": [
+    16100,
+    32100,
+    48900,
+    96100,
+    107600
+  ],
+  "local_scaling": [],
+  "rest_duration_ms": 36950,
+  "accompaniment_duration_ms": 36050,
+  "generated_plan_adopted_for_editing": true,
+  "manual_gain_edit_persisted": true,
+  "regeneration_and_publication": "passed",
+  "reopened_manual_marks_retained": true,
+  "mobile_overflow": false,
+  "console_errors": []
+}

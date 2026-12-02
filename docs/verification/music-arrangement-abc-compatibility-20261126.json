@@ -1,0 +1,14 @@
+[
+  {
+    "variant": "A",
+    "unchanged_sha256": "ec26bbbe4077cc0ab1d097621c6f02b2a29d2bf49dc99fe0902ceb616f8a20a9"
+  },
+  {
+    "variant": "B",
+    "unchanged_sha256": "25372cbd05a91ef85e1ee4b91fb050a2f8f706be11530575fe7325eeca08b88d"
+  },
+  {
+    "variant": "C",
+    "unchanged_sha256": "74ef2a1a68dd126a6f91c2e94a28c8bde24c244d9ee0f59978e7d71ab4cb04d6"
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "app_catalog": [
+    {
+      "content_id": "ab_630349046b579b159cf5fb18f0c574a3",
+      "title": "Sunlight_on_the_Saddle · B 乐句编排版",
+      "content_type": "role_content",
+      "doll_id": "MINI-WOODY",
+      "duration_ms": 57400,
+      "resource_integrity": "passed",
+      "action_bytes": 67732
+    },
+    {
+      "content_id": "ab_75a10f0538734c677207f0f408e8bf4c",
+      "title": "Sunlight_on_the_Saddle · A 连续律动版",
+      "content_type": "role_content",
+      "doll_id": "MINI-WOODY",
+      "duration_ms": 57400,
+      "resource_integrity": "passed",
+      "action_bytes": 67732
+    },
+    {
+      "content_id": "ab_ad56956d527ac63b44263299cf20dd76",
+      "title": "Sunlight_on_the_Saddle",
+      "content_type": "role_content",
+      "doll_id": "MINI-WOODY",
+      "duration_ms": 57400,
+      "resource_integrity": "passed",
+      "action_bytes": 9086
+    }
+  ],
+  "live_http": [
+    {
+      "work_id": "69a0551a-5df8-532d-98ca-d07acc41195f",
+      "live_detail": "published",
+      "preview_audio": "hash_verified"
+    },
+    {
+      "work_id": "92c00346-835f-56d3-ad39-bc6a7319d8ea",
+      "live_detail": "published",
+      "preview_audio": "hash_verified"
+    }
+  ],
+  "physical_playback": "left to user APP test"
+}

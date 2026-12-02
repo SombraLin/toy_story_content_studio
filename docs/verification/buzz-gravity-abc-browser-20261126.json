@@ -1,0 +1,38 @@
+{
+  "variants": [
+    {
+      "variant": "A",
+      "work_id": "16c15420-1ae6-4689-a788-79c26339e41a",
+      "algorithm": "buzz_beat_a",
+      "bpm": 120,
+      "frames": 1556
+    },
+    {
+      "variant": "B",
+      "work_id": "0ffa5d8a-ad78-42d6-ae6d-5dd4083f9d8c",
+      "algorithm": "buzz_beat_b",
+      "bpm": 120,
+      "frames": 1502
+    },
+    {
+      "variant": "C",
+      "work_id": "41e108c5-cebf-4e7b-9503-b9b9ab3a49df",
+      "algorithm": "buzz_beat_c",
+      "bpm": 120,
+      "frames": 1478
+    }
+  ],
+  "style_options": [
+    "轻微",
+    "自然",
+    "剧烈",
+    "A 基础踩拍",
+    "B 踩拍＋大动作",
+    "C 分组编排"
+  ],
+  "published_count": 3,
+  "saved_style_retained": true,
+  "unsupported_role_filtered": true,
+  "mobile_overflow": false,
+  "console_errors": []
+}

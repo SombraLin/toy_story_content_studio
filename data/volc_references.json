@@ -1,0 +1,38 @@
+{
+  "buzz": {
+    "file": "volc-reference/buzz.mp3",
+    "sha256": "c0d4e7b75c298fbba7d004e00a00550546bdaee19b5f09e5707faa7fd568d4d2",
+    "duration_ms": 15073,
+    "provenance": "volc_audio_generator/reference/audio"
+  },
+  "woody": {
+    "file": "volc-reference/woody.mp3",
+    "sha256": "5702443a387030428451e5cbc25e769a3e8e6e4b8047557e2d06f4123bf78b97",
+    "duration_ms": 22126,
+    "provenance": "volc_audio_generator/reference/audio"
+  },
+  "jessie": {
+    "file": "volc-reference/jessie.mp3",
+    "sha256": "c87ae3b79ae38aa76dd4888a1adf4bf10faa99d4324b922883d2e349805303ce",
+    "duration_ms": 9404,
+    "provenance": "volc_audio_generator/reference/audio"
+  },
+  "rex": {
+    "file": "volc-reference/rex.mp3",
+    "sha256": "925ebb1b93f5140418838060c185d458467cc18ded68e8014ea666e58cb9519c",
+    "duration_ms": 5251,
+    "provenance": "ACTION_LIB original SpeAction audio"
+  },
+  "alien": {
+    "file": "volc-reference/alien.mp3",
+    "sha256": "370cd468d887b7f0be52ac1b0849c6cc78dc67960770e9881de7056c2a23e7ea",
+    "duration_ms": 18573,
+    "provenance": "ACTION_LIB original SpeAction audio"
+  },
+  "lotso": {
+    "file": "volc-reference/lotso.mp3",
+    "sha256": "804fa934f3207d83e7c3e227c9c29fd3427455e5c4e6d89b45f364ffd299e920",
+    "duration_ms": 13427,
+    "provenance": "ACTION_LIB original SpeAction audio"
+  }
+}

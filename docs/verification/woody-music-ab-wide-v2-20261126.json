@@ -1,0 +1,33 @@
+{
+  "app_catalog": [
+    {
+      "content_id": "ab_49e121a1392f50d04c6deeac7ff66c99",
+      "title": "Sunlight_on_the_Saddle · B2 大幅编排版",
+      "content_type": "role_content",
+      "doll_id": "MINI-WOODY",
+      "duration_ms": 57400,
+      "resource_integrity": "passed",
+      "action_sha256": "f3eae2be7e4b80d2345398de83b97f69cf1ce837308574127e8fd6ba540ff4b1"
+    },
+    {
+      "content_id": "ab_0486931c62a09d0b4f609df56d0c3c79",
+      "title": "Sunlight_on_the_Saddle · A2 大幅踩点版",
+      "content_type": "role_content",
+      "doll_id": "MINI-WOODY",
+      "duration_ms": 57400,
+      "resource_integrity": "passed",
+      "action_sha256": "7dc44e701af87be4e6bd6a4b17c621574ae2653d6fcefc77a0fda300a37c773e"
+    }
+  ],
+  "live_http": [
+    {
+      "work_id": "96214395-5e05-5755-8d93-582748e7bd7f",
+      "live_detail": "published"
+    },
+    {
+      "work_id": "605efd7f-60b5-5ccb-8b06-7c25e8b40a6f",
+      "live_detail": "published"
+    }
+  ],
+  "physical_playback": "left to user APP test"
+}

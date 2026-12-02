@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-27",
+  "changes": [
+    "Web user creation defaults to solo; custom creation shows solo guidance",
+    "Editor applies pair timing rules only to pair works",
+    "Android workshop opens device selection and user creation; legacy workshop cards and device-detail entry removed",
+    "Android solo creation does not require partner snapshot success"
+  ],
+  "checks": {
+    "backend_regression": {
+      "tests": 68,
+      "result": "passed"
+    },
+    "writer_and_ui": {
+      "tests": 16,
+      "result": "passed"
+    },
+    "multi_line_solo_pack": {
+      "tests": 1,
+      "result": "passed",
+      "coverage": [
+        "three lines",
+        "one device staging",
+        "no peer",
+        "all audio/action assets fetched"
+      ]
+    },
+    "android_unit_tests": {
+      "tests": 85,
+      "failures": 0
+    },
+    "android_assemble_debug": "passed",
+    "online": [
+      "login HTTP 200",
+      "solo web defaults verified",
+      "custom solo guidance verified",
+      "health ok"
+    ]
+  },
+  "apk": {
+    "path": "/home/mario/MyWork/gitee_work/ai_coding_esp32_project/RobosenAITool_Android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "aa13f5f0719201d44462adf8b59c9be0aff2a9705a34652d6229fdd867f6d7eb"
+  },
+  "limitations": [
+    "No physical-device playback or Android UI test performed",
+    "Model/TTS regression tests use fake providers; no paid generation triggered"
+  ]
+}

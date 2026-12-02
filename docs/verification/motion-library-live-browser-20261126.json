@@ -1,0 +1,7 @@
+{
+  "public_url": "http://182.92.117.29/toy-studio/",
+  "live_desktop": "passed",
+  "live_mobile": "passed",
+  "console_errors": [],
+  "server_mutations": "login only; no draft save, publication or device playback"
+}

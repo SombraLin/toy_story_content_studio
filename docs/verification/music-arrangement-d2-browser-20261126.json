@@ -1,0 +1,100 @@
+{
+  "reviewed_audio_recognized": true,
+  "exact_five_impacts": [
+    16100,
+    32100,
+    48900,
+    96100,
+    107600
+  ],
+  "intro_motion": {
+    "stages": 4,
+    "end_ms": 15300,
+    "design_peak_velocities": [
+      38.962270468714166,
+      23.37399500303036,
+      6.904706159012619,
+      12.660913959974778
+    ],
+    "first_impact_arm_from": [
+      43,
+      43
+    ],
+    "first_impact_arm_to": [
+      142,
+      142
+    ],
+    "first_impact_direction": "downstroke"
+  },
+  "impact_motion": [
+    {
+      "time_ms": 16100,
+      "arm_from": [
+        43,
+        43
+      ],
+      "arm_to": [
+        142,
+        142
+      ],
+      "direction": "downstroke"
+    },
+    {
+      "time_ms": 32100,
+      "arm_from": [
+        43,
+        43
+      ],
+      "arm_to": [
+        146,
+        104
+      ],
+      "direction": "downstroke"
+    },
+    {
+      "time_ms": 48900,
+      "arm_from": [
+        43,
+        43
+      ],
+      "arm_to": [
+        104,
+        146
+      ],
+      "direction": "downstroke"
+    },
+    {
+      "time_ms": 96100,
+      "arm_from": [
+        43,
+        43
+      ],
+      "arm_to": [
+        142,
+        142
+      ],
+      "direction": "downstroke"
+    },
+    {
+      "time_ms": 107600,
+      "arm_from": [
+        43,
+        43
+      ],
+      "arm_to": [
+        150,
+        150
+      ],
+      "direction": "downstroke"
+    }
+  ],
+  "local_scaling": [],
+  "rest_duration_ms": 32450,
+  "accompaniment_duration_ms": 36050,
+  "generated_plan_adopted_for_editing": true,
+  "manual_gain_edit_persisted": true,
+  "regeneration_and_publication": "passed",
+  "reopened_manual_marks_retained": true,
+  "mobile_overflow": false,
+  "console_errors": []
+}

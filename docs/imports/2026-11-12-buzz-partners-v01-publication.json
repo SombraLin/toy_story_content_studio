@@ -1,0 +1,500 @@
+{
+  "batch_status": "completed",
+  "counts": {
+    "published": 60
+  },
+  "verified_published": [
+    {
+      "source": "buzz-action-01",
+      "partner": "lotso",
+      "title": "无人回应的星际总部",
+      "version": 50032,
+      "content_id": "cp-a998255459bc5575557aa10830f02782"
+    },
+    {
+      "source": "buzz-action-02",
+      "partner": "lotso",
+      "title": "偏航飞船与幼儿园规矩",
+      "version": 50033,
+      "content_id": "cp-4fbcd6d03c912eceaea89fe552132e55"
+    },
+    {
+      "source": "buzz-action-03",
+      "partner": "lotso",
+      "title": "毛虫班的巡逻编制",
+      "version": 50034,
+      "content_id": "cp-079fc64bd70f73105242c9ca24f2b597"
+    },
+    {
+      "source": "buzz-action-04",
+      "partner": "lotso",
+      "title": "带着草莓味的条件和平",
+      "version": 50035,
+      "content_id": "cp-a526b7dfac092a8d6aa13aaf05f44174"
+    },
+    {
+      "source": "buzz-action-05",
+      "partner": "lotso",
+      "title": "塑料玩具的无主游说",
+      "version": 50036,
+      "content_id": "cp-b661b3767baf52d06209e352d31d7005"
+    },
+    {
+      "source": "buzz-action-06",
+      "partner": "lotso",
+      "title": "擅自救援就是坏规矩",
+      "version": 50037,
+      "content_id": "cp-6f5ef6ead5ee68980a965591824d7677"
+    },
+    {
+      "source": "buzz-action-07",
+      "partner": "lotso",
+      "title": "恢复出厂设置的威胁",
+      "version": 50038,
+      "content_id": "cp-9422825cd444b8b7cbc3d316cf93a94e"
+    },
+    {
+      "source": "buzz-action-08",
+      "partner": "lotso",
+      "title": "飞不出铁丝网的口号",
+      "version": 50067,
+      "content_id": "cp-a1b073ec6eaeefa18ffc39ff12ab6ee1"
+    },
+    {
+      "source": "buzz-action-09",
+      "partner": "lotso",
+      "title": "被孩子喜爱的谎言与信念",
+      "version": 50039,
+      "content_id": "cp-8b20bf8a5ed366a766c4a399bf81c564"
+    },
+    {
+      "source": "buzz-action-10",
+      "partner": "lotso",
+      "title": "被拿捏的软肋与毛发",
+      "version": 50040,
+      "content_id": "cp-ee05d74d2983d8cc7f062d41b94e84b0"
+    },
+    {
+      "source": "buzz-action-11",
+      "partner": "lotso",
+      "title": "真正的大家庭从不强留",
+      "version": 50041,
+      "content_id": "cp-10a2b49b7b519c928fe017f967adf35b"
+    },
+    {
+      "source": "buzz-action-12",
+      "partner": "lotso",
+      "title": "不受控制的西班牙舞步",
+      "version": 50042,
+      "content_id": "cp-4601a308f1b701eea37108dea76a3e69"
+    },
+    {
+      "source": "buzz-action-01",
+      "partner": "rex",
+      "title": "小短手够不着通讯器",
+      "version": 50043,
+      "content_id": "cp-9311332a54b5b2cddcb6fe14e5ff47dd"
+    },
+    {
+      "source": "buzz-action-02",
+      "partner": "rex",
+      "title": "迫降没砸到尾巴",
+      "version": 50044,
+      "content_id": "cp-552157da4318d32d8cfc356dffc0856c"
+    },
+    {
+      "source": "buzz-action-03",
+      "partner": "rex",
+      "title": "打不过索克的游戏苦主",
+      "version": 50045,
+      "content_id": "cp-5b8b437a694b664cb92f4e2ac8f15e3c"
+    },
+    {
+      "source": "buzz-action-04",
+      "partner": "rex",
+      "title": "不够吓人的霸王龙",
+      "version": 50046,
+      "content_id": "cp-54c0286ea6cbffced5227a1f0f8fa7be"
+    },
+    {
+      "source": "buzz-action-05",
+      "partner": "rex",
+      "title": "至少你不会被人嫌弃胆小",
+      "version": 50047,
+      "content_id": "cp-48efe6fec9b6d12fb07c9fd5112b9cd1"
+    },
+    {
+      "source": "buzz-action-06",
+      "partner": "rex",
+      "title": "紧张但跟上的重装恐龙",
+      "version": 50048,
+      "content_id": "cp-bd7c81908ed6ae4fc69d06ebc32a26b1"
+    },
+    {
+      "source": "buzz-action-07",
+      "partner": "rex",
+      "title": "借一点太空人的自信",
+      "version": 50049,
+      "content_id": "cp-666a346f046fdc7b70608eeaaa21ca7e"
+    },
+    {
+      "source": "buzz-action-08",
+      "partner": "rex",
+      "title": "恐龙可不能跟着往下跳",
+      "version": 50050,
+      "content_id": "cp-8b3ecbe352676cbb0915d7dc2067ee3e"
+    },
+    {
+      "source": "buzz-action-09",
+      "partner": "rex",
+      "title": "大尾巴攻破通风口",
+      "version": 50051,
+      "content_id": "cp-ce1a16f2d51555299797e352ae17719a"
+    },
+    {
+      "source": "buzz-action-10",
+      "partner": "rex",
+      "title": "恐龙全身都没有毛发",
+      "version": 50052,
+      "content_id": "cp-e9d35900ddb474917b3587576ffe02f0"
+    },
+    {
+      "source": "buzz-action-11",
+      "partner": "rex",
+      "title": "别把大恐龙落单",
+      "version": 50053,
+      "content_id": "cp-2cdc535c56952d251967245bc7e6b8d3"
+    },
+    {
+      "source": "buzz-action-12",
+      "partner": "rex",
+      "title": "跺脚舞与摇尾巴",
+      "version": 50054,
+      "content_id": "cp-5fcf4a9e357156869b5dd9eae6da6388"
+    },
+    {
+      "source": "buzz-action-01",
+      "partner": "alien",
+      "title": "头顶天线与星际总部",
+      "version": 50055,
+      "content_id": "cp-5a416f471a4ac1e6b894092cd767dd19"
+    },
+    {
+      "source": "buzz-action-02",
+      "partner": "alien",
+      "title": "娃娃机里的迫降星球",
+      "version": 50056,
+      "content_id": "cp-ee2da172e80ad129b25c3de60b4d5d9b"
+    },
+    {
+      "source": "buzz-action-03",
+      "partner": "alien",
+      "title": "索克天王没有神爪大",
+      "version": 50057,
+      "content_id": "cp-36dbfff68665a7f6e92d01b3193a666c"
+    },
+    {
+      "source": "buzz-action-04",
+      "partner": "alien",
+      "title": "真正的外星文明接触",
+      "version": 50058,
+      "content_id": "cp-52b3bed9fc5228fef7dd0025313eaef1"
+    },
+    {
+      "source": "buzz-action-05",
+      "partner": "alien",
+      "title": "被选中的玩具最光荣",
+      "version": 50059,
+      "content_id": "cp-5058ee5256c81030471aa8514abaf2bc"
+    },
+    {
+      "source": "buzz-action-06",
+      "partner": "alien",
+      "title": "感恩紧跟的救援小兵",
+      "version": 50060,
+      "content_id": "cp-87c6229773eb739c1a5b85121a76b559"
+    },
+    {
+      "source": "buzz-action-07",
+      "partner": "alien",
+      "title": "堪比神爪的把握",
+      "version": 50061,
+      "content_id": "cp-d6368327ab5c9db770599f07c5fc8d76"
+    },
+    {
+      "source": "buzz-action-08",
+      "partner": "alien",
+      "title": "飞向比萨星球",
+      "version": 50062,
+      "content_id": "cp-d28b081f0fc11784f322f9efc7c072c9"
+    },
+    {
+      "source": "buzz-action-09",
+      "partner": "alien",
+      "title": "救命之恩与玩具真谛",
+      "version": 50063,
+      "content_id": "cp-f8fa7dc0ad5b7c61d18791c309c4ff2d"
+    },
+    {
+      "source": "buzz-action-10",
+      "partner": "alien",
+      "title": "光溜溜脑袋没有毛发",
+      "version": 50064,
+      "content_id": "cp-4d2ee1b9fd4e615e6ccf9c12600d3a30"
+    },
+    {
+      "source": "buzz-action-11",
+      "partner": "alien",
+      "title": "永远黏在一起的伙伴",
+      "version": 50065,
+      "content_id": "cp-f7efc7ada6d0c3c48ce0f3a16ded60e4"
+    },
+    {
+      "source": "buzz-action-12",
+      "partner": "alien",
+      "title": "外星电音与弗拉门戈",
+      "version": 50066,
+      "content_id": "cp-593f202d174123f7dae92cce074f3f58"
+    },
+    {
+      "source": "buzz-action-01",
+      "partner": "jessie",
+      "title": "西部口哨通讯法",
+      "version": 50008,
+      "content_id": "cp-6b7d28d7437554029e83125c88cf4723"
+    },
+    {
+      "source": "buzz-action-02",
+      "partner": "jessie",
+      "title": "矿车颠簸与飞船出轨",
+      "version": 50009,
+      "content_id": "cp-265b8d59a738c22207fdb4c7a890b63c"
+    },
+    {
+      "source": "buzz-action-03",
+      "partner": "jessie",
+      "title": "套住索克天王的角",
+      "version": 50010,
+      "content_id": "cp-b7b907717583d65bb29f7793089a04c3"
+    },
+    {
+      "source": "buzz-action-04",
+      "partner": "jessie",
+      "title": "拘谨的太空礼仪",
+      "version": 50011,
+      "content_id": "cp-c591fd39b57d3d3dc57058df89b546c2"
+    },
+    {
+      "source": "buzz-action-05",
+      "partner": "jessie",
+      "title": "走出黑箱子的太阳",
+      "version": 50012,
+      "content_id": "cp-0f4aeaf481088acc11c479a1be48b0e9"
+    },
+    {
+      "source": "buzz-action-06",
+      "partner": "jessie",
+      "title": "急先锋并肩出击",
+      "version": 50013,
+      "content_id": "cp-4b9ac8a34e6d7fee7ea54b6e57d2777d"
+    },
+    {
+      "source": "buzz-action-07",
+      "partner": "jessie",
+      "title": "英雄救美的把握",
+      "version": 50014,
+      "content_id": "cp-a49dd76b2dfa9e91905a3f20f5dbf09b"
+    },
+    {
+      "source": "buzz-action-08",
+      "partner": "jessie",
+      "title": "飞向太空与牛仔腾空",
+      "version": 50015,
+      "content_id": "cp-93c0eb6d996bdb0c89c70d026efcb2f7"
+    },
+    {
+      "source": "buzz-action-09",
+      "partner": "jessie",
+      "title": "打动女牛仔的劝言",
+      "version": 50016,
+      "content_id": "cp-cbc1fc1d325cdb0ee20949cb446b89bc"
+    },
+    {
+      "source": "buzz-action-10",
+      "partner": "jessie",
+      "title": "红毛线辫子与毛发",
+      "version": 50017,
+      "content_id": "cp-01acb0d2e4b91e0fb16c5938b81ad3dd"
+    },
+    {
+      "source": "buzz-action-11",
+      "partner": "jessie",
+      "title": "哪怕进阁楼也在一块儿",
+      "version": 50018,
+      "content_id": "cp-48a3f13dab6b0f6530b376f740e0a021"
+    },
+    {
+      "source": "buzz-action-12",
+      "partner": "jessie",
+      "title": "沙漠玫瑰的舞伴",
+      "version": 50019,
+      "content_id": "cp-0f778e947badfba2dc4b3e56852e71d5"
+    },
+    {
+      "source": "buzz-action-01",
+      "partner": "woody",
+      "title": "塑料腕表没信号",
+      "version": 50020,
+      "content_id": "cp-f8bc292961d920b33ce91d84ba683de3"
+    },
+    {
+      "source": "buzz-action-02",
+      "partner": "woody",
+      "title": "包装盒迫降事故",
+      "version": 50021,
+      "content_id": "cp-f43e7e2178b2105fd607f42809fd0d98"
+    },
+    {
+      "source": "buzz-action-03",
+      "partner": "woody",
+      "title": "索克天王不在卧室",
+      "version": 50022,
+      "content_id": "cp-e06449e15ad2f4706f605874d1418d9f"
+    },
+    {
+      "source": "buzz-action-04",
+      "partner": "woody",
+      "title": "和平问候与床位争端",
+      "version": 50023,
+      "content_id": "cp-af98edfc34c26899f51bfbce318fc3b2"
+    },
+    {
+      "source": "buzz-action-05",
+      "partner": "woody",
+      "title": "最酷的可怜小玩具",
+      "version": 50024,
+      "content_id": "cp-8a699e33bcd8c5efd90a9991b13211a3"
+    },
+    {
+      "source": "buzz-action-06",
+      "partner": "woody",
+      "title": "先有计划再出发",
+      "version": 50025,
+      "content_id": "cp-f46f5bbe8f6b6541267e3826f55a451e"
+    },
+    {
+      "source": "buzz-action-07",
+      "partner": "woody",
+      "title": "十拿九稳的旧账",
+      "version": 50026,
+      "content_id": "cp-920b862277d3a688db30d39e2ab21a47"
+    },
+    {
+      "source": "buzz-action-08",
+      "partner": "woody",
+      "title": "有风格的坠落",
+      "version": 50030,
+      "content_id": "cp-8874cce06dbb9bad388918c77de7a45b"
+    },
+    {
+      "source": "buzz-action-09",
+      "partner": "woody",
+      "title": "原话奉还的信念",
+      "version": 50027,
+      "content_id": "cp-8d440328cd5510c5b26cd1d889b9d66b"
+    },
+    {
+      "source": "buzz-action-10",
+      "partner": "woody",
+      "title": "漂亮的毛发口误",
+      "version": 50028,
+      "content_id": "cp-83b3d7732625204b28d97ddcfec717ca"
+    },
+    {
+      "source": "buzz-action-11",
+      "partner": "woody",
+      "title": "下一段任务也不分开",
+      "version": 50031,
+      "content_id": "cp-808ad211972eb9c9ef402f504c0f0eac"
+    },
+    {
+      "source": "buzz-action-12",
+      "partner": "woody",
+      "title": "弗拉门戈后遗症",
+      "version": 50029,
+      "content_id": "cp-982e121436d422810b5cfd8388774937"
+    }
+  ],
+  "new_three_role_publications": 36,
+  "role_counts": {
+    "lotso": 12,
+    "rex": 12,
+    "alien": 12,
+    "jessie": 12,
+    "woody": 12
+  },
+  "verified_audio_and_actions": 240,
+  "max_audio_duration_ms": 15360,
+  "imported_text_matches_original": true,
+  "previous_24_publications_preserved": true,
+  "schema_version": 1,
+  "model": "qwen-audio-3.1-tts-flash",
+  "date": "2026-11-12",
+  "input_files": [
+    {
+      "name": "buzz_alien_dialogues_v01.json",
+      "sha256": "bfeeb6b0dc4b97fd48836d7bb5d6bf85164f5bd60fb671a14d53c5b882cd8a57",
+      "entries": 12
+    },
+    {
+      "name": "buzz_jessie_dialogues_v01.json",
+      "sha256": "0cd44b3d23a56363cc8b454837e979dc22c2ed368cfe791f10dc163dfe2ee322",
+      "entries": 12
+    },
+    {
+      "name": "buzz_lotso_dialogues_v01.json",
+      "sha256": "815c6cb6521f620fceca737eafb6b7910588807421f1eb7e5f0b2e8185af8aaf",
+      "entries": 12
+    },
+    {
+      "name": "buzz_rex_dialogues_v01.json",
+      "sha256": "1a84cb0c38e836962914bb9b413fc4b419a9731fb78cd0bf12b8eaf62dbda892",
+      "entries": 12
+    },
+    {
+      "name": "buzz_woody_dialogues_v01.json",
+      "sha256": "73b1b7ff099e9830e4455db8352cd148b540860ebf30825a764376d1bfea4683",
+      "entries": 12
+    }
+  ],
+  "resume_scope": {
+    "partners": [
+      "lotso",
+      "rex",
+      "alien"
+    ],
+    "status": "completed",
+    "new_publications": 36,
+    "audio_and_actions": 144,
+    "voice_effects_verified_by_user": true
+  },
+  "http_verification": {
+    "batch_published": 60,
+    "new_three_role_publications": 36,
+    "device_manifests_and_audio_routes": 120,
+    "drafts": 60,
+    "published_packages": 66,
+    "active_recommendations": 64,
+    "library_errors": [],
+    "immediate_repeat_check": "passed",
+    "previous_recommendations_preserved": true,
+    "physical_device_listening_test": false
+  },
+  "processing_notes": [
+    "All 60 imported dialogues and Qwen markup match the user input files.",
+    "Each of the five partners has 12 published continuations, including reactions after Action12 original music.",
+    "All 240 audio segments have matching continuous authored actions, verified hashes, loudness tolerance <= 1 LUFS and true peak <= -0.5 dBTP.",
+    "Peak-limited expressive speech uses bounded lossless-PCM compressor fallback; original TTS files and acceptance limits are preserved.",
+    "Previously published content retained. No firmware changes or physical device control."
+  ]
+}

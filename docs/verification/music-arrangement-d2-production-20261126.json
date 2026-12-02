@@ -1,0 +1,161 @@
+{
+  "release": "studio-6fac729af0c1cfd2",
+  "publication": {
+    "source_content_id": "ab_c73c3e0fd87279a2161ddca13d20df35",
+    "work_id": "645e9c44-e91e-5896-b4d9-fdac06e9a972",
+    "content_id": "ab_0180f27b5bfcf289caea2dbefcceb104",
+    "title": "Gravity_Unbound · D2 多段慢蓄势与下砸",
+    "audio_sha256": "917f59ff8fc568393e66b55cfaaad686ce5f6bd4e56e5954265df44a70cc1b91",
+    "action": {
+      "duration_ms": 121400,
+      "frames": 395,
+      "bytes": 23305,
+      "sha256": "0c045ac1c78a82026080ae1c0e12a1ddb979ec13a449d1b799d37d0ec516084e",
+      "max_alignment_error_ms": 0
+    },
+    "impact_times_ms": [
+      16100,
+      32100,
+      48900,
+      96100,
+      107600
+    ],
+    "arrangement_origin": "reviewed_audio:gravity-unbound-confirmed-20261126",
+    "rest_duration_ms": 32500,
+    "accompaniment_duration_ms": 36000,
+    "warnings": [],
+    "published": true,
+    "database_backup": "/var/lib/toy_story_content_studio/experiments/gravity-arrangement-d2-20261126/before-publication-20261126-171819.sqlite3"
+  },
+  "browser": {
+    "original_ABC_D_and_D2_visible": true,
+    "published_audio_and_action_hashes": "passed",
+    "saved_manual_marks_retained": true,
+    "manual_quiet_gain": 0.35,
+    "impact_and_quiet_curve_preview": "passed",
+    "mobile_overflow": false,
+    "console_errors": []
+  },
+  "integrity": {
+    "prior_publication_count": 22,
+    "prior_metadata_and_visibility_unchanged": true,
+    "all_resource_hashes": "passed",
+    "new_content_visible_in_app_catalog": true,
+    "action_protocol": {
+      "frame_count": 395,
+      "duration_ticks": 2428,
+      "duration_ms": 121400,
+      "delay_frame_count": 0,
+      "unique_pose_count": 147,
+      "max_joint_velocity": 230.0
+    },
+    "intro": {
+      "stages": 4,
+      "end_ms": 15300,
+      "design_peak_velocities": [
+        38.962270468714166,
+        23.37399500303036,
+        6.904706159012619,
+        12.660913959974778
+      ],
+      "first_impact_arm_from": [
+        43.0,
+        43.0
+      ],
+      "first_impact_arm_to": [
+        142.0,
+        142.0
+      ],
+      "first_impact_direction": "downstroke"
+    },
+    "impacts": [
+      {
+        "time_ms": 16100,
+        "arm_from": [
+          43.0,
+          43.0
+        ],
+        "arm_to": [
+          142.0,
+          142.0
+        ],
+        "direction": "downstroke"
+      },
+      {
+        "time_ms": 32100,
+        "arm_from": [
+          43.0,
+          43.0
+        ],
+        "arm_to": [
+          146.0,
+          104.0
+        ],
+        "direction": "downstroke"
+      },
+      {
+        "time_ms": 48900,
+        "arm_from": [
+          43.0,
+          43.0
+        ],
+        "arm_to": [
+          104.0,
+          146.0
+        ],
+        "direction": "downstroke"
+      },
+      {
+        "time_ms": 96100,
+        "arm_from": [
+          43.0,
+          43.0
+        ],
+        "arm_to": [
+          142.0,
+          142.0
+        ],
+        "direction": "downstroke"
+      },
+      {
+        "time_ms": 107600,
+        "arm_from": [
+          43.0,
+          43.0
+        ],
+        "arm_to": [
+          150.0,
+          150.0
+        ],
+        "direction": "downstroke"
+      }
+    ],
+    "rest_ms": 32500,
+    "accompaniment_ms": 36000
+  },
+  "compatibility": {
+    "D1_action_unchanged": true,
+    "sha256": "f7cdc7f7b1bddc640104e0ed57c9c887facc5b875b17c336c9f363fd18103d5d",
+    "D2_impact_times_ms": [
+      16100,
+      32100,
+      48900,
+      96100,
+      107600
+    ],
+    "D2_direction": [
+      "downstroke",
+      "downstroke",
+      "downstroke",
+      "downstroke",
+      "downstroke"
+    ]
+  },
+  "tests": {
+    "full_suite": 276,
+    "full_suite_result": "passed",
+    "final_focused": 7,
+    "final_focused_result": "passed"
+  },
+  "physical_playback": "pending user App test"
+}

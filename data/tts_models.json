@@ -1,0 +1,42 @@
+[
+  {
+    "id": "seed-audio-1.0",
+    "name": "火山 Seed-Audio · 角色声音＋氛围音效",
+    "voices": {
+      "buzz": "volc-reference/buzz.mp3",
+      "woody": "volc-reference/woody.mp3",
+      "jessie": "volc-reference/jessie.mp3",
+      "rex": "volc-reference/rex.mp3",
+      "alien": "volc-reference/alien.mp3",
+      "lotso": "volc-reference/lotso.mp3"
+    },
+    "emotion_tags": true,
+    "engine": "volc"
+  },
+  {
+    "id": "cosyvoice-v3.5-plus",
+    "name": "CosyVoice 3.5 Plus · 六角色原声",
+    "voices": {
+      "lotso": "cosyvoice-v3.5-plus-lotso-49ffdf5a5c024a6499a4e7e904ed3cc5",
+      "rex": "cosyvoice-v3.5-plus-rex-c008de89e1124f1196d351d13b09412d",
+      "buzz": "cosyvoice-v3.5-plus-basi-c089616919d0464eb820fad3154a8d6b",
+      "woody": "cosyvoice-v3.5-plus-hudi-a528aa91d91e4beab1ef260045ed923e",
+      "jessie": "cosyvoice-v3.5-plus-cuisi-b4d2df1e23a44c568e717df50519af00",
+      "alien": "cosyvoice-v3.5-plus-sanyan-81d62547475d47e0abf003cbb9136c4e"
+    },
+    "emotion_tags": false
+  },
+  {
+    "id": "qwen-audio-3.1-tts-flash",
+    "name": "Qwen 3.1 TTS Flash · 已绑定专属音色",
+    "voices": {
+      "jessie": "qwen-audio-3.1-tts-flash-cuisi-e04f5ca558d64ffc8fb0b192d4202d81",
+      "woody": "qwen-audio-3.1-tts-flash-hudi-f1c4c49e8e824f3eba0785c41b550fd0",
+      "buzz": "qwen-audio-3.1-tts-flash-basi-8b2e1a8bc89f41cc8b2cd8fe60150af3",
+      "lotso": "qwen-audio-3.1-tts-flash-lotso-0debedf30dc54a119d037ee1dc7a24eb",
+      "rex": "qwen-audio-3.1-tts-flash-rex-54ffd0d0eab04c6d9302f0b47e9bd288",
+      "alien": "qwen-audio-3.1-tts-flash-alien-01000d3be0094573954a9d3bf4bb683d"
+    },
+    "emotion_tags": true
+  }
+]

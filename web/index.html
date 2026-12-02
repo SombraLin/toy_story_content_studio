@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>玩具剧场 · 内容工作台</title><link rel="stylesheet" href="style.css?v=20261126-ws-page"><script src="studio-shell.js?v=20261202-1" defer></script><script src="timing.js?v=20261117-1" defer></script><script src="app.js?v=20261126-release-management" defer></script><script src="motion-style.js?v=20261126-arrangement-d2-v1" defer></script><script src="custom.js?v=20261127-solo" defer></script><script src="servo-debug.js?v=20261126-ws-page" defer></script><link rel="stylesheet" href="studio-shell.css?v=20261202-1"></head>
+<body>
+<header data-studio-shell><span id="modelStatus" class="pill">加载模型配置…</span><button id="logout" class="text-button" type="button">退出登录</button></header>
+<main id="workspace" hidden>
+ <section class="intro"><h1>对白创作</h1></section>
+ <section id="customStudio" class="custom-studio" hidden>
+  <div class="release-header"><h1>自定义创作</h1><div><button id="customNew" class="button secondary">新建</button><button id="customHistory" class="button secondary">作品记录</button><button id="customServoDebugBtn" class="button secondary" type="button">实机舵机调试 (WS)</button></div></div>
+  <div class="panel">
+   <div class="model-controls custom-base-controls"><label>表演人数<select id="customMode"><option value="solo" selected>单人</option><option value="pair">双人</option></select></label><label>主角<select id="customMain"></select></label><label id="customPartnerLabel" hidden>伙伴<select id="customPartner"></select></label><label class="custom-title-field">标题（选填）<input id="customTitle" maxlength="100" placeholder="可不填写，默认按文件名或角色生成"></label></div>
+   <div class="custom-creation-bar"><div class="custom-creation-methods" role="group" aria-label="创作方式"><button id="customImportAudio" class="button secondary" type="button" aria-pressed="false">音频导入</button><button id="customImport" class="button secondary" type="button" aria-pressed="false">JSON 导入</button><button id="customModeGenerative" class="button secondary" type="button" aria-expanded="false" aria-controls="customGenerativePanel">生成式创作</button></div><input id="customImportAudioFiles" type="file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" multiple hidden><input id="customImportFiles" type="file" accept=".json,application/json" multiple hidden></div>
+   <div id="customGenerativePanel" class="custom-generative-panel" hidden>
+    <div id="customMotionSettings"></div>
+    <div class="model-controls"><label>用途<select id="customPurpose"><option value="content">按键内容</option><option value="greeting">伙伴打招呼</option></select></label><label id="customLLMLabel">对白模型<select id="customLLM"></select></label><label id="customTTSLabel">音频模型<select id="customTTS"></select></label><label id="customRateLabel">语速<select id="customRate"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option></select></label></div>
+    <label id="customInstructionsLabel">背景与创作要求<textarea id="customInstructions" rows="3" maxlength="5000" placeholder="填写故事背景或完整对白，例如：胡迪鼓励巴斯一起冒险，最后两人齐声喊“飞向宇宙，浩瀚无垠！”；系统自动编排轮流说话、抢话和一起说。已填写台词和上传录音作为开场保留。"></textarea></label>
+    <p id="customGenerationHint" class="callout">选好主角和伙伴，填写背景，再点击「根据背景生成／续写双机同播」。系统自动生成台词和同时开口的时机，无需填写组号；生成音频与动作后可组合试听，再发布到设备。</p>
+    <details id="customScriptPanel"><summary>粘贴完整剧本</summary><textarea id="customScript" rows="6" maxlength="10000" placeholder="巴斯：台词……&#10;胡迪：台词……&#10;单角色也可按行输入，不需要写角色名。"></textarea><button id="customParseText" class="button secondary">按角色编排</button></details><div id="customLines" class="lines"></div><button id="customAdd" class="button secondary">添加一段</button>
+    <div class="release-actions"><button id="customSave" class="button secondary">保存草稿</button><button id="customGenerate" class="button secondary">生成／续写台词</button><button id="customPrepare" class="button primary">生成音频与动作</button><button id="customPublish" class="button primary">发布到设备</button><button id="customDevicePlay" class="button secondary" type="button">实机播放</button></div>
+   </div>
+   <p id="customStatus" class="publication-status" role="status"></p>
+  </div>
+  <div id="customWorks" class="release-list"></div>
+  <dialog id="customDevicePlayDialog" class="panel">
+   <div class="list-heading"><h3>实机播放设备连接</h3><button id="cdpClose" class="button secondary" type="button">关闭</button></div>
+   <p class="micro">请在手机 App 设备详情页开启「实机舵机调试 (WS)」后选择在线设备。</p>
+   <div class="ce-toolbar"><label>在线设备 (SN)<select id="cdpDevice"></select></label><button id="cdpRefresh" class="button secondary" type="button">刷新设备</button></div>
+   <p id="cdpStatus" class="publication-status" role="status"></p>
+   <div class="release-actions"><button id="cdpPlay" class="button primary" type="button">立即实机播放</button><button id="cdpStop" class="button secondary" type="button">停止设备</button></div>
+  </dialog>
+ </section>
+ <section id="releaseCenter" class="release-center" hidden aria-labelledby="releaseTitle">
+  <div class="release-heading"><h2 id="releaseTitle">内容发布中心</h2><div class="release-actions"><button id="batchImportOpen" class="button primary" type="button">批量导入 JSON</button><button id="batchHistoryOpen" class="button secondary" type="button">批次记录</button><button id="releasesRefresh" class="button secondary" type="button">刷新</button></div></div>
+  <div id="releaseStats" class="release-stats"></div>
+  <div class="release-filters panel"><label>主角<select id="releaseRole"><option value="">全部角色</option></select></label><label>伙伴<select id="releasePartner"><option value="">全部伙伴</option></select></label><label>内容类型<select id="releaseMode"><option value="">全部类型</option><option value="native">全部原声续演</option><option value="native-solo">原声单人续演</option><option value="greeting">伙伴打招呼</option><option value="pair">自定义双角色</option><option value="solo">自定义单角色</option><option value="app_free">App 免费创作内容</option><option value="audiobook">有声读物</option></select></label><label>内容状态<select id="releaseState"><option value="all">全部发布记录</option><option value="enabled">已上架内容</option><option value="disabled">未上架／已下架</option><option value="drafts">当前草稿</option><option value="failed">失败记录</option></select></label><label>搜索<input id="releaseSearch" placeholder="Action、标题或台词" type="search"></label></div>
+  <div class="release-toolbar"><p id="releaseNotice" class="micro" role="status"></p><div class="release-view-switch" role="group" aria-label="内容展示方式"><button id="releaseListView" class="button secondary" type="button" aria-pressed="true" aria-controls="releaseList">列表</button><button id="releaseCardView" class="button secondary" type="button" aria-pressed="false" aria-controls="releaseList">卡片</button></div></div><div id="releaseList" class="release-list" data-layout="list"></div>
+ </section>
+ <section class="workspace-grid">
+  <aside class="library panel"><div class="section-number">01 <span>选择原声主角</span></div><div id="roles" class="roles"></div><div class="list-heading"><h2>原厂音频</h2><span id="audioCount"></span></div><input id="search" class="search" placeholder="搜索 Action 或原厂台词" aria-label="搜索原厂音频"><div id="nativeList" class="native-list"></div></aside>
+  <section class="editor panel"><div class="source-head"><div><h2 id="sourceTitle"></h2></div><span id="sourceBadge" class="badge">原厂素材</span></div><blockquote id="sourceQuote"></blockquote><audio id="originalAudio" controls preload="none"></audio><p id="sourceMeta" class="micro"></p>
+   <div class="partner-section"><div class="section-number">02 <span>选择伙伴</span></div><div id="partners" class="partners"></div><p id="pairHint" class="micro"></p></div>
+   <div class="model-controls"><label>对白模型<select id="llmModel" aria-label="对白模型"></select></label><label>音频模型<select id="ttsModel" aria-label="语音模型"></select></label><label>语速<select id="ttsRate" aria-label="语速"><option value="0.8">稍慢 · 0.8×</option><option value="1" selected>正常 · 1.0×</option><option value="1.2">稍快 · 1.2×</option></select></label><p id="voiceHint" class="micro"></p></div><div class="editor-toolbar"><div class="tabs"><button data-tab="dialogue" class="active">对白编辑</button><button data-tab="history">历史记录</button></div><div class="toolbar-actions"><span id="saveState" class="micro">尚未保存</span><button id="roleSettingsOpen" class="button secondary" type="button">角色设置</button></div></div>
+   <div id="dialogueTab" class="tab-content"><label class="creative-requirements">台词背景<textarea id="instructions" rows="3" maxlength="5000" placeholder="可填写剧情背景，也可粘贴你设计的剧本、核心笑点和指定台词。提供设计时优先忠实改编，适配为原声结束后的四句续演。"></textarea></label><div class="pair-banner"><span id="pairLabel"></span></div><div id="lines" class="lines"></div></div>
+   <div id="historyTab" class="tab-content" hidden><p class="muted">保存和生成都会保留历史。载入旧版本后，点击保存才会成为当前稿件。</p><div id="historyList"></div></div>
+   <p id="publicationStatus" class="publication-status" role="status">正在检查发布条件…</p>
+   <footer class="editor-footer"><span id="generationHint" class="micro"></span><div><button id="export" class="button secondary">导出 JSON</button><button id="save" class="button secondary">保存草稿</button><button id="publish" class="button primary" type="button">发布到设备</button><button id="generate" class="button primary">✦ 生成当前 CP 对白</button></div></footer>
+  </section>
+ </section>
+
+ <dialog id="roleSettings" aria-labelledby="roleSettingsTitle">
+  <div class="settings-header"><div><h2 id="roleSettingsTitle">角色设置</h2><p id="roleSettingsContext" class="micro"></p></div><button id="roleSettingsClose" type="button" class="text-button" aria-label="关闭角色设置">关闭</button></div>
+  <div class="settings-tabs"><button type="button" data-settings-tab="story" class="active">原声剧情卡</button><button type="button" data-settings-tab="prompt">生成 Prompt</button></div>
+  <div class="settings-body">
+   <div id="storyTab" class="settings-content"><p class="callout">剧情卡由这条原声的所有 CP 共用。已有原厂台词保持只读；缺失的台词请试听后人工录入。</p><label>原声标题<input id="cardTitle" maxlength="100"></label><label><span id="transcriptLabel">原厂台词</span><textarea id="cardTranscript" rows="5" maxlength="3000"></textarea></label><label>固定剧情主线<textarea id="cardMainline" rows="4" maxlength="3000" placeholder="原声之后发生什么？主角需要坚持什么？剧情在哪里收场？"></textarea></label><label>补充说明<textarea id="cardNotes" rows="3" maxlength="3000" placeholder="例如：延续起手时的角色认知，不宣称总部已经回话。"></textarea></label></div>
+   <div id="promptTab" class="settings-content" hidden><p class="callout">原作人设、双人限制和原声不重播等规则已预置。台词背景在对白编辑区填写。</p><h3>当前角色设定</h3><div id="profiles" class="profiles"></div><details><summary>查看预置系统 Prompt</summary><pre id="systemPrompt"></pre></details></div>
+  </div>
+  <div class="settings-footer"><button id="roleSettingsBack" type="button" class="button secondary">返回编辑</button><button id="roleSettingsSave" type="button" class="button primary">保存设置</button></div>
+ </dialog>
+ <dialog id="audioPromptDialog" aria-labelledby="audioPromptTitle">
+  <div class="settings-header"><div><h2 id="audioPromptTitle">火山音频 Prompt</h2><p id="audioPromptRole" class="micro"></p></div><button id="audioPromptClose" type="button" class="text-button">关闭</button></div>
+  <div class="settings-body"><blockquote id="audioPromptText"></blockquote><p class="micro">默认加入贴合对白的轻量氛围音效，角色声线使用原声参考。未自定义时，合成按钮会自动根据对白生成 Prompt。</p><label>声音与氛围要求<textarea id="audioPromptValue" rows="8" maxlength="6000"></textarea></label><p id="audioPromptStatus" class="micro"></p></div>
+  <div class="settings-footer"><button id="audioPromptReset" type="button" class="button secondary">恢复自动生成</button><button id="audioPromptSave" type="button" class="button primary">保存 Prompt</button></div>
+ </dialog>
+
+ <dialog id="batchDialog" aria-labelledby="batchDialogTitle">
+  <div class="settings-header"><h2 id="batchDialogTitle">批量导入</h2><button id="batchClose" class="text-button" type="button">关闭</button></div>
+  <div class="batch-steps" aria-label="处理流程"><span>1 · 导入</span><span>2 · 音频</span><span>3 · 动作</span><span>4 · 发布</span></div>
+  <div class="batch-body">
+   <div id="batchImportForm"><label class="batch-file">JSON 文件<input id="batchFiles" type="file" accept=".json,application/json" multiple></label><div class="batch-upload-actions"><span id="batchFileHint" class="micro">最多 20 个文件，共 4 MB</span><button id="batchParse" class="button primary" type="button">解析导入</button></div></div>
+   <div id="batchHistory" hidden></div>
+   <div id="batchContent" hidden><div class="batch-models"><label>音频模型<select id="batchModel"></select></label><label>语速<select id="batchRate"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option></select></label><button id="batchNew" class="button secondary" type="button">导入其他文件</button></div><div id="batchProgress" class="batch-progress"></div><div id="batchEntries"></div></div>
+   <p id="batchMessage" class="batch-message" role="status"></p><ul id="batchErrors" class="error"></ul>
+  </div>
+  <div class="settings-footer"><span id="batchBackground" class="micro"></span><button id="batchGenerate" class="button secondary" type="button" hidden>生成音频</button><button id="batchPublish" class="button primary" type="button" hidden>一键发布</button></div>
+ </dialog>
+
+ <dialog id="customAudioEditDialog" class="ab-trim-dialog" aria-labelledby="customAudioEditTitle">
+  <div class="settings-header"><h2 id="customAudioEditTitle">音轨编辑（裁剪 / 增益 / 淡入淡出）</h2><button id="ceClose" class="text-button" type="button">关闭</button></div>
+  <div class="settings-body">
+   <p id="ceStatus" class="micro" role="status">正在加载音频与波形…</p>
+   <div class="ce-toolbar"><label>音轨缩放<select id="ceZoom"><option value="1">完整音轨</option><option value="2">2倍</option><option value="4">4倍</option><option value="8">8倍</option></select></label><span class="micro">拖动黄色边界裁剪，点击波形定位。</span></div>
+   <div id="ceScroll" class="ce-scroll"><canvas id="ceCanvas" height="160" aria-label="音轨波形"></canvas></div>
+   <audio id="cePlayer" controls preload="auto"></audio>
+   <div class="ce-grid">
+    <label>保留起点（秒）<input id="ceStart" type="number" min="0" step="0.01" value="0"></label>
+    <label>保留终点（秒）<input id="ceEnd" type="number" min="0.5" step="0.01" value="1"></label>
+    <label>整体增益（dB）<input id="ceGainDb" type="number" min="-24" max="18" step="0.5" value="0"></label>
+    <label>淡入（秒）<input id="ceFadeIn" type="number" min="0" max="10" step="0.1" value="0"></label>
+    <label>淡出（秒）<input id="ceFadeOut" type="number" min="0" max="10" step="0.1" value="0"></label>
+
+   </div>
+   <div id="ceMotionSettings"></div>
+   <div class="ce-ranges"><label>起点<input id="ceStartRange" type="range" min="0" step="0.01"></label><label>终点<input id="ceEndRange" type="range" min="0.5" step="0.01"></label></div>
+   <fieldset class="ce-gain-box"><legend>局部选区增益</legend><div class="ce-grid"><label>选区起点（秒）<input id="ceGainStart" type="number" min="0" step="0.01" value="0"></label><label>选区终点（秒）<input id="ceGainEnd" type="number" min="0.05" step="0.01" value="1"></label><label>选区增益（dB）<input id="ceGainRegionDb" type="number" min="-24" max="18" step="0.5" value="6"></label></div><div class="release-actions"><button id="ceGainMode" class="button secondary" type="button" aria-pressed="false">在波形上框选增益区</button><button id="ceGainAdd" class="button secondary" type="button">添加选区</button></div><div id="ceGainList"></div></fieldset>
+  </div>
+  <div class="settings-footer"><button id="ceMarkStart" class="button secondary" type="button">当前位置设为起点</button><button id="ceMarkEnd" class="button secondary" type="button">当前位置设为终点</button><button id="cePreview" class="button secondary" type="button">▶ 试听编辑效果</button><button id="ceConfirm" class="button primary" type="button">确认并自动生成动作</button></div>
+ </dialog>
+
+ <dialog id="servoDebugDialog" class="ab-trim-dialog" aria-labelledby="servoDebugTitle">
+  <div class="settings-header"><h2 id="servoDebugTitle">实机舵机实时调试（WebSocket 长连接）</h2><button id="sdClose" class="text-button" type="button">关闭</button></div>
+  <div class="settings-body">
+   <div class="ce-toolbar"><label>在线设备<select id="sdDevice"></select></label><button id="sdRefresh" class="button secondary" type="button">刷新设备</button><label>玩偶型号<select id="sdDoll"></select></label><label>速度(ticks)<input id="sdSpeed" type="number" min="2" max="20" value="6"></label></div>
+   <p id="sdStatus" class="publication-status" role="status">未连接</p>
+   <div id="sdSliders" class="sd-sliders"></div>
+  </div>
+  <div class="settings-footer"><button id="sdStand" class="button secondary" type="button">一键归位</button><button id="sdStop" class="button secondary" type="button">急停</button><button id="sdSend" class="button primary" type="button">发送当前姿态</button></div>
+ </dialog>
+
+</main>
+<section id="loginPanel" class="login-wrap"><div class="login-card"><div class="brand-icon">✦</div><h1>内容工作台</h1><form id="loginForm"><label>平台访问码<input id="accessCode" type="password" autocomplete="current-password" required minlength="16"></label><button class="button primary" type="submit">进入工作台</button><p id="loginError" class="error" role="alert"></p></form></div></section>
+<div id="toast" role="status" hidden></div>
+</body></html>

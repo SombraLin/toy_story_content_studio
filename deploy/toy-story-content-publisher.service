@@ -1,0 +1,21 @@
+[Unit]
+Description=Toy Studio validated device asset publisher
+After=local-fs.target
+
+[Service]
+Type=simple
+User=root
+Group=toy-content
+RuntimeDirectory=toy-studio-publisher
+RuntimeDirectoryMode=0750
+ExecStart=/opt/aliyun_realtime_dual/.venv/bin/python /opt/toy_story_content_studio/current/scripts/publication_broker.py
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/aliyun_realtime_dual /var/lib/toy_story_content_studio /run/toy-studio-publisher
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

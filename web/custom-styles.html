@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>自定义动作风格 · 玩具剧场</title>
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="custom-styles.css?v=20261201-2">
+ <script src="studio-shell.js?v=20261202-1" defer></script><script src="custom-styles.js?v=20261201-2" defer></script>
+<link rel="stylesheet" href="studio-shell.css?v=20261202-1"></head>
+<body>
+<header data-studio-shell><button id="logout" class="text-button" type="button" hidden>退出登录</button></header>
+
+<main class="cs-page">
+ <div class="cs-header">
+  <div>
+   <h1>自定义动作风格工作台</h1>
+   <p class="micro">拖动滑块自由调节幅度、重复拍数、节奏与质感，并按玩偶实际关节勾选参与舞蹈的自由度（至少 1 个），可预览曲线并保存下发 APP。</p>
+  </div>
+  <span id="presetCount" class="pill" hidden>0 个预设</span>
+ </div>
+
+ <section id="login" class="panel cs-login">
+  <form id="loginForm">
+   <label>平台访问码<input id="code" type="password" autocomplete="current-password" required minlength="16"></label>
+   <div class="release-actions"><button class="button primary" type="submit">进入工作台</button></div>
+  </form>
+ </section>
+
+ <section id="workspace" hidden>
+  <div class="panel cs-builder">
+   <div class="cs-section-head">
+    <h2>1. 组合动作参数</h2>
+    <label class="cs-doll-inline">当前预览玩偶
+     <select id="previewDoll">
+      <option value="MINI-WOODY">胡迪 (Woody)</option>
+      <option value="MINI-BUZZ">巴斯光年 (Buzz)</option>
+      <option value="MINI-JESSIE">翠丝 (Jessie)</option>
+      <option value="MINI-LOTSO">草莓熊 (Lotso)</option>
+      <option value="MINI-REX">抱抱龙 (Rex)</option>
+      <option value="MINI-ALIEN">三眼仔 (Alien)</option>
+     </select>
+    </label>
+   </div>
+
+   <div class="cs-sliders">
+    <div class="cs-slider-row">
+     <div class="cs-slider-head"><span>动作幅度</span><strong id="vAmplitude">80%</strong></div>
+     <input id="pAmplitude" type="range" min="50" max="100" step="5" value="80">
+     <div class="cs-slider-ticks"><span>50% 温和</span><span>75% 均衡</span><span>100% 全行程</span></div>
+    </div>
+    <div class="cs-slider-row">
+     <div class="cs-slider-head"><span>动作重复度（同一动作持续拍数）</span><strong id="vRepetition">6 拍</strong></div>
+     <input id="pRepetition" type="range" min="2" max="16" step="2" value="6">
+     <div class="cs-slider-ticks"><span>2 拍 · 变化最丰富</span><span>8 拍 · 均衡</span><span>16 拍 · 洗脑连做</span></div>
+    </div>
+    <div class="cs-slider-row">
+     <div class="cs-slider-head"><span>动作质感（柔和 ↔ 爆发）</span><strong id="vSharpness">50% 利落</strong></div>
+     <input id="pSharpness" type="range" min="0" max="100" step="10" value="50">
+     <div class="cs-slider-ticks"><span>0% 柔和滑行</span><span>50% 干脆利落</span><span>100% 爆发定格</span></div>
+    </div>
+    <div class="cs-slider-row">
+     <div class="cs-slider-head"><span>节奏快慢（锁拍档位）</span><strong id="vTempo">适中 1×</strong></div>
+     <input id="pTempo" type="range" min="0" max="2" step="1" value="1">
+     <div class="cs-slider-ticks"><span>舒缓 0.5×</span><span>适中 1×</span><span>动感 1.5×</span></div>
+    </div>
+   </div>
+
+   <div class="cs-dof-box">
+    <div class="cs-slider-head"><span>参与舞蹈的自由度（至少保留 1 个）</span><span id="vDofHint" class="micro">当前玩偶：胡迪</span></div>
+    <div id="dofChips" class="cs-dof-chips"></div>
+   </div>
+
+   <div class="cs-save-row">
+    <label>保存为新风格名称（1～40 字）
+     <input id="presetName" type="text" maxlength="40" placeholder="例如：高燃大摆臂、慢摇轻听版">
+    </label>
+    <label>简介（选填，留空自动按参数生成）
+     <input id="presetDesc" type="text" maxlength="120" placeholder="例如：90%幅度高重复爆发感">
+    </label>
+   </div>
+   <div class="release-actions">
+    <button id="savePreset" class="button primary" type="button">保存为新预设风格（下发 APP）</button>
+   </div>
+  </div>
+
+  <div class="panel cs-preview">
+   <h2>2. 选歌试看动作曲线</h2>
+   <div class="cs-preview-controls">
+    <label>测试歌曲（来自音乐库）
+     <select id="previewMusic"></select>
+    </label>
+    <button id="runPreview" class="button secondary" type="button">生成预览动作</button>
+   </div>
+   <p id="previewInfo" class="micro"></p>
+   <audio id="previewAudio" controls preload="none" hidden></audio>
+   <canvas id="previewCanvas" width="900" height="220" hidden></canvas>
+  </div>
+
+  <div class="panel cs-presets">
+   <div class="cs-section-head">
+    <h2>3. 已保存的自定义预设（APP 端自动可见）</h2>
+    <button id="refresh" class="button secondary" type="button">刷新</button>
+   </div>
+   <div id="presetList" class="cs-preset-list"></div>
+  </div>
+ </section>
+
+ <p id="message" class="publication-status" role="status"></p>
+</main>
+</body>
+</html>

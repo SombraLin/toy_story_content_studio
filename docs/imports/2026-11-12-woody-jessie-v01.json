@@ -1,0 +1,740 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "source": "woody-action-01",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "总调度也得有搬家搭档",
+      "premise": "胡迪忙着催大家找搬家伙伴，翠丝反问他自己有没有搭档，顺势抢先占下位置以免谁落进黑箱子里。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "curious",
+          "text": "警长，台上喊得那么响亮，那你自己到底挑好搬家搭档了没有？",
+          "qwen_tts_text": "[curious]警长，台上喊得那么响亮，那你自己到底挑好搬家搭档了没有？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "serious",
+          "text": "我？我是总调度，得先把大伙儿都安排妥当了，最后再给自己找位子。",
+          "qwen_tts_text": "[serious]我？我是总调度，得先把大伙儿都安排妥当了，最后再给自己找位子。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "excited",
+          "text": "少来这套！你一个人要是又被塞进黑漆漆的箱子里，谁去拉你一把？这位置我可先占下了！",
+          "qwen_tts_text": "[excited]少来这套！你一个人要是又被塞进黑漆漆的箱子里，谁去拉你一把？这位置我可先占下了！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "reluctantly",
+          "text": "行行行，算我怕了你这股干劲。不过说好，打包胶带贴过来的时候，可不许先往我头上绕。",
+          "qwen_tts_text": "[reluctantly][sighing]行行行，算我怕了你这股干劲。不过说好，打包胶带贴过来的时候，可不许先往我头上绕。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-02",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "别只靠等待被想起",
+      "premise": "胡迪安抚大家相信安迪不会抛弃玩具，翠丝想起被冷落的担忧，两人约定主动站在最显眼的地方。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "sad",
+          "text": "道理是这么讲没错……可要是哪天他光顾着玩新玩意儿，根本想不起我们来呢？",
+          "qwen_tts_text": "[sad]道理是这么讲没错……可要是哪天他光顾着玩新玩意儿，根本想不起我们来呢？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "empathetic",
+          "text": "翠丝，我太了解安迪了，他抽屉最里头还留着旧牛仔帽的画儿呢，没那么容易忘。",
+          "qwen_tts_text": "[empathetic]翠丝，我太了解安迪了，他抽屉最里头还留着旧牛仔帽的画儿呢，没那么容易忘。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "curious",
+          "text": "听你这么一说，我心里倒踏实了点。不过光靠等他想起可不够，咱们也得摆在最显眼的地方。",
+          "qwen_tts_text": "[curious]听你这么一说，我心里倒踏实了点。不过光靠等他想起可不够，咱们也得摆在最显眼的地方。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "excited",
+          "text": "哈，正合我意！下次大扫除前，我负责站床头第一排，你就负责把大家伙儿都招呼醒。",
+          "qwen_tts_text": "[excited]哈，正合我意！下次大扫除前，我负责站床头第一排，你就负责把大家伙儿都招呼醒。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-03",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "别什么都怪冰淇淋",
+      "premise": "胡迪硬说是安迪冰淇淋吃太多才失手，翠丝一眼识破他在打圆场，顺口调侃他的倔脾气。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "sarcastic",
+          "text": "冰淇淋吃多了？胡迪，我怎么瞧着你连背上的拉绳都快被甩成螺旋桨了？",
+          "qwen_tts_text": "[sarcastic]冰淇淋吃多了？胡迪，我怎么瞧着你连背上的拉绳都快被甩成螺旋桨了？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "reluctantly",
+          "text": "那、那是风吹的！小孩过生日嘛，手脚重一点也是人之常情，真没什么大不了的。",
+          "qwen_tts_text": "[reluctantly]那、那是风吹的！小孩过生日嘛，手脚重一点也是人之常情，真没什么大不了的。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "行吧，全房间就数你最会替小主人圆场。那等会儿他要是再拿飞船撞过来，你还打算怪蛋糕吗？",
+          "qwen_tts_text": "[mischievously][giggles]行吧，全房间就数你最会替小主人圆场。那等会儿他要是再拿飞船撞过来，你还打算怪蛋糕吗？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "angry",
+          "text": "喂，别戳我痛处！至少下次起飞前，我一定先把这顶帽子护牢了再说。",
+          "qwen_tts_text": "[angry]喂，别戳我痛处！至少下次起飞前，我一定先把这顶帽子护牢了再说。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-04",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "嘴硬的醋坛子警长",
+      "premise": "胡迪嘴上笃定新玩具过几天就不新鲜了，翠丝拆穿他焦躁踱步的小动作，胡迪仍不肯认输。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "哎哟，空气里怎么一股酸溜溜的牧草味？我们的警长又跟谁暗暗较上劲了？",
+          "qwen_tts_text": "[mischievously]哎哟，空气里怎么一股酸溜溜的牧草味？我们的警长又跟谁暗暗较上劲了？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "angry",
+          "text": "我才没有较劲！我只是陈述事实，那些亮晶晶的激光按钮，新鲜劲一过就没人理了。",
+          "qwen_tts_text": "[angry]我才没有较劲！我只是陈述事实，那些亮晶晶的激光按钮，新鲜劲一过就没人理了。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "sarcastic",
+          "text": "说得跟真的一样，可你刚才绕着床柱转了三圈，靴子底都快磨出火星子啦。",
+          "qwen_tts_text": "[sarcastic][snorts]说得跟真的一样，可你刚才绕着床柱转了三圈，靴子底都快磨出火星子啦。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "serious",
+          "text": "那是在巡逻，懂不懂？等那位太空人的电池耗光，安迪第一个找的准还是老牛仔！",
+          "qwen_tts_text": "[serious]那是在巡逻，懂不懂？等那位太空人的电池耗光，安迪第一个找的准还是老牛仔！"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-05",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "失踪帽子的冤案",
+      "premise": "胡迪焦急找帽子并怀疑是翠丝搞鬼，翠丝笑称只是顺手帮他放到了台灯底座上。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "咦，急成这样干嘛？没了那顶大帽子，你脑门儿晒太阳看着倒挺精神的嘛。",
+          "qwen_tts_text": "[mischievously][giggles]咦，急成这样干嘛？没了那顶大帽子，你脑门儿晒太阳看着倒挺精神的嘛。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "angry",
+          "text": "翠丝！少在这儿说风凉话，刚才就你在我背后晃悠，是不是你给藏哪儿去了？",
+          "qwen_tts_text": "[angry]翠丝！少在这儿说风凉话，刚才就你在我背后晃悠，是不是你给藏哪儿去了？"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "neutral",
+          "text": "冤枉啊警长，我只是看你低头找东西差点撞上床腿，顺手帮你搭在台灯底座上了。",
+          "qwen_tts_text": "冤枉啊警长，我只是看你低头找东西差点撞上床腿，顺手帮你搭在台灯底座上了。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "reluctantly",
+          "text": "原来就在眼皮子底下……下次借走好歹打声招呼，我这警长没帽子可镇不住场子。",
+          "qwen_tts_text": "[reluctantly][sighing]原来就在眼皮子底下……下次借走好歹打声招呼，我这警长没帽子可镇不住场子。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-06",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "别冲塑胶脑袋吼破嗓",
+      "premise": "胡迪情绪崩溃喊出对方只是玩具，翠丝提醒硬吼没用，反问他当年刚出厂时的模样。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "serious",
+          "text": "喂喂，消消气胡迪！你冲他吼得嗓子都劈了，人家照样觉得自己是星际英雄呢。",
+          "qwen_tts_text": "[serious]喂喂，消消气胡迪！你冲他吼得嗓子都劈了，人家照样觉得自己是星际英雄呢。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "angry",
+          "text": "可他简直不可理喻！天天拿着激光笔晃来晃去，连自己背后写着产地编号都不肯信！",
+          "qwen_tts_text": "[angry]可他简直不可理喻！天天拿着激光笔晃来晃去，连自己背后写着产地编号都不肯信！"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "empathetic",
+          "text": "话是没错，可把真相硬往人脸上拍，谁一时半会儿受得了？你当年刚出厂时，不也以为自己是西部大英雄？",
+          "qwen_tts_text": "[empathetic]话是没错，可把真相硬往人脸上拍，谁一时半会儿受得了？你当年刚出厂时，不也以为自己是西部大英雄？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "tired",
+          "text": "咳……那能一样吗，我好歹分得清台灯和太阳！算了，由他去撞几次南墙再说吧。",
+          "qwen_tts_text": "[tired][clears throat]咳……那能一样吗，我好歹分得清台灯和太阳！算了，由他去撞几次南墙再说吧。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-07",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "被抓包的蹩脚模仿秀",
+      "premise": "胡迪夸张嘲弄巴斯的口号被翠丝撞个正着，胡迪慌忙找借口掩饰，翠丝还故意指导动作。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "amazed",
+          "text": "噗——胡迪！你刚才那手肘抬得比我还僵，学太空人可半点不像啊！",
+          "qwen_tts_text": "[amazed][giggles]噗——胡迪！你刚才那手肘抬得比我还僵，学太空人可半点不像啊！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "panicked",
+          "text": "吓我一跳！谁、谁在学他了？我就是活动一下肩膀，顺便检验一下他的口号有多离谱。",
+          "qwen_tts_text": "[panicked]吓我一跳！谁、谁在学他了？我就是活动一下肩膀，顺便检验一下他的口号有多离谱。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "噢，活动肩膀还非得喊得整张书桌都听见？下次要演，记得把下巴也再抬高两寸才够味。",
+          "qwen_tts_text": "[mischievously]噢，活动肩膀还非得喊得整张书桌都听见？下次要演，记得把下巴也再抬高两寸才够味。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "reluctantly",
+          "text": "行了行了，别笑话我了！刚才这一幕要是传到巴斯耳朵里，我这警长面子可就丢光啦。",
+          "qwen_tts_text": "[reluctantly]行了行了，别笑话我了！刚才这一幕要是传到巴斯耳朵里，我这警长面子可就丢光啦。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-08",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "别再一个人等在箱子里",
+      "premise": "胡迪坚持要回安迪身边，翠丝因被遗弃的创伤怒怼安迪迟早会变心，胡迪邀请她一起回安迪家。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "angry",
+          "text": "安迪、安迪，你嘴里除了安迪还有什么？等他长大了，还不是一样把你塞进黑箱子！",
+          "qwen_tts_text": "[angry]安迪、安迪，你嘴里除了安迪还有什么？等他长大了，还不是一样把你塞进黑箱子！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "empathetic",
+          "text": "翠丝，我知道艾米丽的事让你很难受，可安迪不一样，我不能就这么丢下他不管。",
+          "qwen_tts_text": "[empathetic]翠丝，我知道艾米丽的事让你很难受，可安迪不一样，我不能就这么丢下他不管。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "sad",
+          "text": "不一样？当初我也以为自己特别不一样，结果呢，在床底下躺了多少年都没人找！",
+          "qwen_tts_text": "[sad]不一样？当初我也以为自己特别不一样，结果呢，在床底下躺了多少年都没人找！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "serious",
+          "text": "那就别一个人再等在箱子里了。跟我回安迪家吧，有我在，决不让这种事发生。",
+          "qwen_tts_text": "[serious]那就别一个人再等在箱子里了。跟我回安迪家吧，有我在，决不让这种事发生。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-09",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "养老名单里漏了谁",
+      "premise": "胡迪展望未来时只提到巴斯光年相伴到永远，翠丝当场抗议自己被漏掉，胡迪赶紧圆回来。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "curious",
+          "text": "喂喂，胡迪警长，你眼睛往哪儿看呢？合着以后养老的名单里就只有巴斯，没有我啊？",
+          "qwen_tts_text": "[curious]喂喂，胡迪警长，你眼睛往哪儿看呢？合着以后养老的名单里就只有巴斯，没有我啊？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "panicked",
+          "text": "哎哟，我哪敢把你漏掉！这不是顺着话头说到巴斯嘛，咱们牛仔搭档当然也在里头。",
+          "qwen_tts_text": "[panicked]哎哟，我哪敢把你漏掉！这不是顺着话头说到巴斯嘛，咱们牛仔搭档当然也在里头。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "这还差不多！再说了，真到安迪去上大学那天，光靠你们俩大男人发愁可不行，还得有我撑场面。",
+          "qwen_tts_text": "[mischievously]这还差不多！再说了，真到安迪去上大学那天，光靠你们俩大男人发愁可不行，还得有我撑场面。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "excited",
+          "text": "哈哈，算你说得对！有你这位女牛仔在，别说永远了，再闯十个阁楼也不嫌闷。",
+          "qwen_tts_text": "[excited]哈哈，算你说得对！有你这位女牛仔在，别说永远了，再闯十个阁楼也不嫌闷。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-10",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "最讨厌的一个字就是等",
+      "premise": "胡迪劝大家接受安迪要上大学的事实，翠丝一听要进阁楼等待就急了，胡迪向她作出不孤单的保证。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "panicked",
+          "text": "别再说‘迟早会来’了胡迪！进阁楼和被装进箱子封起来，听着有什么两样？",
+          "qwen_tts_text": "[panicked]别再说‘迟早会来’了胡迪！进阁楼和被装进箱子封起来，听着有什么两样？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "empathetic",
+          "text": "翠丝，先冷静听我说，阁楼不是抛弃，安迪只是先把我们收好，等他回来……",
+          "qwen_tts_text": "[empathetic]翠丝，先冷静听我说，阁楼不是抛弃，安迪只是先把我们收好，等他回来……"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "angry",
+          "text": "等？我这辈子最讨厌的字就是等！难道我们要在灰尘里闭着眼睛熬过好几年吗？",
+          "qwen_tts_text": "[angry]等？我这辈子最讨厌的字就是等！难道我们要在灰尘里闭着眼睛熬过好几年吗？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "serious",
+          "text": "我明白你的顾虑，所以我保证，只要大伙儿还在一起，我就绝不让任何人孤零零待在暗处。",
+          "qwen_tts_text": "[serious]我明白你的顾虑，所以我保证，只要大伙儿还在一起，我就绝不让任何人孤零零待在暗处。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-11",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "开会不如清点队伍",
+      "premise": "胡迪历数安迪每次大扫除都没丢弃玩具，翠丝戳破他当时比谁都紧张，拉着他改做实际清点。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "sarcastic",
+          "text": "话是好听，可上次大扫除，安迪妈妈拿着纸箱走过来时，你抖得比我还厉害呢！",
+          "qwen_tts_text": "[sarcastic]话是好听，可上次大扫除，安迪妈妈拿着纸箱走过来时，你抖得比我还厉害呢！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "reluctantly",
+          "text": "咳！那是因为我站在窗边吹着风了！重点是结果，安迪每次都亲手把我们留下来了，对吧？",
+          "qwen_tts_text": "[reluctantly][clears throat]咳！那是因为我站在窗边吹着风了！重点是结果，安迪每次都亲手把我们留下来了，对吧？"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "serious",
+          "text": "成，既然信他，咱们现在也别光站着开会啦，赶紧清点一下谁还露在箱子外头。",
+          "qwen_tts_text": "[serious]成，既然信他，咱们现在也别光站着开会啦，赶紧清点一下谁还露在箱子外头。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "excited",
+          "text": "说得对，与其在这儿干着急，不如趁天黑前把队伍再核对一遍，一个都不能少！",
+          "qwen_tts_text": "[excited]说得对，与其在这儿干着急，不如趁天黑前把队伍再核对一遍，一个都不能少！"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-12",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "鞋底淡了的墨水",
+      "premise": "胡迪提起靴子上的名字证明归属，翠丝坦言怕墨水变淡，胡迪肯定她在这间屋子里的分量。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "sad",
+          "text": "我怎么会不喜欢这名字呢……只是看着鞋底的墨水一点点淡了，心里总归有点发慌。",
+          "qwen_tts_text": "[sad][sighing]我怎么会不喜欢这名字呢……只是看着鞋底的墨水一点点淡了，心里总归有点发慌。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "empathetic",
+          "text": "字迹会淡，可一起走过的日子不会。翠丝，你早就是这间屋子里少不了的一员了。",
+          "qwen_tts_text": "[empathetic]字迹会淡，可一起走过的日子不会。翠丝，你早就是这间屋子里少不了的一员了。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "neutral",
+          "text": "哼，你这张嘴倒是什么时候都能把人说软了。那行，既然鞋底都归同一个名字管，下一步去哪儿我听你的。",
+          "qwen_tts_text": "哼，你这张嘴倒是什么时候都能把人说软了。那行，既然鞋底都归同一个名字管，下一步去哪儿我听你的。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "serious",
+          "text": "不用总听我的，这一次，咱们俩并肩往前走，绝不掉队！",
+          "qwen_tts_text": "[serious]不用总听我的，这一次，咱们俩并肩往前走，绝不掉队！"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-13",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "迷路牛仔的过路费",
+      "premise": "胡迪初来乍到礼貌问路，早已在场的翠丝假装收过路费逗他，胡迪哭笑不得地打听出口。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "哟，这不是迷路的小牛仔嘛！打听地盘之前，先交出你的警徽当过路费怎么样？",
+          "qwen_tts_text": "[mischievously]哟，这不是迷路的小牛仔嘛！打听地盘之前，先交出你的警徽当过路费怎么样？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "amazed",
+          "text": "翠丝？搞半天你早就先一步摸进这儿了，害我还一本正经地四处打听路线！",
+          "qwen_tts_text": "[amazed]翠丝？搞半天你早就先一步摸进这儿了，害我还一本正经地四处打听路线！"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "excited",
+          "text": "谁让你刚落地就一副乖乖问路的模样，不逗你两句实在太可惜啦。放心，这儿安全着呢。",
+          "qwen_tts_text": "[excited][giggles]谁让你刚落地就一副乖乖问路的模样，不逗你两句实在太可惜啦。放心，这儿安全着呢。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "reluctantly",
+          "text": "下回少装神秘，赶紧给我说说，这儿的出口究竟在左手边还是书架后头？",
+          "qwen_tts_text": "[reluctantly]下回少装神秘，赶紧给我说说，这儿的出口究竟在左手边还是书架后头？"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-14",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "短袜舞会别钩住马刺",
+      "premise": "胡迪得意自己要去学校并约好短袜舞会，翠丝泼冷水取笑他小心马刺挂进毛线袜里。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "sarcastic",
+          "text": "哎哟，这就‘不再是一般的玩具’啦？警长进了趟书包，尾巴都要翘到天上去了吧！",
+          "qwen_tts_text": "[sarcastic]哎哟，这就‘不再是一般的玩具’啦？警长进了趟书包，尾巴都要翘到天上去了吧！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "excited",
+          "text": "那可不！在教室里帮着看管手工桌，这地位能一般吗？短袜舞会我可是头号嘉宾。",
+          "qwen_tts_text": "[excited]那可不！在教室里帮着看管手工桌，这地位能一般吗？短袜舞会我可是头号嘉宾。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "行啊你，可别跳着跳着把自己靴子上的马刺挂进别人的毛线袜里，到时候我可不替你解围！",
+          "qwen_tts_text": "[mischievously]行啊你，可别跳着跳着把自己靴子上的马刺挂进别人的毛线袜里，到时候我可不替你解围！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "neutral",
+          "text": "哈，看扁谁呢！等我凯旋回来，准给你表演一段零失误的牛仔旋转舞。",
+          "qwen_tts_text": "哈，看扁谁呢！等我凯旋回来，准给你表演一段零失误的牛仔旋转舞。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-15",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "单枪匹马要经过批准",
+      "premise": "胡迪愧疚道歉并号召大家拧成一股绳，翠丝先数落他总爱独来独往，再拍板今后一起闯。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "reluctantly",
+          "text": "算你这回认错够干脆！早知道这么折腾，当初谁让你一声不吭自己跑出去的？",
+          "qwen_tts_text": "[reluctantly]算你这回认错够干脆！早知道这么折腾，当初谁让你一声不吭自己跑出去的？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "sad",
+          "text": "是我的错，总以为一个人扛着省事，结果反倒让大伙儿白担心一通。",
+          "qwen_tts_text": "[sad]是我的错，总以为一个人扛着省事，结果反倒让大伙儿白担心一通。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "serious",
+          "text": "记住这次教训就行！下次再想单枪匹马闯出去，先问问我这牛仔姑娘同不同意。",
+          "qwen_tts_text": "[serious]记住这次教训就行！下次再想单枪匹马闯出去，先问问我这牛仔姑娘同不同意。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "excited",
+          "text": "绝没有下次了，从今往后，不管钻通风管还是翻围墙，我都跟你们同进退！",
+          "qwen_tts_text": "[excited]绝没有下次了，从今往后，不管钻通风管还是翻围墙，我都跟你们同进退！"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-16",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "紧要关头谁也不松手",
+      "premise": "危机当前胡迪招呼大家撑住，翠丝果断呼应配合发力，两人齐心顶住难关。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "shouting",
+          "text": "抓紧了胡迪！哪怕前头是垃圾车还是铁丝网，只要咱们的手还牵在一块儿，就绝不松开！",
+          "qwen_tts_text": "[shouting]抓紧了胡迪！哪怕前头是垃圾车还是铁丝网，只要咱们的手还牵在一块儿，就绝不松开！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "shouting",
+          "text": "没错！稳住重心，千万别往下看，听我口令一起往左使劲！",
+          "qwen_tts_text": "[shouting]没错！稳住重心，千万别往下看，听我口令一起往左使劲！"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "excited",
+          "text": "就等你这句话呢，一、二、三，咱们冲过去，谁也不许掉队！",
+          "qwen_tts_text": "[excited]就等你这句话呢，一、二、三，咱们冲过去，谁也不许掉队！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "serious",
+          "text": "顶住了！有大伙儿在这儿撑着，再险的关口咱们也照样闯得过去！",
+          "qwen_tts_text": "[serious]顶住了！有大伙儿在这儿撑着，再险的关口咱们也照样闯得过去！"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-17",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "棉花与发声拉环的答案",
+      "premise": "胡迪说起心里会有真实答案，翠丝打趣他胸口里只有棉花和拉环，胡迪温柔提醒她别逃避真想法。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "哟，警长怎么突然讲起大道理来了？你胸口里装的，不就是棉花和发声拉环嘛。",
+          "qwen_tts_text": "[mischievously]哟，警长怎么突然讲起大道理来了？你胸口里装的，不就是棉花和发声拉环嘛。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "serious",
+          "text": "喂，我正经跟你谈良心呢，别拿发声拉环打岔！你明明听懂我的意思了。",
+          "qwen_tts_text": "[serious]喂，我正经跟你谈良心呢，别拿发声拉环打岔！你明明听懂我的意思了。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "sad",
+          "text": "懂是懂，可心里真正想的是什么，有时候连自己也不敢直说呀。",
+          "qwen_tts_text": "[sad]懂是懂，可心里真正想的是什么，有时候连自己也不敢直说呀。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "empathetic",
+          "text": "那就别急着找借口了，顺着你最放不下的那件事去做，准不会错。",
+          "qwen_tts_text": "[empathetic]那就别急着找借口了，顺着你最放不下的那件事去做，准不会错。"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-18",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "有乱子一起兜着",
+      "premise": "胡迪真诚解释朋友就像你和我一样，翠丝嘴硬说他肉麻，顺势让胡迪答应以后帮她兜底。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "amazed",
+          "text": "哎呀，难得听见胡迪警长说句这么肉麻的话，我差点以为太阳打西边出来了。",
+          "qwen_tts_text": "[amazed][giggles]哎呀，难得听见胡迪警长说句这么肉麻的话，我差点以为太阳打西边出来了。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "empathetic",
+          "text": "说句实在话怎么就成肉麻了？这么多年风里来雨里去，哪回不是咱们互相搭把手？",
+          "qwen_tts_text": "[empathetic]说句实在话怎么就成肉麻了？这么多年风里来雨里去，哪回不是咱们互相搭把手？"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "行吧，那这话我可记死啦！以后不管我惹出多大的乱子，你这个朋友都得一起兜着。",
+          "qwen_tts_text": "[mischievously]行吧，那这话我可记死啦！以后不管我惹出多大的乱子，你这个朋友都得一起兜着。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "neutral",
+          "text": "一言为定，只要别再把我帽子踢飞到床底下去，什么乱子我都陪你收拾！",
+          "qwen_tts_text": "一言为定，只要别再把我帽子踢飞到床底下去，什么乱子我都陪你收拾！"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-19",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "老搭档重练开场白",
+      "premise": "胡迪一本正经地脱帽自我介绍，翠丝笑问老搭档还装什么客气，原来胡迪在彩排迎接新伙伴。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "excited",
+          "text": "哈哈，警长，你对着我行这么大礼干嘛？咱们都搭档多少年了，还要重新自我介绍呀？",
+          "qwen_tts_text": "[excited]哈哈，警长，你对着我行这么大礼干嘛？咱们都搭档多少年了，还要重新自我介绍呀？"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "reluctantly",
+          "text": "咳，我这不是怕来了新伙伴显得生分，提前练练开场白嘛，免得又像上回那样冷场。",
+          "qwen_tts_text": "[reluctantly][clears throat]咳，我这不是怕来了新伙伴显得生分，提前练练开场白嘛，免得又像上回那样冷场。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "那你刚才那声也太像老派广告词了，把背挺松点，笑得再自然些才吓不着人。",
+          "qwen_tts_text": "[mischievously]那你刚才那声也太像老派广告词了，把背挺松点，笑得再自然些才吓不着人。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "neutral",
+          "text": "得嘞，翠丝老师，下回我一定收起这副查户口的架势，改用最亲切的西部微笑！",
+          "qwen_tts_text": "得嘞，翠丝老师，下回我一定收起这副查户口的架势，改用最亲切的西部微笑！"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-20",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "救人不能少一双腿",
+      "premise": "胡迪坚定表示绝不丢下任何朋友，翠丝立刻要求入伙同行，不肯被留在后方干等。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "excited",
+          "text": "说得好！不过救人的活儿怎么能只算你们俩？加上我翠丝才算凑齐人马！",
+          "qwen_tts_text": "[excited]说得好！不过救人的活儿怎么能只算你们俩？加上我翠丝才算凑齐人马！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "serious",
+          "text": "前面情况还摸不准呢，留个人在后头照应大伙儿不是更稳妥吗？",
+          "qwen_tts_text": "[serious]前面情况还摸不准呢，留个人在后头照应大伙儿不是更稳妥吗？"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "shouting",
+          "text": "别想把我按在原地干等！真要闯关，多我一双腿可比少一个人强多啦。",
+          "qwen_tts_text": "[shouting]别想把我按在原地干等！真要闯关，多我一双腿可比少一个人强多啦。"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "excited",
+          "text": "哈，就知道拦不住你！那就跟紧我的靴子后跟，咱们一起把朋友接回来！",
+          "qwen_tts_text": "[excited]哈，就知道拦不住你！那就跟紧我的靴子后跟，咱们一起把朋友接回来！"
+        }
+      ]
+    },
+    {
+      "source": "woody-action-21",
+      "partner": "jessie",
+      "variant_id": "v01",
+      "creative_intent": "new_story",
+      "title": "谢幕舞曲后的喘气声",
+      "premise": "欢快谢幕舞曲刚落音，翠丝夸胡迪转圈还挺带劲，胡迪扶腰讨饶拒绝立刻加演。",
+      "instructions": "",
+      "lines": [
+        {
+          "speaker_id": "jessie",
+          "emotion": "excited",
+          "text": "耶哈！胡迪，真没看出来呀，你这双老牛仔靴转起圈来还挺带劲的嘛！",
+          "qwen_tts_text": "[excited]耶哈！胡迪，真没看出来呀，你这双老牛仔靴转起圈来还挺带劲的嘛！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "tired",
+          "text": "呼……带劲是带劲，就是这木头关节转得我都快听见吱嘎响了，先让我喘口气。",
+          "qwen_tts_text": "[tired][sighing]呼……带劲是带劲，就是这木头关节转得我都快听见吱嘎响了，先让我喘口气。"
+        },
+        {
+          "speaker_id": "jessie",
+          "emotion": "mischievously",
+          "text": "这才跳了一轮就讨饶啦？大伙儿可还等着看你再来一段压轴踢踏呢！",
+          "qwen_tts_text": "[mischievously]这才跳了一轮就讨饶啦？大伙儿可还等着看你再来一段压轴踢踏呢！"
+        },
+        {
+          "speaker_id": "woody",
+          "emotion": "reluctantly",
+          "text": "饶了我吧女侠！再加演下去，明天安迪抓我起来玩的时候，我胳膊可都要抬不动啦。",
+          "qwen_tts_text": "[reluctantly]饶了我吧女侠！再加演下去，明天安迪抓我起来玩的时候，我胳膊可都要抬不动啦。"
+        }
+      ]
+    }
+  ]
+}

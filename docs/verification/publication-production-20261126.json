@@ -1,0 +1,16 @@
+{
+  "production_url": "http://182.92.117.29/toy-studio/#releases",
+  "app_free_editions_visible": 7,
+  "historical_titles_visible": true,
+  "management_buttons_visible": true,
+  "published_audio_http_status": 200,
+  "console_errors": [],
+  "verification_mode": "read-only; no user contents modified",
+  "release_id": "studio-43a000f429b7bda0",
+  "existing_publication_metadata_unchanged": true,
+  "existing_resource_hashes": "passed",
+  "full_unit_tests": 245,
+  "final_targeted_tests": 6,
+  "mobile_viewport_width": 390,
+  "mobile_horizontal_overflow": false
+}

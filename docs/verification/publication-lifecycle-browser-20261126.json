@@ -1,0 +1,13 @@
+{
+  "import_buttons_unlocked": "passed",
+  "first_publication": "passed",
+  "changed_action_publication": "passed",
+  "new_identity": "passed",
+  "old_resources_unchanged": "passed",
+  "release_center_inventory": "passed",
+  "published_preview": "passed",
+  "republish_snapshot": "passed",
+  "delete_confirmation_and_removal": "passed",
+  "enabled_filter_after_delete": "empty",
+  "console_errors": []
+}

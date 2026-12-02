@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "algorithms": [
+    {
+      "id": "rock_anthem",
+      "version": "1.0.0",
+      "name": "活力摇滚",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 1,
+      "tags": [
+        "重拍甩头",
+        "吉他扫弦",
+        "副歌挥拳",
+        "强驱动感"
+      ],
+      "description": "面向摇滚与高燃乐队曲目：强驱动重拍甩头Headbang、主歌单臂扫弦律动、副歌双臂挥拳炸场与结尾高举定格。"
+    },
+    {
+      "id": "audiobook_listener",
+      "version": "1.0.0",
+      "name": "有声读物",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 4,
+      "tags": [
+        "旁听陪伴",
+        "低频微动",
+        "语段停顿",
+        "克制自然"
+      ],
+      "description": "面向有声书、故事与播客：玩偶作为旁听者安静倾听，随语段停顿与语气重音每隔数秒做出轻点头、微倾与柔和呼应，动作幅度与频率自然克制。"
+    },
+    {
+      "id": "kids_playful",
+      "version": "1.0.0",
+      "name": "儿歌童趣",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 1,
+      "tags": [
+        "左右招手",
+        "明快蹦跳",
+        "对称摇摆",
+        "亲子友好"
+      ],
+      "description": "面向儿歌、童谣与卡通欢快曲目：左右友好招手、可爱轻点头与对称明快摇摆，速度圆润不突兀。"
+    },
+    {
+      "id": "jazz_chill",
+      "version": "1.0.0",
+      "name": "爵士轻摇",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 2,
+      "tags": [
+        "慵懒切分",
+        "微仰头",
+        "松弛律动",
+        "轻音乐"
+      ],
+      "description": "面向爵士、R&B、Lo-Fi与轻民谣：不对称双拍慵懒摇摆、单臂轻打拍与微仰头享受，从容松弛。"
+    },
+    {
+      "id": "hiphop_groove",
+      "version": "1.0.0",
+      "name": "嘻哈说唱",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 1,
+      "tags": [
+        "重拍点头",
+        "军鼓定格",
+        "Pop&Lock",
+        "街舞酷感"
+      ],
+      "description": "面向嘻哈说唱与Boom-Bap：重拍强力点头Bounce、2/4拍军鼓爆发甩臂Lock定格、16拍街舞孤立波浪与重低音Drop。"
+    },
+    {
+      "id": "lyrical_sway",
+      "version": "1.0.0",
+      "name": "抒情慢歌",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 2,
+      "tags": [
+        "呼吸摇摆",
+        "无伴奏适配",
+        "单臂舒展",
+        "抬头倾听"
+      ],
+      "description": "面向无伴奏声乐、纯器乐与慢情歌：以缓慢呼吸乐句组织大弧度柔和摇摆、抬头倾听与单臂舒展，避免无鼓点歌曲高频抖动。"
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "version": "1.1.0",
+      "name": "电音热舞",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 1,
+      "tags": [
+        "自动变速",
+        "变化点卡拍",
+        "AABC乐句"
+      ],
+      "description": "面向电音、舞曲与强鼓点流行：依据音乐变化点切换0.5x/1x/2x动作密度，提前准备并在拍点到位，结合A-A-B-C乐句变奏与四轴协同。"
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "version": "1.0.0",
+      "name": "流行欢快",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 1,
+      "tags": [
+        "主副歌分层",
+        "局部留白",
+        "定格Pose"
+      ],
+      "description": "面向常规流行与轻快曲目：主歌局部留白收拢、副歌大开大合释放，小节边界过渡自然，结尾亮Pose定格。"
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "version": "3.0.0",
+      "name": "戏剧配乐",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 1,
+      "tags": [
+        "Ease-In下砸",
+        "蓄势重音",
+        "四轴错拍",
+        "回弹呼吸"
+      ],
+      "description": "面向强落差与戏剧感交响/电影配乐：封顶前奏蓄势、下砸Ease-In精准卡点、重音动态回弹与四轴错拍波浪。",
+      "arrangement_editor": true
+    },
+    {
+      "id": "custom_choreo",
+      "version": "1.0.0",
+      "name": "自定义组合",
+      "roles": [
+        "woody",
+        "buzz",
+        "jessie",
+        "rex",
+        "alien",
+        "lotso"
+      ],
+      "type": "music",
+      "beat_divisor": 1,
+      "tags": [
+        "幅度可调",
+        "重复可调",
+        "节奏可调",
+        "质感可调"
+      ],
+      "description": "自由组合动作幅度、重复度、节奏快慢、动作质感与发力部位，实时生成专属编舞。",
+      "custom_params_editor": true
+    }
+  ]
+}

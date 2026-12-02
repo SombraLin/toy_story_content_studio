@@ -1,0 +1,237 @@
+{
+  "batch_status": "completed",
+  "counts": {
+    "paused_by_user": 36,
+    "published": 24
+  },
+  "verified_published": [
+    {
+      "source": "buzz-action-01",
+      "partner": "jessie",
+      "title": "西部口哨通讯法",
+      "version": 50008,
+      "content_id": "cp-6b7d28d7437554029e83125c88cf4723"
+    },
+    {
+      "source": "buzz-action-02",
+      "partner": "jessie",
+      "title": "矿车颠簸与飞船出轨",
+      "version": 50009,
+      "content_id": "cp-265b8d59a738c22207fdb4c7a890b63c"
+    },
+    {
+      "source": "buzz-action-03",
+      "partner": "jessie",
+      "title": "套住索克天王的角",
+      "version": 50010,
+      "content_id": "cp-b7b907717583d65bb29f7793089a04c3"
+    },
+    {
+      "source": "buzz-action-04",
+      "partner": "jessie",
+      "title": "拘谨的太空礼仪",
+      "version": 50011,
+      "content_id": "cp-c591fd39b57d3d3dc57058df89b546c2"
+    },
+    {
+      "source": "buzz-action-05",
+      "partner": "jessie",
+      "title": "走出黑箱子的太阳",
+      "version": 50012,
+      "content_id": "cp-0f4aeaf481088acc11c479a1be48b0e9"
+    },
+    {
+      "source": "buzz-action-06",
+      "partner": "jessie",
+      "title": "急先锋并肩出击",
+      "version": 50013,
+      "content_id": "cp-4b9ac8a34e6d7fee7ea54b6e57d2777d"
+    },
+    {
+      "source": "buzz-action-07",
+      "partner": "jessie",
+      "title": "英雄救美的把握",
+      "version": 50014,
+      "content_id": "cp-a49dd76b2dfa9e91905a3f20f5dbf09b"
+    },
+    {
+      "source": "buzz-action-08",
+      "partner": "jessie",
+      "title": "飞向太空与牛仔腾空",
+      "version": 50015,
+      "content_id": "cp-93c0eb6d996bdb0c89c70d026efcb2f7"
+    },
+    {
+      "source": "buzz-action-09",
+      "partner": "jessie",
+      "title": "打动女牛仔的劝言",
+      "version": 50016,
+      "content_id": "cp-cbc1fc1d325cdb0ee20949cb446b89bc"
+    },
+    {
+      "source": "buzz-action-10",
+      "partner": "jessie",
+      "title": "红毛线辫子与毛发",
+      "version": 50017,
+      "content_id": "cp-01acb0d2e4b91e0fb16c5938b81ad3dd"
+    },
+    {
+      "source": "buzz-action-11",
+      "partner": "jessie",
+      "title": "哪怕进阁楼也在一块儿",
+      "version": 50018,
+      "content_id": "cp-48a3f13dab6b0f6530b376f740e0a021"
+    },
+    {
+      "source": "buzz-action-12",
+      "partner": "jessie",
+      "title": "沙漠玫瑰的舞伴",
+      "version": 50019,
+      "content_id": "cp-0f778e947badfba2dc4b3e56852e71d5"
+    },
+    {
+      "source": "buzz-action-01",
+      "partner": "woody",
+      "title": "塑料腕表没信号",
+      "version": 50020,
+      "content_id": "cp-f8bc292961d920b33ce91d84ba683de3"
+    },
+    {
+      "source": "buzz-action-02",
+      "partner": "woody",
+      "title": "包装盒迫降事故",
+      "version": 50021,
+      "content_id": "cp-f43e7e2178b2105fd607f42809fd0d98"
+    },
+    {
+      "source": "buzz-action-03",
+      "partner": "woody",
+      "title": "索克天王不在卧室",
+      "version": 50022,
+      "content_id": "cp-e06449e15ad2f4706f605874d1418d9f"
+    },
+    {
+      "source": "buzz-action-04",
+      "partner": "woody",
+      "title": "和平问候与床位争端",
+      "version": 50023,
+      "content_id": "cp-af98edfc34c26899f51bfbce318fc3b2"
+    },
+    {
+      "source": "buzz-action-05",
+      "partner": "woody",
+      "title": "最酷的可怜小玩具",
+      "version": 50024,
+      "content_id": "cp-8a699e33bcd8c5efd90a9991b13211a3"
+    },
+    {
+      "source": "buzz-action-06",
+      "partner": "woody",
+      "title": "先有计划再出发",
+      "version": 50025,
+      "content_id": "cp-f46f5bbe8f6b6541267e3826f55a451e"
+    },
+    {
+      "source": "buzz-action-07",
+      "partner": "woody",
+      "title": "十拿九稳的旧账",
+      "version": 50026,
+      "content_id": "cp-920b862277d3a688db30d39e2ab21a47"
+    },
+    {
+      "source": "buzz-action-08",
+      "partner": "woody",
+      "title": "有风格的坠落",
+      "version": 50030,
+      "content_id": "cp-8874cce06dbb9bad388918c77de7a45b"
+    },
+    {
+      "source": "buzz-action-09",
+      "partner": "woody",
+      "title": "原话奉还的信念",
+      "version": 50027,
+      "content_id": "cp-8d440328cd5510c5b26cd1d889b9d66b"
+    },
+    {
+      "source": "buzz-action-10",
+      "partner": "woody",
+      "title": "漂亮的毛发口误",
+      "version": 50028,
+      "content_id": "cp-83b3d7732625204b28d97ddcfec717ca"
+    },
+    {
+      "source": "buzz-action-11",
+      "partner": "woody",
+      "title": "下一段任务也不分开",
+      "version": 50031,
+      "content_id": "cp-808ad211972eb9c9ef402f504c0f0eac"
+    },
+    {
+      "source": "buzz-action-12",
+      "partner": "woody",
+      "title": "弗拉门戈后遗症",
+      "version": 50029,
+      "content_id": "cp-982e121436d422810b5cfd8388774937"
+    }
+  ],
+  "verified_audio_and_actions": 96,
+  "max_audio_duration_ms": 14568,
+  "paused_roles_have_new_qwen_audio": false,
+  "imported_text_matches_original": true,
+  "schema_version": 1,
+  "model": "qwen-audio-3.1-tts-flash",
+  "date": "2026-11-12",
+  "pause_scope": {
+    "partners": [
+      "lotso",
+      "rex",
+      "alien"
+    ],
+    "drafts_imported": 36,
+    "new_dialogue_audio_generated": false,
+    "new_publications": false,
+    "voice_enrollment_completed_before_pause": true
+  },
+  "http_verification": {
+    "device_manifests_and_audio_routes": 48,
+    "active_recommendations_total": 28,
+    "drafts_total": 60,
+    "published_packages_total": 30,
+    "library_errors": 0,
+    "immediate_repeat_check": "passed",
+    "physical_device_listening_test": false
+  },
+  "input_files": [
+    {
+      "name": "buzz_alien_dialogues_v01.json",
+      "sha256": "bfeeb6b0dc4b97fd48836d7bb5d6bf85164f5bd60fb671a14d53c5b882cd8a57",
+      "entries": 12
+    },
+    {
+      "name": "buzz_jessie_dialogues_v01.json",
+      "sha256": "0cd44b3d23a56363cc8b454837e979dc22c2ed368cfe791f10dc163dfe2ee322",
+      "entries": 12
+    },
+    {
+      "name": "buzz_lotso_dialogues_v01.json",
+      "sha256": "815c6cb6521f620fceca737eafb6b7910588807421f1eb7e5f0b2e8185af8aaf",
+      "entries": 12
+    },
+    {
+      "name": "buzz_rex_dialogues_v01.json",
+      "sha256": "1a84cb0c38e836962914bb9b413fc4b419a9731fb78cd0bf12b8eaf62dbda892",
+      "entries": 12
+    },
+    {
+      "name": "buzz_woody_dialogues_v01.json",
+      "sha256": "73b1b7ff099e9830e4455db8352cd148b540860ebf30825a764376d1bfea4683",
+      "entries": 12
+    }
+  ],
+  "processing_notes": [
+    "All imported text and Qwen markup match user inputs.",
+    "Action12 original music is preserved; replies begin after original action and audio completion.",
+    "Two peak-limited utterances use bounded compressor fallback before loudness normalization; original TTS files and acceptance limits are preserved.",
+    "Existing publications retained. No firmware changes or device commands."
+  ]
+}
