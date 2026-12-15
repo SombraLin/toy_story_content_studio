@@ -1,0 +1,369 @@
+{
+  "profile": {
+    "doll_id": "MINI-WOODY",
+    "stand": [
+      70,
+      70,
+      40,
+      80
+    ],
+    "limits": [
+      [
+        5,
+        70
+      ],
+      [
+        5,
+        70
+      ],
+      [
+        5,
+        68
+      ],
+      [
+        25,
+        138
+      ]
+    ],
+    "velocities": [
+      275,
+      275,
+      325,
+      580
+    ]
+  },
+  "frames": [
+    {
+      "speed": 5,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        34,
+        30,
+        11,
+        126
+      ]
+    },
+    {
+      "speed": 14,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        6,
+        43,
+        42,
+        28
+      ]
+    },
+    {
+      "speed": 3,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        44,
+        44,
+        22,
+        79
+      ]
+    },
+    {
+      "speed": 12,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        59,
+        24,
+        22,
+        137
+      ]
+    },
+    {
+      "speed": 7,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        5,
+        45,
+        42,
+        73
+      ]
+    },
+    {
+      "speed": 7,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        22,
+        53,
+        45,
+        125
+      ]
+    },
+    {
+      "speed": 8,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        55,
+        33,
+        54,
+        32
+      ]
+    },
+    {
+      "speed": 9,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        46,
+        57,
+        19,
+        132
+      ]
+    },
+    {
+      "speed": 7,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        68,
+        42,
+        28,
+        106
+      ]
+    },
+    {
+      "speed": 10,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        67,
+        51,
+        28,
+        137
+      ]
+    },
+    {
+      "speed": 14,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        69,
+        23,
+        56,
+        109
+      ]
+    },
+    {
+      "speed": 1,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        51,
+        35,
+        22,
+        101
+      ]
+    },
+    {
+      "speed": 14,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        64,
+        43,
+        44,
+        39
+      ]
+    },
+    {
+      "speed": 11,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        6,
+        24,
+        53,
+        82
+      ]
+    },
+    {
+      "speed": 4,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        33,
+        28,
+        24,
+        79
+      ]
+    },
+    {
+      "speed": 4,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        40,
+        14,
+        22,
+        49
+      ]
+    },
+    {
+      "speed": 4,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        9,
+        16,
+        17,
+        124
+      ]
+    },
+    {
+      "speed": 13,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        27,
+        7,
+        38,
+        125
+      ]
+    },
+    {
+      "speed": 7,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        7,
+        25,
+        51,
+        136
+      ]
+    },
+    {
+      "speed": 1,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        18,
+        64,
+        61,
+        110
+      ]
+    },
+    {
+      "speed": 9,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        12,
+        36,
+        6,
+        39
+      ]
+    },
+    {
+      "speed": 4,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        17,
+        37,
+        55,
+        75
+      ]
+    },
+    {
+      "speed": 3,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        32,
+        8,
+        41,
+        57
+      ]
+    },
+    {
+      "speed": 8,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        68,
+        65,
+        19,
+        135
+      ]
+    },
+    {
+      "speed": 10,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        49,
+        20,
+        43,
+        131
+      ]
+    },
+    {
+      "speed": 14,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        18,
+        52,
+        30,
+        61
+      ]
+    },
+    {
+      "speed": 7,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        54,
+        54,
+        25,
+        96
+      ]
+    },
+    {
+      "speed": 14,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        7,
+        9,
+        37,
+        128
+      ]
+    },
+    {
+      "speed": 13,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        39,
+        29,
+        18,
+        43
+      ]
+    },
+    {
+      "speed": 14,
+      "delay": 0,
+      "loop": 0,
+      "joints": [
+        62,
+        10,
+        33,
+        38
+      ]
+    }
+  ],
+  "duration_ms": 12000,
+  "marker_tick": 30
+}

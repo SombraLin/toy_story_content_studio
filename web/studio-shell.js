@@ -11,6 +11,7 @@
   {key:'styles', group:'素材与工具', label:'自定义风格', href:'custom-styles.html', icon:'sliders', description:'调整动作幅度、节奏与参与关节，预览并保存可复用的动作风格。'},
   {key:'servo', group:'素材与工具', label:'舵机调试', href:'servo-debug.html', icon:'device', description:'连接实机设备，调试舵机姿态，校准音频与动作轨道。'},
  ];
+ pages.push({key:'staff',group:'工作空间',label:'账号与操作记录',href:'staff.html',icon:'user',description:'管理员工账号、修改个人密码，并追踪内容上传、修改和发布。'});
  const paths = {
   dialogue:'M4 4h16v12H9l-5 4V4Z M8 8h8 M8 12h5',
   create:'m14 5 5 5 M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14v6Z',
@@ -25,7 +26,7 @@
  const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
  const file = location.pathname.split('/').pop() || 'index.html';
  const isEditor = file === 'index.html';
- const fileKeys = {'user-create.html':'user','audiobooks.html':'audiobooks','music-library.html':'music','custom-styles.html':'styles','servo-debug.html':'servo'};
+ const fileKeys = {'content-motion.html':'releases','user-create.html':'user','audiobooks.html':'audiobooks','music-library.html':'music','custom-styles.html':'styles','servo-debug.html':'servo','staff.html':'staff'};
  const host = document.querySelector('[data-studio-shell]');
  if (!host) return;
  const model = host.querySelector('#modelStatus');
@@ -34,7 +35,7 @@
  document.body.dataset.studioPage = isEditor ? 'editor' : fileKeys[file];
  host.className = 'studio-topbar';
  host.innerHTML = `<a class="studio-skip" href="#studio-content">跳至主要内容</a>
-  <button class="studio-menu" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="studio-navigation">${icon('menu')}</button>
+  <button class="studio-menu text-button" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="studio-navigation">${icon('menu')}</button>
   <a class="studio-brand" href="./#editor"><span class="studio-logo">${icon('device')}</span><span>玩具剧场<small>内容工作台</small></span></a>
   <div class="studio-topbar-divider"></div><span class="studio-platform">内容管理平台</span>
   <div class="studio-account"><span class="studio-model"></span><span class="studio-account-label">工作空间</span></div>`;
@@ -65,14 +66,14 @@
    const link = document.createElement(isEditor && page.id ? 'button' : 'a');
    if (link.tagName === 'BUTTON') { link.type = 'button'; link.id = page.id; }
    else link.href = page.href;
-   link.className = 'studio-nav-link'; link.dataset.page = page.key;
+   link.className = 'studio-nav-link'+(link.tagName==='BUTTON'?' text-button':''); link.dataset.page = page.key;
    link.innerHTML = icon(page.icon)+`<span>${page.label}</span>`;
    section.append(link);
   }
   nav.append(section);
  }
  const backdrop = document.createElement('button');
- backdrop.type = 'button'; backdrop.className = 'studio-backdrop'; backdrop.tabIndex = -1; backdrop.setAttribute('aria-label','关闭导航菜单');
+ backdrop.type = 'button'; backdrop.className = 'studio-backdrop text-button'; backdrop.tabIndex = -1; backdrop.setAttribute('aria-label','关闭导航菜单');
  const frame = document.createElement('div'); frame.className = 'studio-frame'; frame.id = 'studio-content'; frame.tabIndex = -1;
  frame.innerHTML = '<div class="studio-page-heading"><div class="studio-breadcrumb" aria-label="当前位置"><span id="studio-group"></span><span aria-hidden="true">/</span><span id="studio-current"></span></div><h1 id="studio-title"></h1><p id="studio-description"></p></div>';
  const main = document.querySelector('main');
@@ -109,7 +110,8 @@
    const current = nav.querySelector('.nav-current');
    key = current?.dataset.page || (['#custom','#releases'].includes(location.hash)?location.hash.slice(1):'editor');
   }
-  const page = pages.find(p=>p.key===key) || pages[0];
+  const basePage = pages.find(p=>p.key===key) || pages[0];
+  const page = file==='content-motion.html'?{...basePage,label:'动作轨道编辑',description:'在共享音频时间线上编辑单人或双人动作，保存草稿并发布新版本。'}:basePage;
   for (const item of nav.querySelectorAll('[data-page]')) {
    const active = item.dataset.page === page.key;
    if(item.classList.contains('is-active') !== active) item.classList.toggle('is-active',active);

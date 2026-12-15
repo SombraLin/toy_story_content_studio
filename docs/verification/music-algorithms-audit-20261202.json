@@ -1,0 +1,1982 @@
+{
+  "song": "追风筝",
+  "audio_sha256": "9560aeab0d21e3b7b9d68b54e95c2c338afede2047ac9c6f9c178bd12c0c5ad5",
+  "requested_duration_ms": 65300,
+  "analysis_source": "cached features extracted from actual server playback audio",
+  "recommended_id": "dynamic_tempo_rhythm",
+  "roles": [
+    "woody",
+    "buzz",
+    "jessie",
+    "rex",
+    "alien",
+    "lotso"
+  ],
+  "results": [
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "rock_anthem_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 116.36,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      },
+      "around_19s": [
+        {
+          "start_ms": 16950,
+          "arrival_ms": 17550,
+          "end_ms": 17950,
+          "hold_ms": 400,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18600,
+          "end_ms": 18900,
+          "hold_ms": 300,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19500,
+          "end_ms": 19900,
+          "hold_ms": 400,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20550,
+          "end_ms": 20850,
+          "hold_ms": 300,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21500,
+          "end_ms": 21800,
+          "hold_ms": 300,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.52,
+          "end_s": 8.28,
+          "energy_mean": 0.318,
+          "section": "intro"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 23.76,
+          "energy_mean": 0.674,
+          "section": "chorus"
+        },
+        {
+          "index": 3,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus"
+        },
+        {
+          "index": 4,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus"
+        },
+        {
+          "index": 5,
+          "start_s": 39.0,
+          "end_s": 46.74,
+          "energy_mean": 0.478,
+          "section": "verse"
+        },
+        {
+          "index": 6,
+          "start_s": 46.74,
+          "end_s": 54.48,
+          "energy_mean": 0.7,
+          "section": "chorus"
+        },
+        {
+          "index": 7,
+          "start_s": 54.48,
+          "end_s": 62.18,
+          "energy_mean": 0.504,
+          "section": "verse"
+        },
+        {
+          "index": 8,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro"
+        }
+      ]
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "rock_anthem_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 285.45,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "rock_anthem_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 145.45,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 62,
+        "min": -400,
+        "median": -300.0,
+        "max": -300,
+        "over_50ms_count": 62
+      }
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "rock_anthem_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 281.82,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "rock_anthem_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 254.55,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "rock_anthem_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 258.18,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "audiobook_listener_v1",
+      "frames": 15,
+      "duration_ms": 65300,
+      "max_joint_velocity": 81.33,
+      "around_19s": [
+        {
+          "start_ms": 11900,
+          "arrival_ms": 12700,
+          "end_ms": 18500,
+          "hold_ms": 5800,
+          "moves": true
+        },
+        {
+          "start_ms": 18500,
+          "arrival_ms": 19300,
+          "end_ms": 22100,
+          "hold_ms": 2800,
+          "moves": true
+        }
+      ],
+      "avg_interval_s": 5.02,
+      "reaction_count": 13
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "audiobook_listener_v1",
+      "frames": 15,
+      "duration_ms": 65300,
+      "max_joint_velocity": 196.0
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "audiobook_listener_v1",
+      "frames": 15,
+      "duration_ms": 65300,
+      "max_joint_velocity": 101.33
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "audiobook_listener_v1",
+      "frames": 15,
+      "duration_ms": 65300,
+      "max_joint_velocity": 196.0
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "audiobook_listener_v1",
+      "frames": 15,
+      "duration_ms": 65300,
+      "max_joint_velocity": 126.67
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "audiobook_listener_v1",
+      "frames": 15,
+      "duration_ms": 65300,
+      "max_joint_velocity": 189.33
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "kids_playful_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 85.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -200,
+        "median": -200,
+        "max": -200,
+        "over_50ms_count": 63
+      },
+      "around_19s": [
+        {
+          "start_ms": 16950,
+          "arrival_ms": 17750,
+          "end_ms": 17950,
+          "hold_ms": 200,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18700,
+          "end_ms": 18900,
+          "hold_ms": 200,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19700,
+          "end_ms": 19900,
+          "hold_ms": 200,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20650,
+          "end_ms": 20850,
+          "hold_ms": 200,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21600,
+          "end_ms": 21800,
+          "hold_ms": 200,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.52,
+          "end_s": 8.28,
+          "energy_mean": 0.318,
+          "section": "intro"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 23.76,
+          "energy_mean": 0.674,
+          "section": "chorus"
+        },
+        {
+          "index": 3,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus"
+        },
+        {
+          "index": 4,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus"
+        },
+        {
+          "index": 5,
+          "start_s": 39.0,
+          "end_s": 46.74,
+          "energy_mean": 0.478,
+          "section": "verse"
+        },
+        {
+          "index": 6,
+          "start_s": 46.74,
+          "end_s": 54.48,
+          "energy_mean": 0.7,
+          "section": "chorus"
+        },
+        {
+          "index": 7,
+          "start_s": 54.48,
+          "end_s": 62.18,
+          "energy_mean": 0.504,
+          "section": "verse"
+        },
+        {
+          "index": 8,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro"
+        }
+      ]
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "kids_playful_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 203.33,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -200,
+        "median": -200,
+        "max": -200,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "kids_playful_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 106.15,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -200,
+        "median": -200,
+        "max": -200,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "kids_playful_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 203.33,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -200,
+        "median": -200,
+        "max": -200,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "kids_playful_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 141.54,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -200,
+        "median": -200,
+        "max": -200,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "kids_playful_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 192.31,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -200,
+        "median": -200,
+        "max": -200,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "jazz_chill_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 71.43,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -300,
+        "median": -200,
+        "max": 0,
+        "over_50ms_count": 62
+      },
+      "around_19s": [
+        {
+          "start_ms": 16950,
+          "arrival_ms": 17700,
+          "end_ms": 18000,
+          "hold_ms": 300,
+          "moves": true
+        },
+        {
+          "start_ms": 18000,
+          "arrival_ms": 18700,
+          "end_ms": 18900,
+          "hold_ms": 200,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19650,
+          "end_ms": 19950,
+          "hold_ms": 300,
+          "moves": true
+        },
+        {
+          "start_ms": 19950,
+          "arrival_ms": 20650,
+          "end_ms": 20850,
+          "hold_ms": 200,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21550,
+          "end_ms": 21850,
+          "hold_ms": 300,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.52,
+          "end_s": 8.28,
+          "energy_mean": 0.318,
+          "section": "intro"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 23.76,
+          "energy_mean": 0.674,
+          "section": "chorus"
+        },
+        {
+          "index": 3,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus"
+        },
+        {
+          "index": 4,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus"
+        },
+        {
+          "index": 5,
+          "start_s": 39.0,
+          "end_s": 46.74,
+          "energy_mean": 0.478,
+          "section": "verse"
+        },
+        {
+          "index": 6,
+          "start_s": 46.74,
+          "end_s": 54.48,
+          "energy_mean": 0.7,
+          "section": "chorus"
+        },
+        {
+          "index": 7,
+          "start_s": 54.48,
+          "end_s": 62.18,
+          "energy_mean": 0.504,
+          "section": "verse"
+        },
+        {
+          "index": 8,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro"
+        }
+      ]
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "jazz_chill_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 171.43,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -300,
+        "median": -200,
+        "max": 0,
+        "over_50ms_count": 62
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "jazz_chill_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 88.57,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -300,
+        "median": -200,
+        "max": 0,
+        "over_50ms_count": 62
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "jazz_chill_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 148.57,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -300,
+        "median": -200,
+        "max": 0,
+        "over_50ms_count": 62
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "jazz_chill_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 95.71,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -300,
+        "median": -200,
+        "max": 0,
+        "over_50ms_count": 62
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "jazz_chill_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 165.71,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -300,
+        "median": -200,
+        "max": 0,
+        "over_50ms_count": 62
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "hiphop_groove_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 75.29,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 62,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "around_19s": [
+        {
+          "start_ms": 16950,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "section_log": [
+        {
+          "section": "right_beat",
+          "start_beat": 0,
+          "start_s": 1.5
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 16,
+          "start_s": 16.95
+        },
+        {
+          "section": "left_beat",
+          "start_beat": 32,
+          "start_s": 32.45
+        },
+        {
+          "section": "alt_beat",
+          "start_beat": 48,
+          "start_s": 47.7
+        }
+      ]
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "hiphop_groove_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 182.35,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 62,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "hiphop_groove_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 94.12,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 62,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "hiphop_groove_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 163.16,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 54,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "hiphop_groove_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 147.37,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 54,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "hiphop_groove_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 176.47,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 62,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "lyrical_sway_v1",
+      "frames": 51,
+      "duration_ms": 65300,
+      "max_joint_velocity": 112.94,
+      "around_19s": [
+        {
+          "start_ms": 17050,
+          "arrival_ms": 18300,
+          "end_ms": 18700,
+          "hold_ms": 400,
+          "moves": true
+        },
+        {
+          "start_ms": 18700,
+          "arrival_ms": 19800,
+          "end_ms": 20000,
+          "hold_ms": 200,
+          "moves": true
+        },
+        {
+          "start_ms": 20000,
+          "arrival_ms": 20950,
+          "end_ms": 21050,
+          "hold_ms": 100,
+          "moves": true
+        },
+        {
+          "start_ms": 21050,
+          "arrival_ms": 21900,
+          "end_ms": 22000,
+          "hold_ms": 100,
+          "moves": true
+        }
+      ]
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "lyrical_sway_v1",
+      "frames": 51,
+      "duration_ms": 65300,
+      "max_joint_velocity": 193.75
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "lyrical_sway_v1",
+      "frames": 51,
+      "duration_ms": 65300,
+      "max_joint_velocity": 100.0
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "lyrical_sway_v1",
+      "frames": 51,
+      "duration_ms": 65300,
+      "max_joint_velocity": 182.35
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "lyrical_sway_v1",
+      "frames": 51,
+      "duration_ms": 65300,
+      "max_joint_velocity": 164.71
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "lyrical_sway_v1",
+      "frames": 51,
+      "duration_ms": 65300,
+      "max_joint_velocity": 178.75
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 107,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0,
+      "around_19s": [
+        {
+          "start_ms": 17350,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18300,
+          "end_ms": 18300,
+          "hold_ms": 0,
+          "moves": false
+        },
+        {
+          "start_ms": 18300,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19400,
+          "end_ms": 19400,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19400,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20350,
+          "end_ms": 20350,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20350,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21350,
+          "end_ms": 21350,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 21350,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "tempo_zones": [
+        {
+          "start_s": 0.0,
+          "end_s": 18.92,
+          "rate": 0.5,
+          "reason": "intro_or_outro"
+        },
+        {
+          "start_s": 18.92,
+          "end_s": 39.0,
+          "rate": 2.0,
+          "reason": "vocal_climax_2x",
+          "detected_start_s": 18.8,
+          "coarse_start_s": 18.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 39.0,
+          "end_s": 40.7,
+          "rate": 0.5,
+          "reason": "verse_half_0.5x",
+          "detected_start_s": 39.12,
+          "coarse_start_s": 38.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 40.7,
+          "end_s": 42.44,
+          "rate": 2.0,
+          "reason": "vocal_climax_2x",
+          "detected_start_s": 40.7,
+          "coarse_start_s": 40.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 42.44,
+          "end_s": 45.4,
+          "rate": 0.5,
+          "reason": "verse_half_0.5x",
+          "detected_start_s": 42.44,
+          "coarse_start_s": 42.0,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 45.4,
+          "end_s": 50.22,
+          "rate": 2.0,
+          "reason": "vocal_climax_2x",
+          "detected_start_s": 45.4,
+          "coarse_start_s": 45.0,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 50.22,
+          "end_s": 55.08,
+          "rate": 1.0,
+          "reason": "groove_1x",
+          "detected_start_s": 50.22,
+          "coarse_start_s": 50.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 55.08,
+          "end_s": 59.76,
+          "rate": 2.0,
+          "reason": "vocal_climax_2x",
+          "detected_start_s": 55.08,
+          "coarse_start_s": 54.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 59.76,
+          "end_s": 65.3,
+          "rate": 0.5,
+          "reason": "verse_half_0.5x",
+          "detected_start_s": 59.76,
+          "coarse_start_s": 59.5,
+          "boundary_origin": "spectral_change"
+        }
+      ],
+      "max_beat_alignment_error_ms": 20
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 107,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 107,
+      "duration_ms": 65300,
+      "max_joint_velocity": 216.0
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 103,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 103,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 107,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "human_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 160.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -200,
+        "over_50ms_count": 63
+      },
+      "around_19s": [
+        {
+          "start_ms": 16950,
+          "arrival_ms": 17550,
+          "end_ms": 17950,
+          "hold_ms": 400,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18500,
+          "end_ms": 18900,
+          "hold_ms": 400,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19500,
+          "end_ms": 19900,
+          "hold_ms": 400,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20550,
+          "end_ms": 20850,
+          "hold_ms": 300,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21500,
+          "end_ms": 21800,
+          "hold_ms": 300,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.52,
+          "end_s": 8.28,
+          "energy_mean": 0.318,
+          "section": "intro"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 23.76,
+          "energy_mean": 0.674,
+          "section": "chorus"
+        },
+        {
+          "index": 3,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus"
+        },
+        {
+          "index": 4,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus"
+        },
+        {
+          "index": 5,
+          "start_s": 39.0,
+          "end_s": 46.74,
+          "energy_mean": 0.478,
+          "section": "verse"
+        },
+        {
+          "index": 6,
+          "start_s": 46.74,
+          "end_s": 54.48,
+          "energy_mean": 0.7,
+          "section": "chorus"
+        },
+        {
+          "index": 7,
+          "start_s": 54.48,
+          "end_s": 62.18,
+          "energy_mean": 0.504,
+          "section": "verse"
+        },
+        {
+          "index": 8,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro"
+        }
+      ]
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "human_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 348.89,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -200,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "human_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 177.78,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 61,
+        "min": -400,
+        "median": -300,
+        "max": -200,
+        "over_50ms_count": 61
+      }
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "human_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 258.33,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 57,
+        "min": -400,
+        "median": -300,
+        "max": -200,
+        "over_50ms_count": 57
+      }
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "human_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 244.44,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 54,
+        "min": -400,
+        "median": -300.0,
+        "max": -200,
+        "over_50ms_count": 54
+      }
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "human_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 333.33,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -200,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 65,
+      "duration_ms": 65300,
+      "max_joint_velocity": 173.33,
+      "around_19s": [
+        {
+          "start_ms": 16600,
+          "arrival_ms": 18200,
+          "end_ms": 18200,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18200,
+          "arrival_ms": 18400,
+          "end_ms": 18400,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18400,
+          "arrival_ms": 18600,
+          "end_ms": 18600,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18600,
+          "arrival_ms": 18750,
+          "end_ms": 18750,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18750,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19150,
+          "end_ms": 19150,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19150,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 21500,
+          "end_ms": 21500,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 21500,
+          "arrival_ms": 21850,
+          "end_ms": 21850,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": [
+        9250,
+        18900,
+        40950,
+        52050
+      ],
+      "arrangement_origin": "automatic_candidates",
+      "warnings": [
+        "自动重音仅为候选，请试听后调整；不自动标注主副歌"
+      ]
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 106,
+      "duration_ms": 65300,
+      "max_joint_velocity": 540.0
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 77,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 150,
+      "duration_ms": 65300,
+      "max_joint_velocity": 600.0
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 102,
+      "duration_ms": 65300,
+      "max_joint_velocity": 400.0
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 115,
+      "duration_ms": 65300,
+      "max_joint_velocity": 400.0
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "custom_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 116.92,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      },
+      "around_19s": [
+        {
+          "start_ms": 16950,
+          "arrival_ms": 17650,
+          "end_ms": 17950,
+          "hold_ms": 300,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18600,
+          "end_ms": 18900,
+          "hold_ms": 300,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19600,
+          "end_ms": 19900,
+          "hold_ms": 300,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20550,
+          "end_ms": 20850,
+          "hold_ms": 300,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21500,
+          "end_ms": 21800,
+          "hold_ms": 300,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.52,
+          "end_s": 8.28,
+          "energy_mean": 0.318,
+          "section": "intro"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 23.76,
+          "energy_mean": 0.674,
+          "section": "chorus"
+        },
+        {
+          "index": 3,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus"
+        },
+        {
+          "index": 4,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus"
+        },
+        {
+          "index": 5,
+          "start_s": 39.0,
+          "end_s": 46.74,
+          "energy_mean": 0.478,
+          "section": "verse"
+        },
+        {
+          "index": 6,
+          "start_s": 46.74,
+          "end_s": 54.48,
+          "energy_mean": 0.7,
+          "section": "chorus"
+        },
+        {
+          "index": 7,
+          "start_s": 54.48,
+          "end_s": 62.18,
+          "energy_mean": 0.504,
+          "section": "verse"
+        },
+        {
+          "index": 8,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro"
+        }
+      ]
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "custom_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 229.09,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "custom_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 116.36,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "custom_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 190.77,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "custom_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 172.31,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      }
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "custom_choreo_v1",
+      "frames": 66,
+      "duration_ms": 65300,
+      "max_joint_velocity": 218.18,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      }
+    }
+  ],
+  "on_device_verified": false,
+  "metric_note": "Arrival-minus-deadline compares serialized moving frame arrival (start + sp*50) with its selected beat end. It is not timing against every musical beat, nor a device measurement.",
+  "server_release": "studio-8943bef0d725dc2c",
+  "production_source_hashes_verified": true,
+  "extra_checks": {
+    "offset_and_short_audio": [
+      {
+        "id": "rock_anthem",
+        "name": "活力摇滚",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 1000
+      },
+      {
+        "id": "audiobook_listener",
+        "name": "有声读物",
+        "offset_300_changes_output": false,
+        "requested_500ms_actual_ms": 1000
+      },
+      {
+        "id": "kids_playful",
+        "name": "儿歌童趣",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 1000
+      },
+      {
+        "id": "jazz_chill",
+        "name": "爵士轻摇",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 1000
+      },
+      {
+        "id": "hiphop_groove",
+        "name": "嘻哈说唱",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 1000
+      },
+      {
+        "id": "lyrical_sway",
+        "name": "抒情慢歌",
+        "offset_300_changes_output": false,
+        "requested_500ms_actual_ms": 1000
+      },
+      {
+        "id": "dynamic_tempo_rhythm",
+        "name": "电音热舞",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "human_choreo_rhythm",
+        "name": "流行欢快",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "buzz_arrangement_d3",
+        "name": "戏剧配乐",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "custom_choreo",
+        "name": "自定义组合",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 1000
+      }
+    ],
+    "legacy": [
+      {
+        "role": "woody",
+        "valid": true,
+        "engine": "woody_dance_v1",
+        "frames": 112
+      },
+      {
+        "role": "buzz",
+        "valid": true,
+        "engine": "buzz_dance_v1",
+        "frames": 112
+      },
+      {
+        "role": "jessie",
+        "valid": true,
+        "engine": "jessie_dance_v1",
+        "frames": 112
+      },
+      {
+        "role": "rex",
+        "valid": true,
+        "engine": "doll_motion_v1",
+        "frames": 112
+      },
+      {
+        "role": "alien",
+        "valid": true,
+        "engine": "doll_motion_v1",
+        "frames": 112
+      },
+      {
+        "role": "lotso",
+        "valid": true,
+        "engine": "doll_motion_v1",
+        "frames": 112
+      }
+    ]
+  },
+  "scope": {
+    "registered_algorithms": 10,
+    "dolls_per_algorithm": 6,
+    "default_generations": 60,
+    "legacy_generations": 6,
+    "offset_comparisons": 10,
+    "short_audio_checks": 10,
+    "saved_presets": 0
+  },
+  "menu_identity": {
+    "old_document_name": "动感踩拍",
+    "display_name": "电音热舞",
+    "algorithm_id": "dynamic_tempo_rhythm",
+    "current_version": "1.1.0",
+    "only_algorithm_changed_by_previous_fix": true
+  },
+  "findings": [
+    {
+      "severity": "high",
+      "algorithms": [
+        "rock_anthem",
+        "kids_playful",
+        "jazz_chill",
+        "human_choreo_rhythm",
+        "custom_choreo"
+      ],
+      "issue": "Moving frames can arrive before their selected beat deadline and then hold until it. Total file duration alignment is not beat-arrival alignment.",
+      "evidence": "Woody / actual Chasing the Kite playback audio: median early arrival 200-300ms, excluding silence reset frames."
+    },
+    {
+      "severity": "high",
+      "algorithms": [
+        "human_choreo_rhythm",
+        "rock_anthem",
+        "kids_playful",
+        "jazz_chill",
+        "custom_choreo"
+      ],
+      "issue": "Shared segment_phrases groups 8 tracked beats and labels via mean energy. No precise within-phrase change point; this is a coarse heuristic, not a semantic verse/chorus detector."
+    },
+    {
+      "severity": "medium",
+      "algorithms": [
+        "hiphop_groove"
+      ],
+      "issue": "Moving frames reach chosen beat deadlines, but visual sections are distributed by beat count across the track rather than actual audio structure."
+    },
+    {
+      "severity": "medium",
+      "algorithms": [
+        "lyrical_sway",
+        "audiobook_listener"
+      ],
+      "issue": "sync_offset_ms is accepted by style validation but does not affect either output. Verified byte-identical files for 0/+300ms."
+    },
+    {
+      "severity": "medium",
+      "algorithms": [
+        "rock_anthem",
+        "audiobook_listener",
+        "kids_playful",
+        "jazz_chill",
+        "hiphop_groove",
+        "lyrical_sway",
+        "custom_choreo"
+      ],
+      "issue": "500ms requested clip is expanded to 1000ms by max(20, duration_ms//50). Verified on all listed algorithms for Woody."
+    },
+    {
+      "severity": "medium",
+      "algorithms": [
+        "auto"
+      ],
+      "issue": "kids_playful exists in routing map, but classify_music_type has no return path producing kids_playful; currently manual selection only. Auto resolves once for the whole track, not per section; dual mode resolves to legacy."
+    },
+    {
+      "severity": "info",
+      "algorithms": [
+        "dynamic_tempo_rhythm"
+      ],
+      "issue": "Version 1.1.0 corrects density-zone entrances and serialized arrivals; density 0.5x/1x/2x is not independently measured local BPM."
+    },
+    {
+      "severity": "info",
+      "algorithms": [
+        "buzz_arrangement_d3"
+      ],
+      "issue": "Explicit impact anchors are preserved. Auto proposals are sparse (2s feature windows, >=8s spacing); they are candidate accents, not a complete beat/section detector."
+    },
+    {
+      "severity": "info",
+      "algorithms": [
+        "audiobook_listener"
+      ],
+      "issue": "Narration pause/emphasis reactions are not music beat choreography. Current shared move-then-hold helper can also move reactions ahead of the annotated reaction time."
+    },
+    {
+      "severity": "info",
+      "algorithms": [
+        "custom_choreo"
+      ],
+      "issue": "Energetic is labelled 1.5x but currently keeps base beats and adds half-beats only in chorus; actual event density is section-dependent, not a fixed 1.5x."
+    }
+  ],
+  "limits": [
+    "Single song and default intense style used for cross-algorithm comparison; results are not a genre-quality ranking.",
+    "File/plan timing was verified; no device playback or mechanical latency measurement.",
+    "Audit only; other algorithm generators were not modified or redeployed."
+  ]
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>玩具剧场 · 内容工作台</title><link rel="stylesheet" href="style.css?v=20261126-ws-page"><script src="studio-shell.js?v=20261202-1" defer></script><script src="timing.js?v=20261117-1" defer></script><script src="app.js?v=20261126-release-management" defer></script><script src="motion-style.js?v=20261126-arrangement-d2-v1" defer></script><script src="custom.js?v=20261127-solo" defer></script><script src="servo-debug.js?v=20261126-ws-page" defer></script><link rel="stylesheet" href="studio-shell.css?v=20261202-1"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>玩具剧场 · 内容工作台</title><link rel="stylesheet" href="style.css?v=20261214-refine-sfx1"><script src="studio-shell.js?v=20261202-1" defer></script><script src="staff-login.js?v=20261202-accounts" defer></script><script src="timing.js?v=20261117-1" defer></script><script src="app.js?v=20261211-rename-v1" defer></script><script src="motion-style.js?v=20261126-arrangement-d2-v1" defer></script><script src="custom.js?v=20261214-refine-sfx2" defer></script><script src="servo-debug.js?v=20261210-track-editor-v1" defer></script><script src="sfx-autocomplete.js?v=20261211-sfx" defer></script><link rel="stylesheet" href="studio-shell.css?v=20261202-1"></head>
 <body>
 <header data-studio-shell><span id="modelStatus" class="pill">加载模型配置…</span><button id="logout" class="text-button" type="button">退出登录</button></header>
 <main id="workspace" hidden>
@@ -8,14 +8,22 @@
   <div class="release-header"><h1>自定义创作</h1><div><button id="customNew" class="button secondary">新建</button><button id="customHistory" class="button secondary">作品记录</button><button id="customServoDebugBtn" class="button secondary" type="button">实机舵机调试 (WS)</button></div></div>
   <div class="panel">
    <div class="model-controls custom-base-controls"><label>表演人数<select id="customMode"><option value="solo" selected>单人</option><option value="pair">双人</option></select></label><label>主角<select id="customMain"></select></label><label id="customPartnerLabel" hidden>伙伴<select id="customPartner"></select></label><label class="custom-title-field">标题（选填）<input id="customTitle" maxlength="100" placeholder="可不填写，默认按文件名或角色生成"></label></div>
-   <div class="custom-creation-bar"><div class="custom-creation-methods" role="group" aria-label="创作方式"><button id="customImportAudio" class="button secondary" type="button" aria-pressed="false">音频导入</button><button id="customImport" class="button secondary" type="button" aria-pressed="false">JSON 导入</button><button id="customModeGenerative" class="button secondary" type="button" aria-expanded="false" aria-controls="customGenerativePanel">生成式创作</button></div><input id="customImportAudioFiles" type="file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" multiple hidden><input id="customImportFiles" type="file" accept=".json,application/json" multiple hidden></div>
+   <div class="custom-creation-bar"><div class="custom-creation-methods" role="group" aria-label="创作方式"><button id="customImportAudio" class="button secondary" type="button" aria-pressed="false">音频导入</button><button id="customImportLibrary" class="button secondary" type="button" aria-pressed="false">从音乐库选择</button><button id="customImport" class="button secondary" type="button" aria-pressed="false">JSON 导入</button><button id="customModeGenerative" class="button secondary" type="button" aria-expanded="false" aria-controls="customGenerativePanel">生成式创作</button></div><input id="customImportAudioFiles" type="file" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" multiple hidden><input id="customImportFiles" type="file" accept=".json,application/json" multiple hidden></div>
    <div id="customGenerativePanel" class="custom-generative-panel" hidden>
     <div id="customMotionSettings"></div>
-    <div class="model-controls"><label>用途<select id="customPurpose"><option value="content">按键内容</option><option value="greeting">伙伴打招呼</option></select></label><label id="customLLMLabel">对白模型<select id="customLLM"></select></label><label id="customTTSLabel">音频模型<select id="customTTS"></select></label><label id="customRateLabel">语速<select id="customRate"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option></select></label></div>
+    <div class="model-controls"><label>用途<select id="customPurpose"><option value="content">按键内容</option><option value="greeting">伙伴打招呼</option></select></label><label id="customScenePackageLabel">场景包装（成对开幕/落幕）<select id="customScenePackage"><option value="">无（不自动加开幕/落幕）</option></select></label><label id="customLLMLabel">对白模型<select id="customLLM"></select></label><label id="customTTSLabel">音频模型<select id="customTTS"></select></label><label id="customRateLabel">语速<select id="customRate"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option></select></label></div>
     <label id="customInstructionsLabel">背景与创作要求<textarea id="customInstructions" rows="3" maxlength="5000" placeholder="填写故事背景或完整对白，例如：胡迪鼓励巴斯一起冒险，最后两人齐声喊“飞向宇宙，浩瀚无垠！”；系统自动编排轮流说话、抢话和一起说。已填写台词和上传录音作为开场保留。"></textarea></label>
-    <p id="customGenerationHint" class="callout">选好主角和伙伴，填写背景，再点击「根据背景生成／续写双机同播」。系统自动生成台词和同时开口的时机，无需填写组号；生成音频与动作后可组合试听，再发布到设备。</p>
+    <p id="customGenerationHint" class="callout">选好主角和伙伴，填写背景，再点击「根据背景生成／续写双机同播」。系统自动生成台词和同时开口的时机，无需填写组号；生成音频与动作后可组合试听，再发布到内容平台。</p>
     <details id="customScriptPanel"><summary>粘贴完整剧本</summary><textarea id="customScript" rows="6" maxlength="10000" placeholder="巴斯：台词……&#10;胡迪：台词……&#10;单角色也可按行输入，不需要写角色名。"></textarea><button id="customParseText" class="button secondary">按角色编排</button></details><div id="customLines" class="lines"></div><button id="customAdd" class="button secondary">添加一段</button>
-    <div class="release-actions"><button id="customSave" class="button secondary">保存草稿</button><button id="customGenerate" class="button secondary">生成／续写台词</button><button id="customPrepare" class="button primary">生成音频与动作</button><button id="customPublish" class="button primary">发布到设备</button><button id="customDevicePlay" class="button secondary" type="button">实机播放</button></div>
+    <div id="customRefineBox" class="custom-refine-box">
+     <label>② 对白不满意？用自然语言继续优化（同步调整台词、节奏与引用音效）
+      <div class="custom-refine-row">
+       <input id="customRefineInput" type="text" maxlength="2000" placeholder="例如：把胡迪的吐槽改得更犀利一点；第3句换个冷场乌鸦音效；改成新闻播报风格…">
+       <button id="customRefineBtn" class="button secondary" type="button">✦ 继续优化对白</button>
+      </div>
+     </label>
+    </div>
+    <div class="release-actions"><span class="micro">流程：① 先生成对白与音效标注 → ② 自然语言继续优化 → ③ 生成音频与动作 → ④ 发布。</span><button id="customGenerate" class="button primary">① 生成对白与音效</button><button id="customSave" class="button secondary">保存草稿</button><button id="customPrepare" class="button primary">③ 生成音频与动作</button><button id="customPublish" class="button primary">④ 发布到内容平台</button><button id="customDevicePlay" class="button secondary" type="button">实机播放</button></div>
    </div>
    <p id="customStatus" class="publication-status" role="status"></p>
   </div>
@@ -26,6 +34,13 @@
    <div class="ce-toolbar"><label>在线设备 (SN)<select id="cdpDevice"></select></label><button id="cdpRefresh" class="button secondary" type="button">刷新设备</button></div>
    <p id="cdpStatus" class="publication-status" role="status"></p>
    <div class="release-actions"><button id="cdpPlay" class="button primary" type="button">立即实机播放</button><button id="cdpStop" class="button secondary" type="button">停止设备</button></div>
+  </dialog>
+  <dialog id="customMusicLibraryDialog" class="panel cml-dialog">
+   <div class="list-heading"><h3>从音乐库选择音乐</h3><button id="cmlClose" class="button secondary" type="button">关闭</button></div>
+   <div class="ce-toolbar cml-toolbar"><input id="cmlSearch" class="cml-search" type="search" placeholder="搜索音乐标题"><label class="sd-snap-label"><input id="cmlFilterRole" type="checkbox" checked>仅显示适配当前角色</label></div>
+   <p id="cmlStatus" class="micro" role="status"></p>
+   <div id="cmlList" class="release-list cml-list"></div>
+   <div class="release-actions cml-footer"><button id="cmlConfirm" class="button primary" type="button">确认导入所选音乐</button></div>
   </dialog>
  </section>
  <section id="releaseCenter" class="release-center" hidden aria-labelledby="releaseTitle">
@@ -42,7 +57,7 @@
    <div id="dialogueTab" class="tab-content"><label class="creative-requirements">台词背景<textarea id="instructions" rows="3" maxlength="5000" placeholder="可填写剧情背景，也可粘贴你设计的剧本、核心笑点和指定台词。提供设计时优先忠实改编，适配为原声结束后的四句续演。"></textarea></label><div class="pair-banner"><span id="pairLabel"></span></div><div id="lines" class="lines"></div></div>
    <div id="historyTab" class="tab-content" hidden><p class="muted">保存和生成都会保留历史。载入旧版本后，点击保存才会成为当前稿件。</p><div id="historyList"></div></div>
    <p id="publicationStatus" class="publication-status" role="status">正在检查发布条件…</p>
-   <footer class="editor-footer"><span id="generationHint" class="micro"></span><div><button id="export" class="button secondary">导出 JSON</button><button id="save" class="button secondary">保存草稿</button><button id="publish" class="button primary" type="button">发布到设备</button><button id="generate" class="button primary">✦ 生成当前 CP 对白</button></div></footer>
+   <footer class="editor-footer"><span id="generationHint" class="micro"></span><div><button id="export" class="button secondary">导出 JSON</button><button id="save" class="button secondary">保存草稿</button><button id="publish" class="button primary" type="button">发布到内容平台</button><button id="generate" class="button primary">✦ 生成当前 CP 对白</button></div></footer>
   </section>
  </section>
 
@@ -106,6 +121,6 @@
  </dialog>
 
 </main>
-<section id="loginPanel" class="login-wrap"><div class="login-card"><div class="brand-icon">✦</div><h1>内容工作台</h1><form id="loginForm"><label>平台访问码<input id="accessCode" type="password" autocomplete="current-password" required minlength="16"></label><button class="button primary" type="submit">进入工作台</button><p id="loginError" class="error" role="alert"></p></form></div></section>
+<section id="loginPanel" class="login-wrap"><div class="login-card"><div class="brand-icon">✦</div><h1>内容工作台</h1><form method="post" id="loginForm"><label>员工账号<input id="staffUsername" type="text" autocomplete="username" required maxlength="40" placeholder="请输入员工账号"></label><label>密码<input id="accessCode" type="password" autocomplete="current-password" required></label><button class="button primary" type="submit">进入工作台</button><p id="loginError" class="error" role="alert"></p></form></div></section>
 <div id="toast" role="status" hidden></div>
 </body></html>

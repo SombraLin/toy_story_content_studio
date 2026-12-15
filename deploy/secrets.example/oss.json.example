@@ -1,0 +1,7 @@
+{
+  "bucket": "robosen-minirobot",
+  "endpoint": "oss-cn-beijing.aliyuncs.com",
+  "region": "cn-beijing",
+  "access_key_id": "LTAI_REPLACE_ME",
+  "access_key_secret": "REPLACE_ME"
+}

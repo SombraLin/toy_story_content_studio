@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "server_release": "studio-29ee286769c93179",
+  "backup": "/opt/toy_story_content_studio/backups/20261204T095620Z",
+  "root_cause": "Root-owned app-private/dialogue parent from previous smoke test prevented toy-content mkdir; confirmed by 17:48:35 and 17:49:01 service PermissionError and matching Android CreationUpload errors.",
+  "fixes": [
+    "Repair parent ownership to toy-content and mode 0700",
+    "Installer explicitly creates private audio parents with service ownership",
+    "Runtime initializes audio parent and reports write permission failure as structured 503",
+    "ASR outputs selected=false; only selected intervals generate motion; all original audio retained",
+    "Action dropdown appears after first export; selection and per-segment actions persist independently",
+    "Audition cursor uses absolute source position, timestamp, seek, pause/resume and set-start/end buttons",
+    "Upload errors handle HTML proxies and identify dialogue route/HTTP status"
+  ],
+  "server_tests": {
+    "passed": 6,
+    "command": "python3 -m unittest tests.test_dialogue_creation -q"
+  },
+  "android_unit_tests": [
+    {
+      "name": "com.robosen.aitool.ContentAPIClientTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.robosen.aitool.AudioTimestampTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.robosen.aitool.DialogueContentAPITest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.robosen.aitool.CreationModelsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "service_account_live_smoke": {
+    "run_as": 994,
+    "http_upload_status": 202,
+    "real_asr_segments": 4,
+    "default_unselected": true,
+    "empty_selection_rejected": true,
+    "selected_count": 1,
+    "unselected_preserved": true,
+    "original_audio_preserved": true,
+    "post_generation_adjustment_verified": true,
+    "source_duration_ms": 22126,
+    "motion_duration_ms": 22150,
+    "device_commands_sent": false
+  },
+  "phone": {
+    "app_update_install": "success; existing app data retained",
+    "launch": "success; MainActivity observed",
+    "automated_tests": "not run: test APK installation rejected with INSTALL_FAILED_USER_RESTRICTED",
+    "ui_input": "blocked by device INJECT_EVENTS permission; no bypass attempted",
+    "physical_robot_commands_sent": false
+  },
+  "apk": {
+    "path": "/home/mario/MyWork/gitee_work/ai_coding_esp32_project/RobosenAITool_Android/app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 45873580,
+    "sha256": "1bb6e23d643612cb1e71d526b8df875eafb0fdc19666625327f709acd33149b4"
+  }
+}

@@ -8,154 +8,82 @@ from pathlib import Path
 from .arranged_motion import _role_rig
 from .beat_dance import MAX_FRAMES, analyze_beats, append_hold_move, make_energy_gate
 from .motion_library import algorithms
+from .music_sections import segment_tempo_zones, _refine_boundaries
 from .woody_speech_motion import NO_AUDIO_CODE, TICK_MS, _serialize_frame, _validate
 
 ENGINE = "dynamic_tempo_v2"
+PLAN_SCHEMA = "dynamic_tempo_plan/1"
+MAX_SEGMENTS = 256
+VALID_RATES = (0.0, 0.5, 1.0, 2.0)
+_ANALYSIS_CACHE: dict[tuple[str, int], dict] = {}
+
+MOTIF_META = (
+    ("auto", "自动轮换（默认）", None),
+    ("climax_2x", "交替+高潮定格", 2.0),
+    ("lr_stagger_2x", "左左右右+错手收尾", 2.0),
+    ("rise_fall_2x", "齐起齐落+波浪", 2.0),
+    ("stair_wave_2x", "阶梯波浪+抬头呼吸", 2.0),
+    ("alt_steps_1x", "左右交替+错手", 1.0),
+    ("head_groove_1x", "抬头点头+定格", 1.0),
+    ("side_beat_1x", "单侧打拍+回中", 1.0),
+    ("arm_call_1x", "左臂·右臂·双臂定格", 1.0),
+    ("idle_breath", "慢摆呼吸", 0.5),
+)
+_MOTIF_NAMES = {mid: name for mid, name, _ in MOTIF_META}
 
 
-def _median(vals: list[float]) -> float:
-    s = sorted(vals)
-    return s[len(s) // 2] if s else 0.0
+def motif_catalog() -> list[dict]:
+    return [{"id": mid, "name": name, "rate": rate} for mid, name, rate in MOTIF_META]
 
 
-def _refine_boundaries(zones: list[dict], analysis: dict) -> list[dict]:
-    """Refine coarse density changes using centred 200ms spectral windows.
-
-    Four tracked beats do not establish downbeat phase. Only snap a detected
-    change to an actual nearby beat (<=150ms), never to an arbitrary bar index.
-    """
-    rms = analysis.get("rms_envelope") or []
-    feats = analysis.get("timbre_features") or []
-    if not rms or not feats:
-        return zones
-    hop_s = (analysis.get("analysis_hop_ms") or 20) / 1000.0
-    n = min(len(rms), len(feats))
-    width = max(1, round(0.2 / hop_s))
-    sustain = max(width, round(0.4 / hop_s))
-    dim = len(feats[0])
-    prefix = [[0.0] for _ in range(dim)]
-    rms_prefix = [0.0]
-    for row, value in zip(feats, rms):
-        rms_prefix.append(rms_prefix[-1] + value)
-        for d in range(dim):
-            prefix[d].append(prefix[d][-1] + row[d])
-    def mean(values, lo, hi):
-        return (values[hi] - values[lo]) / max(1, hi - lo)
-    beats = analysis.get("beats") or []
-    for index in range(1, len(zones)):
-        left, right = zones[index - 1], zones[index]
-        coarse = right["start_s"]
-        lo_s = max(left["start_s"] + 0.4, coarse - 1.0)
-        hi_s = min(right["end_s"] - 0.4, coarse + 1.0)
-        best = None
-        for at in range(max(sustain, math.ceil(lo_s / hop_s)), min(n - sustain, math.floor(hi_s / hop_s)) + 1):
-            before = mean(rms_prefix, at - sustain, at)
-            after = mean(rms_prefix, at, at + sustain)
-            rising = right["rate"] > left["rate"]
-            ratio = (after + 1e-6) / (before + 1e-6) if rising else (before + 1e-6) / (after + 1e-6)
-            novelty = math.sqrt(sum((mean(v, at, at + width) - mean(v, at - width, at)) ** 2 for v in prefix))
-            # Require a sustained change in the expected direction. A single
-            # drum transient must not drag a section boundary onto itself.
-            near_before = mean(rms_prefix, at - width, at)
-            near_after = mean(rms_prefix, at, at + width)
-            far_before = mean(rms_prefix, at - sustain, at - width)
-            far_after = mean(rms_prefix, at + width, at + sustain)
-            near_ratio = (near_after + 1e-6) / (near_before + 1e-6) if rising else (near_before + 1e-6) / (near_after + 1e-6)
-            far_ratio = (far_after + 1e-6) / (far_before + 1e-6) if rising else (far_before + 1e-6) / (far_after + 1e-6)
-            if ratio < 1.15 or min(near_ratio, far_ratio) < 1.10 or novelty < 0.35:
-                continue
-            score = novelty * min(3.0, ratio)
-            if best is None or score > best[0]:
-                best = (score, at * hop_s)
-        detected = best[1] if best else coarse
-        boundary = detected
-        if beats:
-            nearest = min(beats, key=lambda t: abs(t - detected))
-            if abs(nearest - detected) <= 0.15 and lo_s <= nearest <= hi_s:
-                boundary = nearest
-        if not left["start_s"] < boundary < right["end_s"]:
-            continue
-        left["end_s"] = right["start_s"] = boundary
-        right.update(detected_start_s=round(detected, 3), coarse_start_s=round(coarse, 3),
-                     boundary_origin="spectral_change" if best else "density_window")
-    return zones
+def _rate_label(rate: float) -> str:
+    if rate <= 0.0:
+        return "待机静止"
+    if rate <= 0.51:
+        return "0.5x 慢摆"
+    if rate >= 1.99:
+        return "2x 快拍"
+    return "1x 律动"
 
 
-def segment_tempo_zones(analysis: dict, duration_ms: int) -> list[dict]:
-    """Detect variable-tempo zones (0.5x / 1.0x / 2.0x) from RMS, timbre novelty, and vocal band lift."""
-    rms = analysis.get("rms_envelope") or []
-    feats = analysis.get("timbre_features") or []
-    hop_ms = int(analysis.get("analysis_hop_ms") or 20)
-    dur_s = duration_ms / 1000.0
-    if not rms or not feats:
-        return [{"start_s": 0.0, "end_s": dur_s, "rate": 1.0, "reason": "fallback"}]
+def _segment_display_name(rate: float, motif: str) -> str:
+    if rate <= 0.0:
+        return "待机静止"
+    if motif == "auto":
+        return f"自动轮换 · {_rate_label(rate)}"
+    return _MOTIF_NAMES.get(motif, motif)
 
-    pos_rms = [v for v in rms if v > 0.001]
-    med_rms = max(1e-6, _median(pos_rms))
-    dim = len(feats[0])
-    vocal_idx = [i for i in (3, 4, 5) if i < dim]
-    vocal_series = [sum(row[i] for i in vocal_idx) / max(1, len(vocal_idx)) for row in feats]
-    med_vocal = max(1e-6, _median([v for v in vocal_series if v > 0.01]))
 
-    # Use 1s windows with 0.5s overlap for faster reactivity
-    win_s = 1.0
-    hop_step = max(1, int(round(0.5 * 1000 / hop_ms)))  # 0.5s step (50% overlap)
-    full_step = max(1, int(round(win_s * 1000 / hop_ms)))
-    n = len(rms)
-    windows = []
-    for i_start in range(0, n, hop_step):
-        i0 = i_start
-        i1 = min(n, i0 + full_step)
-        t0 = i0 * hop_ms / 1000.0
-        t1 = min(dur_s, i1 * hop_ms / 1000.0)
-        r_ratio = (sum(rms[i0:i1]) / max(1, i1 - i0)) / med_rms
-        v_ratio = (sum(vocal_series[i0:i1]) / max(1, i1 - i0)) / med_vocal
-        p0 = max(0, i0 - full_step)
-        nov = 0.0
-        if i0 > p0 and i1 > i0:
-            m_prev = [sum(feats[k][d] for k in range(p0, i0)) / (i0 - p0) for d in range(dim)]
-            m_cur = [sum(feats[k][d] for k in range(i0, i1)) / (i1 - i0) for d in range(dim)]
-            nov = math.sqrt(sum((m_cur[d] - m_prev[d]) ** 2 for d in range(dim)))
-        windows.append({"t0": t0, "t1": t1, "rms": r_ratio, "vocal": v_ratio, "nov": nov})
-
-    # Classify each window with hysteresis & minimum dwell to prevent chatter
-    raw_rates: list[tuple[float, float, float, str]] = []
-    in_climax = False
-    for idx, w in enumerate(windows):
-        if w["t0"] >= max(0.0, dur_s - 3.0) or w["rms"] < 0.45:
-            rate, reason = 0.5, "intro_or_outro"
-            in_climax = False
-        elif (w["rms"] >= 1.12 and (w["nov"] >= 0.85 or w["vocal"] >= 1.14)) or (in_climax and w["rms"] >= 1.04):
-            rate, reason = 2.0, "vocal_climax_2x"
-            in_climax = True
-        elif w["rms"] < 0.94:
-            rate, reason = 0.5, "verse_half_0.5x"
-            in_climax = False
-        else:
-            rate, reason = 1.0, "groove_1x"
-            in_climax = False
-        raw_rates.append((w["t0"], w["t1"], rate, reason))
-
-    # Each overlapping window labels its hop interval, not its full 1s
-    # support. Using the previous window's end adds a spurious 0.5s delay.
-    merged: list[dict] = []
-    for index, (t0, _t1, rate, reason) in enumerate(raw_rates):
-        end = raw_rates[index + 1][0] if index + 1 < len(raw_rates) else dur_s
-        if merged and merged[-1]["rate"] == rate:
-            merged[-1]["end_s"] = end
-        else:
-            merged.append({"start_s": t0, "end_s": end, "rate": rate, "reason": reason})
-
-    # Remove brief classification chatter before locating precise boundaries.
-    cleaned: list[dict] = []
-    for z in merged:
-        if cleaned and z["end_s"] - z["start_s"] < 1.5 and z["end_s"] < dur_s - 0.5:
-            cleaned[-1]["end_s"] = z["end_s"]
-        elif cleaned and cleaned[-1]["rate"] == z["rate"]:
-            cleaned[-1]["end_s"] = z["end_s"]
-        else:
-            cleaned.append(dict(z))
-    return _refine_boundaries(cleaned, analysis)
+def validate_segment_plan(plan: dict, duration_ms: int, role: str) -> dict:
+    if not isinstance(plan, dict) or plan.get("schema") != PLAN_SCHEMA:
+        raise ValueError("电音热舞段落计划格式无效")
+    if plan.get("doll_id") != f"MINI-{role.upper()}" or plan.get("duration_ms") != duration_ms:
+        raise ValueError("段落计划与玩偶或音频时长不一致")
+    segs = plan.get("segments")
+    if not isinstance(segs, list) or not 1 <= len(segs) <= MAX_SEGMENTS:
+        raise ValueError("段落数量须为 1～256")
+    cursor = 0
+    ids: set[str] = set()
+    for s in segs:
+        if not isinstance(s, dict) or not isinstance(s.get("id"), str) or s["id"] in ids:
+            raise ValueError("段落标识无效或重复")
+        ids.add(s["id"])
+        a, b = s.get("start_ms"), s.get("end_ms")
+        if type(a) is not int or type(b) is not int or a != cursor or b <= a or b > duration_ms:
+            raise ValueError("段落须首尾相接且覆盖完整音频时长")
+        rate = s.get("rate")
+        if type(rate) not in (int, float) or float(rate) not in VALID_RATES:
+            raise ValueError("段落倍速须为 0 / 0.5 / 1 / 2")
+        motif = s.get("motif", "auto")
+        if motif not in _MOTIF_NAMES:
+            raise ValueError("段落动作组合无效")
+        amp = s.get("amp", 1.0)
+        if type(amp) not in (int, float) or not math.isfinite(amp) or not 0.3 <= float(amp) <= 1.0:
+            raise ValueError("段落幅度须在 30%～100%")
+        cursor = b
+    if cursor != duration_ms:
+        raise ValueError("段落总时长须等于音频时长")
+    return plan
 
 
 def _build_beat_events(beats: list[float], zones: list[dict], dur_s: float) -> list[tuple[float, float]]:
@@ -165,6 +93,10 @@ def _build_beat_events(beats: list[float], zones: list[dict], dur_s: float) -> l
     events: dict[float, float] = {}
     for zone in zones:
         start, end, rate = zone["start_s"], zone["end_s"], zone["rate"]
+        if rate <= 0.0:
+            if 0.1 <= start < dur_s - 0.5:
+                events[round(start, 6)] = 0.0
+            continue
         anchors = [t for t in beats if start <= t < end and 0.1 <= t < dur_s - 0.5]
         # An evidenced change outside the beat-snap tolerance is still a hard
         # entrance. Do not postpone it until the next globally numbered beat.
@@ -191,6 +123,7 @@ def generate_dynamic_tempo_motion(
     audio_code: int = NO_AUDIO_CODE,
     role: str = "buzz",
     _analysis: dict | None = None,
+    plan: dict | None = None,
 ) -> tuple[bytes, dict]:
     """Generate variable-tempo beat & vocal-climax choreography for any of the 6 dolls."""
     if not 500 <= duration_ms <= 1800000 or not Path(path).is_file():
@@ -202,9 +135,19 @@ def generate_dynamic_tempo_motion(
     duration_ms = total_ticks * TICK_MS
     dur_s = duration_ms / 1000.0
     path = Path(path)
+    audio_sha = hashlib.sha256(path.read_bytes()).hexdigest()
 
-    analysis = _analysis if _analysis is not None else analyze_beats(path, duration_ms, include_features=True)
-    zones = segment_tempo_zones(analysis, duration_ms)
+    if _analysis is not None:
+        analysis = _analysis
+    else:
+        cache_key = (audio_sha, duration_ms)
+        analysis = _ANALYSIS_CACHE.get(cache_key)
+        if analysis is None:
+            analysis = analyze_beats(path, duration_ms, include_features=True)
+            if len(_ANALYSIS_CACHE) >= 16:
+                _ANALYSIS_CACHE.pop(next(iter(_ANALYSIS_CACHE)))
+            _ANALYSIS_CACHE[cache_key] = analysis
+
     rig = _role_rig(norm_role)
     cat = rig["cat"]
     stand = rig["stand"]
@@ -214,10 +157,51 @@ def generate_dynamic_tempo_motion(
 
     strength = {"gentle": 0.70, "natural": 1.00, "intense": 1.15}[style["intensity"]] * style["amplitude"]
     lyrical_octave = analysis.get("tempo_prominence", 1.0) < 0.25 and analysis.get("bpm", 0.0) > 135
-    if style.get("pace") == "half" or lyrical_octave:
-        zones = [{**z, "rate": max(0.5, z["rate"] * 0.5)} for z in zones]
-        if lyrical_octave:
-            strength *= 0.85
+
+    if plan is not None:
+        validate_segment_plan(plan, duration_ms, norm_role)
+        segments = [
+            {
+                "id": s["id"],
+                "start_ms": int(s["start_ms"]),
+                "end_ms": int(s["end_ms"]),
+                "rate": float(s["rate"]),
+                "motif": s.get("motif", "auto"),
+                "amp": float(s.get("amp", 1.0)),
+            }
+            for s in plan["segments"]
+        ]
+        zones = [
+            {"start_s": s["start_ms"] / 1000.0, "end_s": s["end_ms"] / 1000.0, "rate": s["rate"], "reason": "edited"}
+            for s in segments
+        ]
+        plan_source = "edited"
+    else:
+        zones = segment_tempo_zones(analysis, duration_ms)
+        if style.get("pace") == "half" or lyrical_octave:
+            zones = [{**z, "rate": max(0.5, z["rate"] * 0.5)} for z in zones]
+            if lyrical_octave:
+                strength *= 0.85
+        segments = []
+        cursor = 0
+        for i, z in enumerate(zones):
+            end_ms = duration_ms if i == len(zones) - 1 else max(cursor + 50, min(duration_ms, int(round(z["end_s"] * 1000 / 50)) * 50))
+            if end_ms <= cursor:
+                continue
+            segments.append({
+                "id": f"s{len(segments) + 1}",
+                "start_ms": cursor,
+                "end_ms": end_ms,
+                "rate": float(z["rate"]),
+                "motif": "auto",
+                "amp": 1.0,
+            })
+            cursor = end_ms
+        if not segments:
+            segments = [{"id": "s1", "start_ms": 0, "end_ms": duration_ms, "rate": 1.0, "motif": "auto", "amp": 1.0}]
+        elif segments[-1]["end_ms"] != duration_ms:
+            segments[-1]["end_ms"] = duration_ms
+        plan_source = "automatic"
 
     offset_s = style.get("sync_offset_ms", 0) / 1000.0
     events = _build_beat_events(analysis.get("beats") or [], zones, dur_s) if analysis.get("reliable") else []
@@ -243,6 +227,23 @@ def generate_dynamic_tempo_motion(
         (bank["left_arm"], base, bank["right_arm"], base, m1_up, m2_up, bank["full_pose"], base),
     )
     sequence_half = (ready, base, bank["head_up"], base, m1_up, base, m2_up, bank["head_down"])
+    motif_poses = {
+        "climax_2x": patterns_2x[0],
+        "lr_stagger_2x": patterns_2x[1],
+        "rise_fall_2x": patterns_2x[2],
+        "stair_wave_2x": patterns_2x[3],
+        "alt_steps_1x": patterns_1x[0],
+        "head_groove_1x": patterns_1x[1],
+        "side_beat_1x": patterns_1x[2],
+        "arm_call_1x": patterns_1x[3],
+        "idle_breath": sequence_half,
+    }
+
+    def _segment_at(t_ms: float) -> dict:
+        for s in segments:
+            if s["start_ms"] <= t_ms < s["end_ms"]:
+                return s
+        return segments[-1]
 
     stand_4 = tuple(round(v) for v in stand)
     first_tick = round((events[0][0] + offset_s) / 0.05) if events else 14
@@ -255,13 +256,25 @@ def generate_dynamic_tempo_motion(
     fast_step = 0
     mid_step = 0
     half_step = 0
+    custom_step = 0
     previous_rate = None
+    previous_seg_id = None
     beat_hits = []
+    seg_beats: dict[str, int] = {s["id"]: 0 for s in segments}
 
     for idx, (t_sec, rate) in enumerate(events):
         requested_ms = (t_sec + offset_s) * 1000
         tk = int(round(requested_ms / TICK_MS))
         if tk > total_ticks - 4 or tk <= cur_tick + 3:
+            continue
+        seg = _segment_at(t_sec * 1000.0)
+        if rate <= 0.0:
+            if cur_pose != stand_4:
+                append_hold_move(steps, stand_4, tk - cur_tick, move_ticks=12)
+                cur_tick = tk
+                cur_pose = stand_4
+            previous_rate = 0.0
+            previous_seg_id = seg["id"]
             continue
         eg = energy_gate(t_sec)
         if eg <= 0.0:
@@ -273,22 +286,35 @@ def generate_dynamic_tempo_motion(
         if rate != previous_rate:
             fast_step = mid_step = half_step = 0
             previous_rate = rate
-        if rate >= 1.99:
+        if seg["id"] != previous_seg_id:
+            custom_step = 0
+            previous_seg_id = seg["id"]
+
+        seg_motif = seg["motif"]
+        seg_amp = seg["amp"]
+        if seg_motif != "auto" and seg_motif in motif_poses:
+            pat = motif_poses[seg_motif]
+            raw_target = pat[custom_step % len(pat)]
+            custom_step += 1
+            base_cap = 1.15 if rate >= 1.99 else (1.10 if rate <= 0.51 else 1.12)
+            amp = min(base_cap, strength) * eg * seg_amp
+        elif rate >= 1.99:
             # Switch hand combination every 10 fast beats (~4-5 cycles)
             pat = patterns_2x[(fast_step // 10) % len(patterns_2x)]
             raw_target = pat[(fast_step % 10) % len(pat)]
             fast_step += 1
-            amp = min(1.15, strength) * eg
+            amp = min(1.15, strength) * eg * seg_amp
         elif rate <= 0.51:
             raw_target = sequence_half[half_step % len(sequence_half)]
             half_step += 1
-            amp = min(1.10, strength) * eg
+            amp = min(1.10, strength) * eg * seg_amp
         else:
             pat = patterns_1x[(mid_step // 8) % len(patterns_1x)]
             raw_target = pat[(mid_step % 8) % len(pat)]
             mid_step += 1
-            amp = min(1.12, strength) * eg
+            amp = min(1.12, strength) * eg * seg_amp
 
+        amp = max(0.60, amp)
         target = tuple(
             max(limits_4[j][0], min(limits_4[j][1], round(stand[j] + amp * (raw_target[j] - stand[j]))))
             for j in range(4)
@@ -315,6 +341,7 @@ def generate_dynamic_tempo_motion(
         beat_hits.append({"audio_time_ms": round(t_sec * 1000), "requested_ms": round(requested_ms),
                           "move_start_ms": (tk - move_ticks) * TICK_MS, "arrival_ms": tk * TICK_MS,
                           "rate": rate})
+        seg_beats[seg["id"]] = seg_beats.get(seg["id"], 0) + 1
         cur_tick = tk
         cur_pose = safe_target
 
@@ -351,6 +378,23 @@ def generate_dynamic_tempo_motion(
     raw = b"".join(_serialize_frame(q, sp, dl, audio_code if i == 0 else NO_AUDIO_CODE) for i, (q, sp, dl) in enumerate(steps))
 
     definition = next((a for a in algorithms() if a["id"] == style["algorithm"]), {"id": style["algorithm"], "name": style["algorithm"], "version": "1.0.0"})
+    beats_ms = [int(round(b * 1000)) for b in (analysis.get("beats") or []) if 0.0 <= b < dur_s] if analysis.get("reliable") else []
+    group_plan = {
+        "schema": PLAN_SCHEMA,
+        "algorithm": "dynamic_tempo_rhythm",
+        "doll_id": f"MINI-{norm_role.upper()}",
+        "duration_ms": duration_ms,
+        "beats_ms": beats_ms,
+        "segments": segments,
+    }
+    group_timeline = [
+        {
+            **s,
+            "name": _segment_display_name(s["rate"], s["motif"]),
+            "beats": seg_beats.get(s["id"], 0),
+        }
+        for s in segments
+    ]
     checked.update(
         engine=ENGINE,
         source_action=f"{ENGINE}:{style['algorithm']}@{definition['version']}",
@@ -362,8 +406,12 @@ def generate_dynamic_tempo_motion(
         algorithm_name=definition["name"],
         algorithm_version=definition["version"],
         settings=style,
-        audio_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+        audio_sha256=audio_sha,
         analysis_scope="whole_track",
+        plan_source=plan_source,
+        group_plan=group_plan,
+        group_timeline=group_timeline,
+        motif_catalog=motif_catalog(),
         bpm=round(analysis["bpm"], 2),
         beat_confidence=analysis["confidence"],
         tempo_zones=[{**z, "start_s": round(z["start_s"], 2), "end_s": round(z["end_s"], 2)} for z in zones],

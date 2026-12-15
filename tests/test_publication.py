@@ -38,6 +38,8 @@ class PublicationTests(unittest.TestCase):
  def test_commit_updates_immutable_assets_binding_manifest_and_reuses_same_content(self):
   peer,job,folder,helper=self.fixture();result=broker.commit(job,peer,self.data)
   self.assertEqual(result['version'],50004);self.assertEqual(result['lines'],4);helper.verify(peer)
+  self.assertFalse(result['enabled']);self.assertEqual(json.loads((peer/'assets/peer-greetings/device-bindings.json').read_text())['bindings']['50001:1']['version'],50003)
+  broker.set_enabled(50004,1,True,peer)
   binding=json.loads((peer/'assets/peer-greetings/device-bindings.json').read_text());self.assertEqual(binding['bindings']['50001:1']['version'],50004)
   self.assertTrue((peer/'assets/peer-greetings/v50003/manifest.json').exists());self.assertTrue(broker.commit(job,peer,self.data)['reused'])
  def test_corrupt_asset_or_changed_draft_never_updates_binding(self):
@@ -104,6 +106,7 @@ class PublicationTests(unittest.TestCase):
    c.execute('DELETE FROM drafts');c.execute('INSERT INTO drafts VALUES(?,?,?,?)',('buzz-action-10','woody',21,json.dumps(dialogue)))
    c.execute('UPDATE publications SET source=? WHERE id=?',('buzz-action-10',job))
   committed=broker.commit(job,peer,self.data);self.assertEqual(committed['version'],50004);helper.verify(peer)
+  self.assertFalse(committed['enabled']);broker.set_enabled(50004,1,True,peer)
   root=peer/'assets/peer-greetings';registry=json.loads((root/'latest.json').read_text());entry=registry['entries'][lookup_key('buzz-action-10','woody')]
   self.assertEqual(entry['version'],50004)
   self.assertEqual(json.loads((root/'device-bindings.json').read_text())['bindings']['50001:1']['version'],50003)

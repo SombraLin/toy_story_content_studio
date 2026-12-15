@@ -50,23 +50,31 @@ def qwen(messages,model=None,temperature=.75):
  if not cfg['api_key']:raise Problem('服务器尚未配置 Qwen 密钥',503)
  if not cfg['base_url'].startswith('https://'):raise Problem('Qwen 接口须使用 HTTPS',503)
  selected=model or cfg['model']
- payload={'model':selected,'messages':messages,'temperature':temperature,'max_tokens':2000}
+ payload={'model':selected,'messages':messages,'temperature':temperature,'max_tokens':4096,'response_format':{'type':'json_object'}}
  if selected.startswith(('qwen-plus','qwen-turbo','qwen-flash','qwen3')):payload['enable_thinking']=False
  body=json.dumps(payload,ensure_ascii=False).encode()
  req=urllib.request.Request(cfg['base_url']+'/chat/completions',data=body,headers={'Authorization':'Bearer '+cfg['api_key'],'Content-Type':'application/json'},method='POST')
  try:
-  with urllib.request.urlopen(req,timeout=65) as response:
+  with urllib.request.urlopen(req,timeout=90) as response:
    data=response.read(256*1024)
    if len(data)==256*1024:raise Problem('Qwen 返回超出预算',502)
  except urllib.error.HTTPError as e:raise Problem(f'Qwen 接口返回 HTTP {e.code}；未重试，请检查配置后手动生成',502) from None
  except (OSError,TimeoutError):raise Problem('Qwen 连接失败或超时；未重试，请检查生成记录',502) from None
  try:
   result=json.loads(data);choice=result['choices'][0]
-  if choice.get('finish_reason') not in (None,'stop'):raise ValueError()
+  if choice.get('finish_reason') not in (None,'stop'):raise ValueError(f"finish_reason={choice.get('finish_reason')}")
   raw=choice['message']['content'].strip()
   if raw.startswith('```'):raw=raw.split('\n',1)[1].rsplit('```',1)[0].strip()
-  content=json.loads(raw)
- except (KeyError,ValueError,TypeError,IndexError):raise Problem('Qwen 未返回完整有效 JSON；未覆盖已有稿件',502) from None
+  try:
+   content=json.loads(raw)
+  except ValueError:
+   start=raw.find('{');end=raw.rfind('}')
+   if start>=0 and end>start:content=json.loads(raw[start:end+1])
+   else:raise
+ except (KeyError,ValueError,TypeError,IndexError) as exc:
+  import logging
+  logging.warning('Qwen invalid JSON response model=%s err=%s',selected,exc)
+  raise Problem('Qwen 未返回完整有效 JSON；未覆盖已有稿件',502) from None
  return content,{'model':selected,'usage':result.get('usage',{})}
 
 def dialogue_model(model):
@@ -135,6 +143,10 @@ class Studio:
    c.execute("UPDATE speech SET status='failed',error='服务重启，未自动重试' WHERE status='generating'")
    c.execute("UPDATE speech_requests SET status='failed',error='服务重启，未自动重试' WHERE status='generating'")
    c.execute("UPDATE jobs SET status='failed',error='服务重启，未自动重试' WHERE status='generating'")
+  from .sfx_library import SfxLibrary
+  self.sfx_library=SfxLibrary(self)
+  from .bgm_library import BgmLibrary
+  self.bgm_library=BgmLibrary(self)
  def connect(self):
   c=sqlite3.connect(self.db,timeout=15);c.row_factory=sqlite3.Row;c.execute('PRAGMA journal_mode=WAL');return c
  def pair(self,source,partner):
@@ -301,8 +313,25 @@ class Studio:
   if not line['text'].strip():raise Problem('请先填写并保存这句台词')
   spec={'text':line['text'],'speaker_id':line['speaker_id'],'emotion':line['emotion'] if profile['emotion_tags'] else 'neutral','model':model,'voice':voice,'rate':float(rate),'encoding':'mp3-24000-v1'}
   if model==QWEN_TTS_MODEL and line.get('qwen_tts_text'):
-   spec['qwen_tts_text']=tts_text(validate_markup(line['qwen_tts_text'],line['text']),model,line['emotion'])
-  if model=='seed-audio-1.0':
+   spec['qwen_tts_text']=validate_markup(line['qwen_tts_text'],line['text'])
+  from .tts_markup import SFX_TAG
+  raw_for_sfx=spec.get('qwen_tts_text') or spec['text']
+  sfx_tags=SFX_TAG.findall(raw_for_sfx)
+  scene_pkg=draft.get('scene_package') or ''
+  if scene_pkg:
+   intro_tag,outro_tag=self.sfx_library.resolve_scene_sfx(scene_pkg)
+   if index==1 and intro_tag:
+    spec['scene_intro_sfx']=intro_tag
+    if intro_tag not in sfx_tags:sfx_tags.insert(0,intro_tag)
+   if index==len(draft['lines']) and outro_tag:
+    spec['scene_outro_sfx']=outro_tag
+    if outro_tag not in sfx_tags:sfx_tags.append(outro_tag)
+  if sfx_tags:
+   from .sfx_mixer import MIX_MODE
+   sfx_map=self.sfx_library.tag_map()
+   spec['sfx_hashes']={t:hashlib.sha256(sfx_map[t].read_bytes()).hexdigest()[:16] for t in sfx_tags if t in sfx_map}
+   spec['sfx_mix']=MIX_MODE
+  if model in ('seed-audio-1.0','seed-audio-1.5'):
    state=self.audio_prompt_state(source,partner,index)
    spec.update(reference_sha256=self.volc_references[line['speaker_id']]['sha256'],audio_prompt_context=state['context'],audio_prompt=state['prompt'] if state['manual'] else '',audio_prompt_revision=state['revision'],context_key=state['context_key'],prompt_model=(prompt_model or provider_config()['model']) if not state['manual'] else '')
   fp=hashlib.sha256(json.dumps(spec,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -347,26 +376,32 @@ class Studio:
     try:c.execute('INSERT INTO speech_requests VALUES(?,?,?,?)',(request_id,fp,'generating',None))
     except sqlite3.IntegrityError:raise Problem('相同合成请求已提交',409) from None
     c.execute('INSERT OR REPLACE INTO speech VALUES(?,?,?,?,?)',(fp,'generating',None,None,time.time()));reserved=True
-   if model=='seed-audio-1.0':
+   from .sfx_mixer import synthesize_with_sfx
+   sfx_map=self.sfx_library.tag_map()
+   role_map=self.sfx_library.role_map()
+   intro_tag=spec.get('scene_intro_sfx')
+   outro_tag=spec.get('scene_outro_sfx')
+   if model in ('seed-audio-1.0','seed-audio-1.5'):
     if self.volc_provider is None:
      from .volc import generate,config
      if not config().get('api_key'):raise Problem('服务器尚未配置火山音频接口',503)
      provider=generate
     else:provider=self.volc_provider
     prompt=spec['audio_prompt'] or self.build_volc_prompt(spec)
-    audio,metadata=provider(spec,prompt)
+    audio,metadata=synthesize_with_sfx(spec['text'],sfx_map,lambda seg_text:provider({**spec,'text':seg_text},prompt),role_map=role_map,intro_tag=intro_tag,outro_tag=outro_tag)
    else:
     if self.tts_provider is None:
      from .speech import synthesize
      provider=synthesize
     else:provider=self.tts_provider
-    audio,metadata=provider(spec.get('qwen_tts_text',spec['text']),spec['model'],spec['voice'],spec['emotion'],spec['rate'])
-   if not isinstance(audio,bytes) or not 128<=len(audio)<=2*1024*1024:raise Problem('TTS 返回音频大小异常',502)
+    raw_source=spec.get('qwen_tts_text',spec['text'])
+    audio,metadata=synthesize_with_sfx(raw_source,sfx_map,lambda seg_text:provider(tts_text(seg_text,spec['model'],spec['emotion']),spec['model'],spec['voice'],spec['emotion'],spec['rate']),role_map=role_map,intro_tag=intro_tag,outro_tag=outro_tag)
+   if not isinstance(audio,bytes) or not 128<=len(audio)<=4*1024*1024:raise Problem('TTS 返回音频大小异常',502)
    temporary.write_bytes(audio)
    try:
     checked=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration:stream=codec_name','-of','json',str(temporary)],capture_output=True,timeout=10,check=True)
     probe=json.loads(checked.stdout);duration=float(probe['format']['duration'])
-    if not .2<duration<=60 or not probe['streams'] or any(r['codec_name']!='mp3' for r in probe['streams']):raise ValueError()
+    if not .2<duration<=120 or not probe['streams'] or any(r['codec_name']!='mp3' for r in probe['streams']):raise ValueError()
    except Exception:raise Problem('TTS 音频解码校验失败，未保存试听文件',502) from None
    info={'model':model,'speaker_id':spec['speaker_id'],'voice':spec['voice'],'text':spec['text'],'emotion':spec['emotion'],'rate':spec['rate'],'bytes':len(audio),'sha256':hashlib.sha256(audio).hexdigest(),'duration_ms':round(duration*1000),'draft_revision':revision,'provider':metadata,**({'qwen_tts_text':spec['qwen_tts_text']} if spec.get('qwen_tts_text') else {})}
    temporary.replace(self.audio_dir/(fp+'.mp3'))

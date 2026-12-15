@@ -8,9 +8,11 @@ from pathlib import Path
 from .arranged_motion import _role_rig
 from .beat_dance import MAX_FRAMES, analyze_beats, append_hold_move, make_energy_gate
 from .motion_library import algorithms
+from .motion_timing import append_arrival_move, arrival_diagnostics, build_dynamic_beat_schedule
+from .music_sections import phrase_at, include_section_entrances
 from .woody_speech_motion import NO_AUDIO_CODE, TICK_MS, _serialize_frame, _validate
 
-ENGINE = "human_choreo_v1"
+ENGINE = "human_choreo_v2"
 
 
 def _role_choreo_bank(role: str, rig: dict) -> dict:
@@ -52,6 +54,30 @@ def _role_choreo_bank(role: str, rig: dict) -> dict:
             "stagger_r": (18., 18., 78., 148.),
             "full_pose": (16., 16., 80., 90.),
             "low_slam": (173., 173., 18., 90.),
+        }
+    if r == "eve":
+        # [L_arm(170->15), R_arm(170->15), pitch(40..50..135), yaw(15..95..155)]
+        return {
+            "head_down": (170., 170., 40., 95.),
+            "head_up": (170., 170., 130., 95.),
+            "left_arm": (20., 170., 105., 35.),
+            "right_arm": (170., 20., 105., 150.),
+            "stagger_l": (20., 170., 80., 35.),
+            "stagger_r": (20., 20., 125., 150.),
+            "full_pose": (15., 15., 135., 95.),
+            "low_slam": (170., 170., 40., 95.),
+        }
+    if r == "walle":
+        # [L_arm(155->15), R_arm(155->15), pitch(15..70..135), yaw(15..90..145)]
+        return {
+            "head_down": (155., 155., 18., 90.),
+            "head_up": (155., 155., 130., 90.),
+            "left_arm": (20., 155., 105., 35.),
+            "right_arm": (155., 20., 105., 145.),
+            "stagger_l": (20., 155., 55., 35.),
+            "stagger_r": (20., 20., 120., 145.),
+            "full_pose": (15., 15., 135., 90.),
+            "low_slam": (155., 155., 20., 90.),
         }
     if r == "lotso":
         # [brow(10..70), eye(180=open,120=blink), R_arm(180->35), L_arm(180->30)]
@@ -115,7 +141,7 @@ def generate_human_choreo_motion(
     amp = min(1.0, amp_map[style["intensity"]] * style["amplitude"])
 
     def scale_pose(raw_q: tuple[float, ...], local_amp: float = 1.0) -> tuple[int, ...]:
-        s = amp * local_amp
+        s = max(0.58, amp * local_amp)
         return tuple(
             max(limits_4[j][0], min(limits_4[j][1], round(stand[j] + s * (raw_q[j] - stand[j]))))
             for j in range(4)
@@ -134,27 +160,19 @@ def generate_human_choreo_motion(
     phrases = segment_phrases(analysis, duration_ms, beats_per_phrase=8)
 
     def section_at(t_s: float) -> tuple[str, int]:
-        for p in phrases:
-            if p["start_s"] <= t_s <= p["end_s"] + 0.05:
-                return p["section"], p["index"]
-        return ("verse", 0)
+        p = phrase_at(phrases, t_s)
+        return p["section"], p["index"]
 
-    beats = analysis.get("beats") or []
     offset_s = style.get("sync_offset_ms", 0) / 1000.0
-    pace = 2 if style.get("pace") == "half" else 1
-    beat_ticks: list[int] = []
-    if analysis.get("reliable") and len(beats) >= 2:
-        for i in range(0, len(beats), pace):
-            tk = int(round((beats[i] + offset_s) / 0.05))
-            if tk >= cur_tick + 7 and tk <= total_ticks - 14:
-                if not beat_ticks or tk - beat_ticks[-1] >= 7:
-                    beat_ticks.append(tk)
-    else:
-        step_t = 12 * pace
-        tk = cur_tick + step_t
-        while tk <= total_ticks - 14:
-            beat_ticks.append(tk)
-            tk += step_t
+    pace_mode = "half" if style.get("pace") == "half" else "normal"
+    schedule = build_dynamic_beat_schedule(
+        analysis, duration_ms, offset_s=offset_s, cur_tick=cur_tick,
+        max_rate=2.0, min_rate=0.5, pace=pace_mode, allow_rest=True, tail_ticks=14, fallback_step_ticks=12,
+    )
+    beat_ticks = [tk for tk, _ in schedule]
+    rate_by_tick = {tk: r for tk, r in schedule}
+
+    beat_ticks = include_section_entrances(beat_ticks, phrases, offset_s, cur_tick, total_ticks)
 
     verse_a = [("left_arm", 0), ("low_slam", 0), ("right_arm", 0), ("low_slam", 0), ("head_up", 0), ("head_down", 0), ("left_arm", 0), ("head_up", 2)]
     verse_b = [("right_arm", 0), ("low_slam", 0), ("left_arm", 0), ("low_slam", 0), ("head_up", 0), ("head_down", 0), ("stagger_l", 0), ("low_slam", 2)]
@@ -164,37 +182,39 @@ def generate_human_choreo_motion(
 
     energy_gate = make_energy_gate(analysis)
     prev_section = None
+    hold_after_previous = 0
 
+    pattern_origin = 0
+    last_change = None
     for idx, target_tick in enumerate(beat_ticks):
         if target_tick <= cur_tick:
             continue
-        t_s = target_tick * 0.05
+        t_s = target_tick * 0.05 - offset_s
+        rate = rate_by_tick.get(target_tick, 1.0)
         eg = energy_gate(t_s)
-        if eg <= 0.0:
+        if rate <= 0.0 or eg <= 0.0:
             if cur_pose != stand_4:
                 gap = target_tick - cur_tick
-                min_safe = max(
-                    4,
-                    max(math.ceil(abs(stand_4[j] - cur_pose[j]) / ((max_vels[j] - 20.0) * 0.05)) for j in range(4)),
-                )
-                if gap >= min_safe:
-                    append_hold_move(steps, stand_4, gap, move_ticks=max(min_safe, 12))
-                    cur_tick = target_tick
-                    cur_pose = stand_4
+                cur_pose = append_arrival_move(steps, stand_4, gap, move_ticks=min(gap, 12), max_velocities=max_vels)
+                cur_tick = target_tick
             continue
+        phrase = phrase_at(phrases, t_s)
+        if phrase.get("boundary_origin") == "spectral_change" and phrase["index"] != last_change:
+            pattern_origin, last_change = idx, phrase["index"]
+        beat_index = idx - pattern_origin
         sec, p_idx = section_at(t_s)
-        slot = idx % 8
+        slot = beat_index % 8
         if prev_section is not None and sec != prev_section:
             # Smooth section-boundary bridge pose before switching energy tier
             key, want_dl = ("head_up", 0)
-        elif sec in ("intro", "outro"):
+        elif rate <= 0.51 or sec in ("intro", "outro"):
             key, want_dl = calm_seq[slot]
-        elif sec == "chorus":
+        elif rate >= 1.99 or sec == "chorus":
             key, want_dl = (chorus_a if p_idx % 2 == 0 else chorus_b)[slot]
         else:
             key, want_dl = (verse_a if p_idx % 2 == 0 else verse_b)[slot]
         prev_section = sec
-        sec_gain = 0.88 if sec in ("intro", "outro") else (1.0 if sec == "chorus" else 0.96)
+        sec_gain = 0.88 if (rate <= 0.51 or sec in ("intro", "outro")) else (1.0 if (rate >= 1.99 or sec == "chorus") else 0.96)
         # On the final beat before outro, give a prominent hero pose hold if long enough
         if idx == len(beat_ticks) - 1 and total_ticks - target_tick >= 16:
             key, want_dl = "full_pose", 6
@@ -202,34 +222,13 @@ def generate_human_choreo_motion(
 
         target = scale_pose(bank[key], local_amp=eg * sec_gain)
         gap = target_tick - cur_tick
-
-        # Respect hardware joint velocity limits strictly
-        min_safe = max(
-            4,
-            max(math.ceil(abs(target[j] - cur_pose[j]) / ((max_vels[j] - 20.0) * 0.05)) for j in range(4)),
-        )
-        if gap < min_safe:
-            continue
-
-        # Direct 1-frame interpolation (sp <= 14 for crisp motion, remaining even ticks -> dl hold)
-        if want_dl > 0 and gap >= min_safe + 4:
-            dl = min(want_dl, (gap - min_safe) // 2, 15)
-            sp = gap - dl * 2
-            while sp > 199:
-                steps.append((cur_pose, 199, 0))
-                sp -= 199
-            steps.append((target, sp, dl))
-        else:
-            # Cap single move duration at 14 ticks (700ms) and place extra wait into dl hold
-            if gap > 16:
-                dl = min(255, (gap - 12) // 2)
-                sp = gap - dl * 2
-            else:
-                sp, dl = gap, 0
-            steps.append((target, sp, dl))
+        mv_cap = 9 if rate >= 1.99 else (13 if rate <= 0.51 else 11)
+        desired_move = min(gap, mv_cap)
+        target = append_arrival_move(steps, target, gap, move_ticks=desired_move, max_velocities=max_vels)
 
         cur_tick = target_tick
         cur_pose = target
+        hold_after_previous = want_dl
 
     # 3. Smooth outro return to stand_joints
     rem = total_ticks - cur_tick
@@ -281,6 +280,7 @@ def generate_human_choreo_motion(
         analysis_scope="whole_track",
         bpm=round(analysis["bpm"], 2),
         beat_confidence=analysis["confidence"],
+        **arrival_diagnostics(full_steps, beat_ticks),
         frames=len(full_steps),
         bytes=len(raw),
         encoding=style.get("encoding", "keyframes"),

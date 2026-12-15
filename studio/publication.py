@@ -64,6 +64,14 @@ class Publisher:
    if channel!='peer':return self.content_releases.delete(channel,content_id)
    return self.rpc({'operation':'delete','version':version,'script_id':sid})
   finally:self.lock.release()
+ def rename(self,version,sid,title,channel='peer',content_id=None):
+  title=str(title or '').strip()
+  if not 1<=len(title)<=100:raise Problem('标题须为 1～100 个字符')
+  if not self.lock.acquire(blocking=False):raise Problem('正在发布，请稍后再修改标题',409)
+  try:
+   if channel!='peer':return self.content_releases.rename(channel,content_id,title)
+   return self.rpc({'operation':'rename','version':version,'script_id':sid,'title':title})
+  finally:self.lock.release()
  def input(self,source,partner,model,rate,prompt_model,view=None):
   s=view or self.studio;s.pair(source,partner)
   try:original(source,partner)
@@ -82,7 +90,7 @@ class Publisher:
   if latest:latest['result']=json.loads(latest['result']) if latest['result'] else None
   live=None;library_error=None
   try:
-   if fp:live=next((r for r in self.rpc({'operation':'library'})['contents'] if r['source']==source and r['partner']==partner and r.get('fingerprint')==fp and r['enabled']),None)
+   if fp:live=next((r for r in self.rpc({'operation':'library'})['contents'] if r['source']==source and r['partner']==partner and r.get('fingerprint')==fp),None)
   except Problem as e:library_error=str(e)
   return {'eligible':reason is None,'reason':reason,'latest':latest,'current_published':bool(live),'published':live,'library_error':library_error}
  def publish(self,source,partner,revision,model,rate,prompt_model,request_id):

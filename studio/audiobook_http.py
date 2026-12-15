@@ -26,11 +26,15 @@ def handle(handler,post):
    try:result=manager.upload(f.name)
    except (ValueError,KeyError,OSError,zipfile.BadZipFile,TypeError) as e:raise Problem('章节包校验失败：'+str(e)[:200],422) from None
   handler.send_json(result,201);return True
- if path in ('/api/audiobooks/detail','/api/audiobooks/prepare','/api/audiobooks/publish'):
+ if path in ('/api/audiobooks/detail','/api/audiobooks/roles','/api/audiobooks/album','/api/audiobooks/chapter-meta','/api/audiobooks/prepare','/api/audiobooks/publish','/api/audiobooks/delete'):
   if post:
    data=handler.body();id=data.get('id')
-   if path.endswith('/prepare'):result=manager.prepare(id)
+   if path.endswith('/roles'):result=manager.set_roles(id,data.get('roles'))
+   elif path.endswith('/album'):result=manager.save_album(data.get('album_id'),data.get('title'),data.get('description',''))
+   elif path.endswith('/chapter-meta'):result=manager.set_chapter_meta(id,data.get('album_id'),data.get('chapter_order'))
+   elif path.endswith('/prepare'):result=manager.prepare(id,data.get('roles'))
    elif path.endswith('/publish'):result=manager.publish(id,data.get('enabled',True))
+   elif path.endswith('/delete'):result=manager.delete(id)
    else:raise Problem('请求方法不支持',405)
   elif path.endswith('/detail'):result=manager.detail(parse_qs(url.query).get('id',[''])[0])
   else:raise Problem('请求方法不支持',405)

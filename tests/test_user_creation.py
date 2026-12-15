@@ -92,7 +92,29 @@ class UserCreationTests(unittest.TestCase):
    self.assertIn('用户创作',request('/user-create.html').decode())
    with self.assertRaises(urllib.error.HTTPError) as error:request('/api/user-creation')
    self.assertEqual(error.exception.code,401)
-   request('/api/login',{'code':'test-access-code-long-enough'})
+   request('/api/auth/setup',{'code':'test-access-code-long-enough','username':'test.admin','name':'测试管理员','password':'test-password-123456'})
    w=json.loads(request('/api/user-creation/save',{'revision':0,'data':self.data}));self.assertEqual(json.loads(request('/api/user-creation/detail?id='+w['id']))['id'],w['id'])
    self.assertEqual(len(json.loads(request('/api/user-creation'))['works']),1)
   finally:server.shutdown();server.server_close();thread.join()
+ def test_refine_passes_current_draft_and_reconstructs_full_lines(self):
+  seen=[]
+  def provider(messages):
+   context=json.loads(messages[1]['content']);seen.append(context)
+   return {'background_music':'节日','lines':[
+    {'speaker_id':'woody','text':'老林，四十三岁生日快乐！今天你就是最亮眼的牛仔！','emotion':'excited','qwen_tts_text':'[excited]老林，四十三岁生日快乐！今天你就是最亮眼的牛仔！','sync_group':1,'start_offset_ms':0},
+    {'speaker_id':'buzz','text':'收到！祝福火力全开，愿你天天开心、财源滚滚！','emotion':'excited','qwen_tts_text':'[excited]收到！祝福火力全开，愿你天天开心、财源滚滚！','sync_group':2,'start_offset_ms':0},
+    {'speaker_id':'woody','text':'生日快乐！','emotion':'excited','qwen_tts_text':'[excited]生日快乐！','sync_group':3,'start_offset_ms':0},
+    {'speaker_id':'buzz','text':'生日快乐！','emotion':'excited','qwen_tts_text':'[excited]生日快乐！','sync_group':3,'start_offset_ms':0},
+   ]},{}
+  self.app.provider=provider
+  edited=self.pair_data()
+  edited['lines']=[
+   {'speaker_id':'woody','text':'老林生日快乐，今天最帅！','emotion':'neutral','audio_source':'tts'},
+   {'speaker_id':'buzz','text':'祝你发大财！','emotion':'neutral','audio_source':'tts'},
+  ]
+  w=self.users.save(None,0,edited)
+  out=self.generate(w,action='refine')
+  self.assertTrue(all(ctx['action']=='refine' and ctx['current_draft']==w['data']['lines'] for ctx in seen))
+  self.assertEqual(len(out['data']['lines']),4)
+  self.assertEqual(out['data']['background_music'],'节日')
+  self.assertEqual(out['data']['timing_mode'],'sync_groups_v1')

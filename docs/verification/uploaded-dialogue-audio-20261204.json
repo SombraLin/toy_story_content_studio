@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "server_release": "studio-6673f4f7a776c995",
+  "server_url": "http://182.92.117.29/toy-studio/",
+  "previous_release_before_feature": "studio-919f0e0395f8202e",
+  "deployment": "overlay of reviewed task files onto verified running release; existing installer with rollback",
+  "first_backup": "/opt/toy_story_content_studio/backups/20261204T093733Z",
+  "server_new_tests": {
+    "command": "python3 -m unittest tests.test_dialogue_creation -q",
+    "passed": 5
+  },
+  "android_tests": {
+    "passed": 12,
+    "classes": [
+      "AudioTimestampTest",
+      "DialogueContentAPITest",
+      "ContentAPIClientTest",
+      "CreationModelsTest"
+    ]
+  },
+  "existing_regression": {
+    "command": "python3 -m unittest tests.test_dialogue_creation tests.test_creation_library tests.test_app_content -q",
+    "ran": 13,
+    "passed": 12,
+    "failed": 1,
+    "test": "CreationLibraryTests.test_http_binary_upload_playlist_and_audio_ranges",
+    "reason": "Existing assertion expects all style descriptions empty, while custom_choreo intentionally returns a description. Reproduced using pre-change baseline method; no task change to music_styles."
+  },
+  "live_smoke": {
+    "real_asr": true,
+    "segments": 4,
+    "speakers": 1,
+    "original_audio_preserved": true,
+    "source_duration_ms": 22126,
+    "motion_duration_ms": 22150,
+    "motion_bytes": 649,
+    "fixed_pose_gaps_and_speech": true,
+    "device_commands_sent": false
+  },
+  "apk": {
+    "path": "/home/mario/MyWork/gitee_work/ai_coding_esp32_project/RobosenAITool_Android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "0ed01ed4ae856a5eb7c5714a0cc320cb52f61554795ea90ebca5c1562e295dee",
+    "bytes": 45873580
+  },
+  "hardware_validation": {
+    "android_device_connected": false,
+    "robot_commands_sent": false,
+    "remaining": [
+      "Actual phone gallery/video audio export and audition",
+      "Physical doll audio/motion synchronization"
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-你现在执行终稿审校，而不是再自由创作一遍。输入 candidate 是待审核的新增台词，不是用户已经确认的事实。结合 work.instructions、profiles、locked_prefix 校对后，返回修正后的完整新增台词列表 JSON {"background_music":"温暖","lines":[...]}。不要返回 locked_prefix，不输出分析。
+你现在执行终稿审校，而不是再自由创作一遍。输入 candidate 是待审核的新增台词，不是用户已经确认的事实。当 action=refine 时，输入中的 current_draft 是用户手动修改后的底稿，应尊重用户在 current_draft 中改写或保留的核心内容与意图，检查 candidate 是否在此基础上完成了自然润色、上下文衔接和其余段落重构。结合 work.instructions、profiles、locked_prefix 校对后，返回修正后的完整台词列表 JSON {"background_music":"温暖","lines":[...]}。不要返回 locked_prefix，不输出分析。
 必须实际删改以下问题，不能只在心里指出：
 1. 虚构用户往事、现场状态、已收到红包或收入到账、双方共同经历。用户没提供的已发生事件不能当事实；“祝你财源滚滚”可保留，“红包已经到账”应改成祝愿。
 2. 角色特色淹没需求。全篇最多保留一到两处轻量角色用语；删掉堆积的星舰、银河、引力波等科幻比喻，不能只是换成声波共振、幸福震级等另一组术语。

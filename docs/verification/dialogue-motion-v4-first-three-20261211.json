@@ -1,0 +1,322 @@
+{
+  "algorithm": "co_speech_gesture_v4",
+  "results": [
+    {
+      "title": "优雅的坠落姿势",
+      "previous_version": 50192,
+      "version": 50197,
+      "script_id": 1,
+      "previous_content_id": "cp-c9e1b04882bf4cd5ab40ef3d7f12ec87",
+      "content_id": "cp-9e5fe7d0ad8f48b49b5603c9d580af19",
+      "old_frames": 50,
+      "new_frames": 25,
+      "main_gestures": 15
+    },
+    {
+      "title": "绝不落下一件零件",
+      "previous_version": 50193,
+      "version": 50198,
+      "script_id": 1,
+      "previous_content_id": "cp-033d5c61f8424c7d94f5d2efb54a80d3",
+      "content_id": "cp-b6260a9353f44a2099c47180a1ec5ba1",
+      "old_frames": 39,
+      "new_frames": 24,
+      "main_gestures": 13
+    },
+    {
+      "title": "塑料腕表没信号",
+      "previous_version": 50194,
+      "version": 50199,
+      "script_id": 1,
+      "previous_content_id": "cp-b212dd7916584855b2febe770a4a063e",
+      "content_id": "cp-2700c4ff55474787872bedaf028e6444",
+      "old_frames": 54,
+      "new_frames": 26,
+      "main_gestures": 15
+    }
+  ],
+  "backup": "/opt/aliyun_realtime_dual/backups/dialogue-motion-bold-three-3585d65630424480914ac7d4ba2a75e2",
+  "unselected_entries_unchanged": true,
+  "active_edition_count_before": 136,
+  "active_edition_count_after": 136,
+  "release_id": "realtime-19780-20261211T025557Z-6d5a97a39511",
+  "existing_release_drift_preserved_count": 1498,
+  "changed_managed_files": [
+    "assets/peer-greetings/device-bindings.json",
+    "assets/peer-greetings/latest.json",
+    "assets/peer-greetings/v50197/manifest.json",
+    "assets/peer-greetings/v50197/wb_greeting_01/01_buzz.bin",
+    "assets/peer-greetings/v50197/wb_greeting_01/01_buzz.mp3",
+    "assets/peer-greetings/v50197/wb_greeting_01/02_woody.bin",
+    "assets/peer-greetings/v50197/wb_greeting_01/02_woody.mp3",
+    "assets/peer-greetings/v50197/wb_greeting_01/03_buzz.bin",
+    "assets/peer-greetings/v50197/wb_greeting_01/03_buzz.mp3",
+    "assets/peer-greetings/v50197/wb_greeting_01/04_woody.bin",
+    "assets/peer-greetings/v50197/wb_greeting_01/04_woody.mp3",
+    "assets/peer-greetings/v50198/manifest.json",
+    "assets/peer-greetings/v50198/wb_greeting_01/01_buzz.bin",
+    "assets/peer-greetings/v50198/wb_greeting_01/01_buzz.mp3",
+    "assets/peer-greetings/v50198/wb_greeting_01/02_woody.bin",
+    "assets/peer-greetings/v50198/wb_greeting_01/02_woody.mp3",
+    "assets/peer-greetings/v50198/wb_greeting_01/03_buzz.bin",
+    "assets/peer-greetings/v50198/wb_greeting_01/03_buzz.mp3",
+    "assets/peer-greetings/v50198/wb_greeting_01/04_woody.bin",
+    "assets/peer-greetings/v50198/wb_greeting_01/04_woody.mp3",
+    "assets/peer-greetings/v50199/manifest.json",
+    "assets/peer-greetings/v50199/wb_greeting_01/01_woody.bin",
+    "assets/peer-greetings/v50199/wb_greeting_01/01_woody.mp3",
+    "assets/peer-greetings/v50199/wb_greeting_01/02_buzz.bin",
+    "assets/peer-greetings/v50199/wb_greeting_01/02_buzz.mp3",
+    "assets/peer-greetings/v50199/wb_greeting_01/03_woody.bin",
+    "assets/peer-greetings/v50199/wb_greeting_01/03_woody.mp3",
+    "assets/peer-greetings/v50199/wb_greeting_01/04_buzz.bin",
+    "assets/peer-greetings/v50199/wb_greeting_01/04_buzz.mp3"
+  ],
+  "date": "2026-12-11",
+  "requirements": [
+    "large opening pose and freeze at speaker turn start",
+    "large amplitude independent of lower frequency",
+    "no body freeze over 5 seconds during speech"
+  ],
+  "studio_release": "studio-bcc2921aa125fd5d",
+  "source_sha256": "0261196cf04e50eda873857b7b24f3f8e861cda932a0ada8c60f85d703a0ffbd",
+  "line_diagnostics": [
+    {
+      "source_version": 50192,
+      "script_id": 1,
+      "title": "优雅的坠落姿势",
+      "stage": "/var/lib/toy_story_content_studio/experiments/dialogue-motion-v4-review-20261211/from-v50192",
+      "source_manifest_sha256": "05b23a0ec213acce59b16ebc134eca284107cfed95f56250030ec0109df23598",
+      "old_total_frames": 50,
+      "new_total_frames": 25,
+      "main_gestures": 15,
+      "lines": [
+        {
+          "line": 1,
+          "role": "buzz",
+          "text": "口号很有气势，警长，但你的双臂伸展角度偏低了十五度，这样起飞很容易在大气层里翻跟头。",
+          "audio_ms": 10632,
+          "old_expanded_frames": 12,
+          "new_frames": 5,
+          "main_gestures": 3,
+          "signature_motifs": [],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 400,
+          "first_pose_arm_amplitude": 0.9503105590062112,
+          "max_speaking_still_ms": 3200,
+          "opening_freeze_ms": 3500
+        },
+        {
+          "line": 2,
+          "role": "woody",
+          "text": "我本来就没打算起飞！巴斯，我是在模仿你从床头柜上闭着眼睛往下跳的滑稽样儿！",
+          "audio_ms": 10872,
+          "old_expanded_frames": 13,
+          "new_frames": 6,
+          "main_gestures": 4,
+          "signature_motifs": [],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 400,
+          "first_pose_arm_amplitude": 0.9538461538461539,
+          "max_speaking_still_ms": 3000,
+          "opening_freeze_ms": 2100
+        },
+        {
+          "line": 3,
+          "role": "buzz",
+          "text": "那可不是往下跳，按照你当初给我的评价，那叫摔得很有艺术感，而且我每次都能精准降落。",
+          "audio_ms": 10488,
+          "old_expanded_frames": 13,
+          "new_frames": 8,
+          "main_gestures": 4,
+          "signature_motifs": [
+            "negate_shake"
+          ],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 1200,
+          "first_pose_arm_amplitude": 0.9503105590062112,
+          "max_speaking_still_ms": 3800,
+          "opening_freeze_ms": 1200
+        },
+        {
+          "line": 4,
+          "role": "woody",
+          "text": "行行行，算你记性好！下次你要是再从衣柜顶上练你那套艺术降落，可别指望我拿枕头在下面接你。",
+          "audio_ms": 11112,
+          "old_expanded_frames": 12,
+          "new_frames": 6,
+          "main_gestures": 4,
+          "signature_motifs": [],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 400,
+          "first_pose_arm_amplitude": 0.9538461538461539,
+          "max_speaking_still_ms": 3100,
+          "opening_freeze_ms": 2600
+        }
+      ]
+    },
+    {
+      "source_version": 50193,
+      "script_id": 1,
+      "title": "绝不落下一件零件",
+      "stage": "/var/lib/toy_story_content_studio/experiments/dialogue-motion-v4-review-20261211/from-v50193",
+      "source_manifest_sha256": "8e3f431e04cf789e16efb3206deae5b48d1e3dd89a2d6c555dfbbd3e54d746c9",
+      "old_total_frames": 39,
+      "new_total_frames": 24,
+      "main_gestures": 13,
+      "lines": [
+        {
+          "line": 1,
+          "role": "buzz",
+          "text": "收到，胡迪！不抛弃任何一名战友也是太空骑警的最高准则，我会一直在侧翼掩护你。",
+          "audio_ms": 8712,
+          "old_expanded_frames": 9,
+          "new_frames": 6,
+          "main_gestures": 3,
+          "signature_motifs": [
+            "buzz_comm",
+            "buzz_infinity"
+          ],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 800,
+          "first_pose_arm_amplitude": 1.0,
+          "max_speaking_still_ms": 3300,
+          "opening_freeze_ms": 3300
+        },
+        {
+          "line": 2,
+          "role": "woody",
+          "text": "好样的！哪怕前面是沸腾的垃圾焚烧炉，或者是阿薛家的恶犬院子，咱们也得把大伙儿全须全尾地救出来！",
+          "audio_ms": 11112,
+          "old_expanded_frames": 9,
+          "new_frames": 6,
+          "main_gestures": 4,
+          "signature_motifs": [],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 400,
+          "first_pose_arm_amplitude": 0.9538461538461539,
+          "max_speaking_still_ms": 3000,
+          "opening_freeze_ms": 3000
+        },
+        {
+          "line": 3,
+          "role": "buzz",
+          "text": "说到全须全尾，蛋头先生的左耳朵刚才掉在楼梯口了，那算不算我们不能丢下的朋友之一？",
+          "audio_ms": 10560,
+          "old_expanded_frames": 14,
+          "new_frames": 6,
+          "main_gestures": 3,
+          "signature_motifs": [],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 400,
+          "first_pose_arm_amplitude": 0.9503105590062112,
+          "max_speaking_still_ms": 2400,
+          "opening_freeze_ms": 2700
+        },
+        {
+          "line": 4,
+          "role": "woody",
+          "text": "当然算！要是少了一只耳朵，他肯定得唠叨咱们一整年！快，趁没人注意，跟我回去把它捡回来！",
+          "audio_ms": 9528,
+          "old_expanded_frames": 7,
+          "new_frames": 6,
+          "main_gestures": 3,
+          "signature_motifs": [
+            "affirm_nod"
+          ],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 800,
+          "first_pose_arm_amplitude": 0.9538461538461539,
+          "max_speaking_still_ms": 2900,
+          "opening_freeze_ms": 2900
+        }
+      ]
+    },
+    {
+      "source_version": 50194,
+      "script_id": 1,
+      "title": "塑料腕表没信号",
+      "stage": "/var/lib/toy_story_content_studio/experiments/dialogue-motion-v4-review-20261211/from-v50194",
+      "source_manifest_sha256": "691a2b7524365ef46ca99b8195c860e6c35d0f61218bbb1101e24e5a74fb3581",
+      "old_total_frames": 54,
+      "new_total_frames": 26,
+      "main_gestures": 15,
+      "lines": [
+        {
+          "line": 1,
+          "role": "woody",
+          "text": "省省力气吧巴斯，你手腕上那块贴纸要是真能接通外太空，我的警徽都能直接呼叫总统了。",
+          "audio_ms": 10968,
+          "old_expanded_frames": 13,
+          "new_frames": 6,
+          "main_gestures": 4,
+          "signature_motifs": [],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 400,
+          "first_pose_arm_amplitude": 0.9538461538461539,
+          "max_speaking_still_ms": 3800,
+          "opening_freeze_ms": 2100
+        },
+        {
+          "line": 2,
+          "role": "buzz",
+          "text": "警长，这绝不是贴纸。高频通讯器毫无反应，说明这片床铺高地存在强烈的未知磁场干扰。",
+          "audio_ms": 11112,
+          "old_expanded_frames": 13,
+          "new_frames": 7,
+          "main_gestures": 4,
+          "signature_motifs": [],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 400,
+          "first_pose_arm_amplitude": 0.9503105590062112,
+          "max_speaking_still_ms": 2900,
+          "opening_freeze_ms": 2000
+        },
+        {
+          "line": 3,
+          "role": "woody",
+          "text": "这儿唯一的干扰就是安迪昨天没收拾的袜子！把盖子合上吧，再喊下去连弹簧狗都要被你吵醒了。",
+          "audio_ms": 12648,
+          "old_expanded_frames": 18,
+          "new_frames": 7,
+          "main_gestures": 4,
+          "signature_motifs": [],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 400,
+          "first_pose_arm_amplitude": 0.9538461538461539,
+          "max_speaking_still_ms": 3100,
+          "opening_freeze_ms": 3100
+        },
+        {
+          "line": 4,
+          "role": "buzz",
+          "text": "收到。既然远程无线电暂时静默，我决定改为实地勘察，就从你说的那只袜子障碍物开始排查。",
+          "audio_ms": 9432,
+          "old_expanded_frames": 10,
+          "new_frames": 6,
+          "main_gestures": 3,
+          "signature_motifs": [
+            "buzz_comm"
+          ],
+          "opening_arrival_ms": 400,
+          "opening_hold_start_ms": 800,
+          "first_pose_arm_amplitude": 1.0,
+          "max_speaking_still_ms": 3100,
+          "opening_freeze_ms": 2500
+        }
+      ]
+    }
+  ],
+  "app_pair_catalog_verified": true,
+  "physical_playback_performed": false,
+  "staged_roles_checked": 18,
+  "tests": {
+    "specialized": {
+      "passed": 14
+    },
+    "integration": {
+      "passed": 22
+    },
+    "other_unchanged_regressions_passed": 26
+  }
+}

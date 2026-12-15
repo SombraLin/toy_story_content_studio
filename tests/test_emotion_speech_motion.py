@@ -1,7 +1,7 @@
 import subprocess, tempfile, unittest
 from pathlib import Path
 
-from studio.doll_motion import generate_doll_motion
+from studio.emotion_speech_motion import generate_emotion_speech_motion
 from studio.ws_bridge import parse_motion_frames
 
 
@@ -39,11 +39,10 @@ class EmotionSpeechMotionTests(unittest.TestCase):
         dur_ms = 3600
         for role in roles:
             for emo, expected_arch in cases:
-                raw, diag = generate_doll_motion(
+                raw, diag = generate_emotion_speech_motion(
                     self.speech_wav,
                     dur_ms,
                     role=role,
-                    motion_type="dialogue",
                     intensity="natural",
                     emotion=emo,
                 )
@@ -60,22 +59,22 @@ class EmotionSpeechMotionTests(unittest.TestCase):
                     )
 
     def test_angry_is_faster_and_more_active_than_sad(self):
-        angry_raw, angry_diag = generate_doll_motion(
-            self.speech_wav, 3600, role="woody", motion_type="dialogue", intensity="natural", emotion="angry"
+        angry_raw, angry_diag = generate_emotion_speech_motion(
+            self.speech_wav, 3600, role="woody", intensity="natural", emotion="angry"
         )
-        sad_raw, sad_diag = generate_doll_motion(
-            self.speech_wav, 3600, role="woody", motion_type="dialogue", intensity="natural", emotion="sad"
+        sad_raw, sad_diag = generate_emotion_speech_motion(
+            self.speech_wav, 3600, role="woody", intensity="natural", emotion="sad"
         )
         self.assertGreaterEqual(angry_diag["angry_shakes"], 5)
         self.assertGreater(angry_diag["frames"], sad_diag["frames"])
         self.assertGreater(angry_diag["motif_steps"], sad_diag["motif_steps"])
 
     def test_neutral_infers_blessing_cues_cleanly(self):
-        _, d_joy = generate_doll_motion(
-            self.speech_wav, 3600, role="lotso", motion_type="dialogue", intensity="natural", emotion="neutral", text="生日快乐！祝你天天开心！"
+        _, d_joy = generate_emotion_speech_motion(
+            self.speech_wav, 3600, role="lotso", intensity="natural", emotion="neutral", text="生日快乐！祝你天天开心！"
         )
-        _, d_warm = generate_doll_motion(
-            self.speech_wav, 3600, role="lotso", motion_type="dialogue", intensity="natural", emotion="neutral", text="谢谢你一直以来的陪伴。"
+        _, d_warm = generate_emotion_speech_motion(
+            self.speech_wav, 3600, role="lotso", intensity="natural", emotion="neutral", text="谢谢你一直以来的陪伴。"
         )
         self.assertEqual(d_joy["emotion_archetype"], "joy_celebrate")
         self.assertEqual(d_warm["emotion_archetype"], "warm_tender")

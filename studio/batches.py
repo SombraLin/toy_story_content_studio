@@ -1,4 +1,5 @@
 """Explicit, resumable batch import -> audio -> authored motion -> publication."""
+from .staff import audited_target
 import concurrent.futures,copy,hashlib,json,re,threading,time,uuid
 from pathlib import Path
 from .core import Problem
@@ -111,7 +112,7 @@ class Batches:
     if batch['model'] and (batch['model']!=model or batch['rate']!=rate):raise Problem('此批次已选定音频模型和语速，请重新导入以更换',409)
     if not any(e['status'] not in ('prepared','published') for e in rows):raise Problem('素材已生成，可直接发布',409)
     c.execute("UPDATE batches SET status='generating',model=?,rate=?,error=NULL WHERE id=?",(model,float(rate),batch_id))
-   threading.Thread(target=self._generate,args=(batch_id,model,float(rate),cache_only),daemon=True).start();started=True
+   threading.Thread(target=audited_target(self._generate,lambda:self.details(batch_id)),args=(batch_id,model,float(rate),cache_only),daemon=True).start();started=True
    return self.details(batch_id)
   except Exception:
    if not started:self.worker.release()
@@ -170,7 +171,7 @@ class Batches:
     if batch['status'] in BUSY:raise Problem('批次正在处理中',409)
     if not c.execute("SELECT 1 FROM batch_entries WHERE batch_id=? AND status='prepared'",(batch_id,)).fetchone():raise Problem('请先生成音频和动作',409)
     c.execute("UPDATE batches SET status='publishing',error=NULL WHERE id=?",(batch_id,))
-   threading.Thread(target=self._publish,args=(batch_id,),daemon=True).start();started=True;return self.details(batch_id)
+   threading.Thread(target=audited_target(self._publish,lambda:self.details(batch_id)),args=(batch_id,),daemon=True).start();started=True;return self.details(batch_id)
   except Exception:
    if not started:self.worker.release()
    raise

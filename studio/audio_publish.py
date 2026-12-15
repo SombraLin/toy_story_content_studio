@@ -85,3 +85,47 @@ def normalize(source,reference,output,*,allow_compression=True):
   return {'algorithm':'BS.1770-verified-headroom-gain-v4','reference_sha256':hashlib.sha256(reference.read_bytes()).hexdigest(),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'target_lufs':target,'before_lufs':float(before['input_i']),'after_lufs':lufs,'after_true_peak_dbtp':true_peak,'peak_ceiling_dbtp':-.5,'attempts':attempts,'loudness_matched':matched,'quality_warning':None if matched else 'Peak-safe audio published below reference loudness; clipping protection takes priority.'}
 
  finally:candidate.unlink(missing_ok=True)
+
+ALLOWED_AUDIO_CODECS=('mp3','aac','pcm_s16le','pcm_s24le','pcm_s32le','pcm_f32le','pcm_u8')
+
+def _is_valid_uploaded_stream(stream):
+ ctype=stream.get('codec_type')
+ if ctype=='audio':
+  return stream.get('codec_name') in ALLOWED_AUDIO_CODECS
+ # Allow embedded album artwork (ID3 APIC / MP4 covr) which ffmpeg -vn strips.
+ if ctype=='video':
+  return (stream.get('disposition') or {}).get('attached_pic')==1
+ return False
+
+def transcode_uploaded_audio(src,dst,min_duration_s,max_duration_s,duration_error,transcoded_duration_error):
+ """Validate an uploaded MP3/WAV/M4A file (allowing embedded cover art), transcode to 24kHz mono MP3, and return duration in seconds."""
+ from .core import Problem
+ try:
+  probe=json.loads(subprocess.check_output(
+   ['ffprobe','-v','error','-protocol_whitelist','file,pipe','-format_whitelist','mp3,wav,mov',
+    '-show_entries','format=duration:stream=codec_type,codec_name:stream_disposition=attached_pic','-of','json',str(src)],
+   timeout=30,stderr=subprocess.PIPE
+  ))
+  streams=probe.get('streams') or []
+  if not any(s.get('codec_type')=='audio' for s in streams) or not all(_is_valid_uploaded_stream(s) for s in streams):
+   raise ValueError('unsupported stream')
+  src_duration=float(probe['format']['duration'])
+  if not min_duration_s<=src_duration<=max_duration_s:
+   raise Problem(duration_error)
+  subprocess.run(
+   ['ffmpeg','-v','error','-y','-protocol_whitelist','file,pipe','-format_whitelist','mp3,wav,mov',
+    '-i',str(src),'-vn','-ac','1','-ar','24000','-c:a','libmp3lame','-b:a','96k',str(dst)],
+   capture_output=True,timeout=240,check=True
+  )
+  measure(dst)
+  duration=float(json.loads(subprocess.check_output(
+   ['ffprobe','-v','error','-show_entries','format=duration','-of','json',str(dst)],
+   timeout=30
+  ))['format']['duration'])
+  if not min_duration_s<=duration<=max_duration_s:
+   raise Problem(transcoded_duration_error)
+  return duration
+ except Problem:
+  raise
+ except (ValueError,KeyError,OSError,subprocess.SubprocessError):
+  raise Problem('无法解码音频，或内容为静音；请选择 MP3、WAV、M4A') from None

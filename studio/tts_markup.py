@@ -15,6 +15,7 @@ EMOTION_LABELS = dict(zip(EMOTIONS, ('自然','悲伤','惊叹','低沉呐喊','
 RICH_LABELS = dict(zip(RICH_TAGS, ('倒吸气','叹息','清嗓','轻笑','大笑','咳嗽','哼声／嗤笑')))
 
 TAG = re.compile(r'\[(?:'+ '|'.join(re.escape(t) for t in ALL_TAGS) +r')\]', re.I)
+SFX_TAG = re.compile(r'\[sfx:([A-Za-z0-9_\-\u4e00-\u9fff]{1,40})\]')
 
 
 def supports_emotion(model):
@@ -33,7 +34,7 @@ def selected_emotion(model, value='neutral'):
 
 def plain_text(text):
     """Known audio markup never appears in subtitles or dialogue history."""
-    clean = TAG.sub('', text)
+    clean = SFX_TAG.sub('', TAG.sub('', text))
     opening = clean.rfind('[')
     if opening >= 0 and ']' not in clean[opening:] and any(('['+tag+']').startswith(clean[opening:].lower()) for tag in ALL_TAGS):
         clean = clean[:opening]  # An unfinished streamed tag is not spoken text.
@@ -100,7 +101,8 @@ def tts_text(text, model, emotion='neutral', *, expressions_enabled=True):
 def validate_markup(value, text):
     if not isinstance(value,str) or len(value)>1000:raise ValueError('Qwen 语音标签内容无效或过长')
     if not value:return ''
-    clean=TAG.sub('',value)
-    if '[' in clean or ']' in clean or clean!=text:raise ValueError('Qwen 语音表现去除标签后必须与台词逐字一致，且只能使用支持的英文标签')
+    clean=SFX_TAG.sub('',TAG.sub('',value))
+    plain_ref=SFX_TAG.sub('',text)
+    if '[' in clean or ']' in clean or clean!=plain_ref:raise ValueError('Qwen 语音表现去除标签后必须与台词逐字一致，且只能使用支持的英文标签或 [sfx:标签]')
     if len(speech_tags(value))>16:raise ValueError('单句 Qwen 语音标签过多')
     return value

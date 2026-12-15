@@ -70,17 +70,156 @@ def send_json(sock: socket.socket, lock: threading.Lock, obj: dict) -> None:
 
 
 class WsBridge:
-    def __init__(self) -> None:
+    PAIR_CODE_TTL = 600
+
+    def __init__(self, studio=None) -> None:
         self._lock = threading.Lock()
+        self._studio = studio
         self._devices: dict[str, dict] = {}
         self._consoles: dict[str, set[tuple[socket.socket, threading.Lock]]] = {}
+        self._pair_codes: dict[str, dict] = {}
+        self._mem_bindings: dict[str, dict] = {}
+        if self._studio is not None:
+            with self._studio.connect() as c:
+                c.execute(
+                    """CREATE TABLE IF NOT EXISTS debug_device_bindings(
+                        sn TEXT PRIMARY KEY,
+                        staff_id TEXT NOT NULL,
+                        doll_id TEXT NOT NULL DEFAULT '',
+                        bound_at REAL NOT NULL
+                    )"""
+                )
 
-    def list_devices(self) -> list[dict]:
+    def _prune_codes_locked(self) -> None:
+        now = time.time()
+        expired = [k for k, v in self._pair_codes.items() if v["expires_at"] <= now]
+        for k in expired:
+            del self._pair_codes[k]
+
+    def issue_pair_code(self, sn: str, doll_id: str = "") -> dict:
+        doll = (doll_id or "").strip()
+        now = time.time()
         with self._lock:
-            return [
-                {"sn": d["sn"], "doll_id": d["doll_id"], "connected_at": d["connected_at"]}
-                for d in self._devices.values()
-            ]
+            self._prune_codes_locked()
+            for k in [k for k, v in self._pair_codes.items() if v["sn"] == sn]:
+                del self._pair_codes[k]
+            live = self._devices.get(sn)
+            if not doll and live:
+                doll = live.get("doll_id", "")
+            code = ""
+            for _ in range(32):
+                cand = f"{secrets.randbelow(10000):04d}"
+                if cand not in self._pair_codes:
+                    code = cand
+                    break
+            if not code:
+                raise ValueError("配对码生成繁忙，请重试")
+            self._pair_codes[code] = {"sn": sn, "doll_id": doll, "expires_at": now + self.PAIR_CODE_TTL}
+        if doll:
+            self.update_doll(sn, doll)
+        return {"code": code, "sn": sn, "doll_id": doll, "expires_in": self.PAIR_CODE_TTL}
+
+    def bind_with_code(self, staff_id: str, code: str) -> dict:
+        clean = (code or "").strip()
+        if not (len(clean) == 4 and clean.isdigit()):
+            raise ValueError("请输入 4 位数字配对码")
+        with self._lock:
+            self._prune_codes_locked()
+            entry = self._pair_codes.pop(clean, None)
+            if not entry:
+                raise ValueError("配对码无效或已过期，请在 App 重新开启调试获取")
+            sn = entry["sn"]
+            live = self._devices.get(sn)
+            doll = (live.get("doll_id") if live else "") or entry.get("doll_id", "")
+            online = bool(live)
+        now = time.time()
+        if self._studio is not None:
+            with self._studio.connect() as c:
+                c.execute(
+                    """INSERT INTO debug_device_bindings(sn, staff_id, doll_id, bound_at)
+                       VALUES(?,?,?,?)
+                       ON CONFLICT(sn) DO UPDATE SET staff_id=excluded.staff_id, doll_id=CASE WHEN excluded.doll_id!='' THEN excluded.doll_id ELSE debug_device_bindings.doll_id END, bound_at=excluded.bound_at""",
+                    (sn, staff_id, doll, now),
+                )
+        else:
+            with self._lock:
+                self._mem_bindings[sn] = {"sn": sn, "staff_id": staff_id, "doll_id": doll, "bound_at": now}
+        return {"sn": sn, "doll_id": doll, "online": online}
+
+    def unbind_device(self, staff_id: str, sn: str) -> bool:
+        if self._studio is not None:
+            with self._studio.connect() as c:
+                cur = c.execute("DELETE FROM debug_device_bindings WHERE sn=? AND staff_id=?", (sn, staff_id))
+                return cur.rowcount > 0
+        with self._lock:
+            b = self._mem_bindings.get(sn)
+            if b and b["staff_id"] == staff_id:
+                del self._mem_bindings[sn]
+                return True
+            return False
+
+    def is_bound(self, staff_id: str, sn: str) -> bool:
+        if self._studio is not None:
+            with self._studio.connect() as c:
+                r = c.execute("SELECT 1 FROM debug_device_bindings WHERE sn=? AND staff_id=?", (sn, staff_id)).fetchone()
+                return r is not None
+        with self._lock:
+            b = self._mem_bindings.get(sn)
+            return bool(b and b["staff_id"] == staff_id)
+
+    def update_doll(self, sn: str, doll_id: str) -> bool:
+        doll = (doll_id or "").strip()
+        if not doll:
+            return False
+        changed = False
+        with self._lock:
+            dev = self._devices.get(sn)
+            if dev and dev.get("doll_id") != doll:
+                dev["doll_id"] = doll
+                changed = True
+            for v in self._pair_codes.values():
+                if v["sn"] == sn:
+                    v["doll_id"] = doll
+        if self._studio is not None:
+            with self._studio.connect() as c:
+                old = c.execute("SELECT doll_id FROM debug_device_bindings WHERE sn=?", (sn,)).fetchone()
+                if old and old["doll_id"] != doll:
+                    changed = True
+                    c.execute("UPDATE debug_device_bindings SET doll_id=? WHERE sn=?", (doll, sn))
+        else:
+            with self._lock:
+                b = self._mem_bindings.get(sn)
+                if b and b["doll_id"] != doll:
+                    b["doll_id"] = doll
+                    changed = True
+        if changed:
+            self._broadcast_consoles(sn, {"event": "doll_changed", "sn": sn, "doll_id": doll})
+        return changed
+
+    def list_devices(self, staff_id: str | None = None) -> list[dict]:
+        if staff_id is None:
+            with self._lock:
+                return [
+                    {"sn": d["sn"], "doll_id": d["doll_id"], "online": True, "connected_at": d["connected_at"]}
+                    for d in self._devices.values()
+                ]
+        if self._studio is not None:
+            with self._studio.connect() as c:
+                rows = [dict(r) for r in c.execute("SELECT sn, doll_id, bound_at FROM debug_device_bindings WHERE staff_id=? ORDER BY bound_at DESC", (staff_id,))]
+        else:
+            with self._lock:
+                rows = [dict(v) for v in self._mem_bindings.values() if v["staff_id"] == staff_id]
+        with self._lock:
+            out = []
+            for r in rows:
+                live = self._devices.get(r["sn"])
+                out.append({
+                    "sn": r["sn"],
+                    "doll_id": (live["doll_id"] if live and live.get("doll_id") else r["doll_id"]),
+                    "online": bool(live),
+                    "bound_at": r["bound_at"],
+                })
+            return out
 
     def _broadcast_consoles(self, sn: str, msg: dict) -> None:
         with self._lock:
@@ -103,6 +242,8 @@ class WsBridge:
                 old["sock"].close()
             except OSError:
                 pass
+        if doll_id:
+            self.update_doll(sn, doll_id)
         self._broadcast_consoles(sn, {"event": "device_online", "sn": sn, "doll_id": doll_id})
         try:
             while True:
@@ -121,7 +262,10 @@ class WsBridge:
                     except (UnicodeDecodeError, ValueError):
                         continue
                     if isinstance(data, dict):
-                        self._broadcast_consoles(sn, data)
+                        if data.get("event") == "doll_changed" and data.get("doll_id"):
+                            self.update_doll(sn, str(data["doll_id"]))
+                        else:
+                            self._broadcast_consoles(sn, data)
         except (EOFError, OSError, ValueError):
             pass
         finally:
@@ -204,6 +348,7 @@ def parse_motion_frames(raw: bytes) -> list[dict]:
         out.append({
             "loop": f[0],
             "joints": [f[7], f[8], f[9], f[10]],
+            "s4": f[11],
             "speed": sp,
             "delay": dl,
             "audio_code": int.from_bytes(f[57:59], "little"),
@@ -225,6 +370,7 @@ def pack_motion_frames(frames: list[dict], stand: tuple[int, ...] = (70, 70, 40,
         row[0] = loop
         for idx in range(4):
             row[7 + idx] = max(0, min(255, int(j[idx])))
+        row[11] = max(0, min(255, int(fr.get("s4", 0))))
         row[55] = sp
         row[56] = dl
         row[57:59] = b"\xfc\xfc"

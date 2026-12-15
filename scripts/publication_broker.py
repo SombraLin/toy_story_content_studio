@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Local-only privileged commit of validated, immutable studio device assets."""
+import fcntl
 import datetime,time,hashlib,importlib.util,json,os,pwd,shutil,socketserver,sqlite3,sys,tempfile,uuid
 from pathlib import Path
 PEER=Path('/opt/aliyun_realtime_dual');DATA=Path('/var/lib/toy_story_content_studio')
@@ -84,7 +85,12 @@ def commit(job_id,peer=PEER,data=DATA):
    return {'version':binding['version'],'script_id':sid,'reused':True,'trigger':f"{studio['source']} 原声完整结束后续演",'published_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
  spec=importlib.util.spec_from_file_location('release_bundle',peer/'scripts/release_bundle.py');helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper);helper.verify(peer)
  target=root/f'v{version}'
- if target.exists():raise ValueError('发布版本已被占用，请重新点击')
+ if target.exists():
+  if (target/'manifest.json').read_bytes()!=raw:raise ValueError('发布版本已被占用，请重新点击')
+  read_pack(root,version)
+  return {'version':version,'script_id':sid,'content_id':identity(manifest,script)[2],
+          'reused':True,'enabled':any((e['version'],e['script_id'])==(version,sid) for e in registry['entries'].values()),
+          'publication_target':'content_platform'}
  backup=peer/'backups'/('studio-publish-'+job_id);backup.mkdir(mode=0o700,parents=True)
  for p in (root/'device-bindings.json',peer/'release-manifest.json',registry_path):
   if p.exists():shutil.copyfile(p,backup/p.name)
@@ -96,8 +102,11 @@ def commit(job_id,peer=PEER,data=DATA):
    for p in stage.rglob('*'):
     if p.is_dir():p.chmod(0o755)
    stage.chmod(0o755);stage.rename(target);created=True
-  registry,bindings,pool_result=update_pool(root,version,sid,True,published_at=time.time())
-  atomic(root/'device-bindings.json',(json.dumps(bindings,indent=2)+'\n').encode())
+  # Studio publication enters the platform library. Only an explicit
+  # set_enabled operation may expose it to users or replace legacy bindings.
+  stamp=time.time();registry.setdefault('publication_times',{})[f'{version}:{sid}']=stamp
+  pool_result={'version':version,'script_id':sid,'content_id':identity(manifest,script)[2],
+               'enabled':False,'published_at':stamp,'publication_target':'content_platform'}
   atomic(registry_path,(json.dumps(registry,indent=2)+'\n').encode())
   managed=helper.managed(peer);digest=helper.digest(managed);release=json.loads((peer/'release-manifest.json').read_text());release.update(files=managed,content_sha256=digest,release_id='realtime-19780-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+digest[:12]);atomic(peer/'release-manifest.json',(json.dumps(release,indent=2)+'\n').encode());helper.verify(peer)
   result={**pool_result,'version':version,'script_id':sid,'release_id':release['release_id'],'reused':False,'trigger':f"{studio['source']} 原声完整结束后续演",'published_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'lines':len(script['lines'])}
@@ -169,11 +178,11 @@ def republish_content(version,sid,peer=PEER,data=DATA):
    (stage/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
    for p in stage.rglob('*'):p.chmod(0o755 if p.is_dir() else 0o644)
    stage.chmod(0o755);stage.rename(target);created=True
-  # Replace only the selected source edition. Old files and completion tickets
-  # remain valid; the new edition has a distinct identity for heard filtering.
-  pool,_,_=update_pool(root,version,sid,False)
-  pool,bindings,result=update_pool(root,new_version,sid,True,published_at=time.time(),pool_override=pool)
-  atomic(paths[0],(json.dumps(pool,indent=2)+'\n').encode());atomic(paths[1],(json.dumps(bindings,indent=2)+'\n').encode())
+  pool=json.loads(saved[paths[0]])
+  stamp=time.time();pool.setdefault('publication_times',{})[f'{new_version}:{sid}']=stamp
+  result={'version':new_version,'script_id':sid,'content_id':identity(manifest,script)[2],
+          'enabled':False,'published_at':stamp,'publication_target':'content_platform'}
+  atomic(paths[0],(json.dumps(pool,indent=2)+'\n').encode())
   managed=helper.managed(peer);digest=helper.digest(managed);release=json.loads(saved[paths[2]])
   release.update(files=managed,content_sha256=digest,release_id='realtime-19780-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+digest[:12])
   atomic(paths[2],(json.dumps(release,indent=2)+'\n').encode());helper.verify(peer)
@@ -186,18 +195,48 @@ def republish_content(version,sid,peer=PEER,data=DATA):
    else:atomic(p,raw)
   raise
 
+def rename_release(version,sid,title,peer=PEER):
+ title=str(title or '').strip()
+ if not 1<=len(title)<=100:raise ValueError('标题须为 1～100 个字符')
+ if type(version)!=int or not 50002<=version<=65535 or type(sid)!=int or not 1<=sid<=32:raise ValueError('无效内容标识')
+ root=peer/'assets/peer-greetings';mpath=root/f'v{version}/manifest.json';rpath=peer/'release-manifest.json'
+ if not mpath.is_file():raise ValueError('内容不存在')
+ saved={p:p.read_bytes() if p.exists() else None for p in (mpath,rpath)}
+ helper=None
+ if saved[rpath] is not None:
+  spec=importlib.util.spec_from_file_location('rename_bundle',peer/'scripts/release_bundle.py');helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper);helper.verify(peer)
+ try:
+  manifest=json.loads(saved[mpath])
+  script=next((s for s in manifest.get('scripts',[]) if s.get('id')==f'wb_greeting_{sid:02d}'),None)
+  if not script:raise ValueError('内容不存在')
+  script['title']=title
+  atomic(mpath,(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode())
+  if helper is not None:
+   managed=helper.managed(peer);digest=helper.digest(managed);release=json.loads(saved[rpath])
+   release.update(files=managed,content_sha256=digest,release_id='realtime-19780-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+digest[:12])
+   atomic(rpath,(json.dumps(release,indent=2)+'\n').encode());helper.verify(peer)
+  return {'channel':'peer','version':version,'script_id':sid,'content_id':identity(manifest,script)[2],'title':title}
+ except Exception:
+  for p,raw in saved.items():
+   if raw is None:p.unlink(missing_ok=True)
+   else:atomic(p,raw)
+  raise
+
 class Handler(socketserver.StreamRequestHandler):
  def handle(self):
   try:
    self.connection.settimeout(90);request=json.loads(self.rfile.readline(4096))
-   if request['operation']=='status':
-    result=version_status(reserve=request.get('reserve') is True)
-   elif request['operation']=='library':result=inventory(PEER/'assets/peer-greetings')
-   elif request['operation']=='set_enabled':result=set_enabled(request['version'],request['script_id'],request['enabled'])
-   elif request['operation']=='republish':result=set_enabled(request['version'],request['script_id'],True,republish=True)
-   elif request['operation']=='delete':result=set_enabled(request['version'],request['script_id'],False,delete=True)
-   elif request['operation']=='publish':result=commit(request['job_id'])
-   else:raise ValueError('无效发布操作')
+   with (PEER/'.content-release.lock').open('a') as guard:
+    fcntl.flock(guard,fcntl.LOCK_EX)
+    if request['operation']=='status':
+     result=version_status(reserve=request.get('reserve') is True)
+    elif request['operation']=='library':result=inventory(PEER/'assets/peer-greetings')
+    elif request['operation']=='set_enabled':result=set_enabled(request['version'],request['script_id'],request['enabled'])
+    elif request['operation']=='republish':result=set_enabled(request['version'],request['script_id'],True,republish=True)
+    elif request['operation']=='delete':result=set_enabled(request['version'],request['script_id'],False,delete=True)
+    elif request['operation']=='rename':result=rename_release(request['version'],request['script_id'],request['title'])
+    elif request['operation']=='publish':result=commit(request['job_id'])
+    else:raise ValueError('无效发布操作')
   except Exception as e:result={'error':str(e)[:220]}
   self.wfile.write(json.dumps(result,ensure_ascii=False).encode()+b'\n')
 if __name__=='__main__':

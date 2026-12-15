@@ -1,7 +1,8 @@
 """Derived immutable role tracks. No inference, publication or device commands."""
 import hashlib,json,re,subprocess,tempfile,threading
 from pathlib import Path
-ROLES=('woody','buzz','jessie','rex','alien','lotso')
+from .dolls import SUPPORTED_ROLES
+ROLES=SUPPORTED_ROLES
 RATE=16000
 class RoleTracks:
  def __init__(self,directory):self.directory=Path(directory);self.lock=threading.Lock()
@@ -9,7 +10,7 @@ class RoleTracks:
   root=Path(root);raw=(root/f'v{version}/manifest.json').read_bytes();manifest=json.loads(raw)
   script=next(s for s in manifest['scripts'] if s['id']==f'wb_greeting_{sid:02d}')
   if manifest.get('kind')!='custom_content' or script.get('performance_mode')!='pair' or script.get('timing_mode')!='sync_groups_v1':raise ValueError('Continuous role tracks require a custom sync pair')
-  key=hashlib.sha256(b'mp3-role-track-v3\0'+str(sid).encode()+b'\0'+raw).hexdigest();target=self.directory/key
+  key=hashlib.sha256(b'mp3-role-track-v5\0'+str(sid).encode()+b'\0'+raw).hexdigest();target=self.directory/key
   with self.lock:
    if (target/'index.json').is_file():return target,json.loads((target/'index.json').read_text())
    decoded=[];groups={};roles=set();previous=0

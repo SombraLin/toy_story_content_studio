@@ -84,3 +84,50 @@ class FreeContentTests(unittest.TestCase):
   folder_out,meta=self.free.material(item)
   self.assertGreater(meta['duration_ms'],12000)
   self.assertEqual(milliseconds(frames((folder_out/'motion.sh').read_bytes())),meta['duration_ms'])
+
+ def test_custom_pair_free_contents_visibility_and_listing(self):
+  from studio.free_content import is_visible_to_sns
+  self.assertTrue(is_visible_to_sns('',{'OTHER'}))
+  self.assertTrue(is_visible_to_sns('["TESTSN1"]',None))
+  self.assertTrue(is_visible_to_sns('["TESTSN1"]',{'testsn1'}))
+  self.assertFalse(is_visible_to_sns('["TESTSN1"]',{'OTHER'}))
+  root=self.peer/'assets/peer-greetings';root.mkdir(parents=True,exist_ok=True);(root/'latest.json').write_text(json.dumps({'entries':{}}))
+  with self.studio.connect() as c:
+   c.execute("CREATE TABLE IF NOT EXISTS custom_pair_free_contents(content_id TEXT PRIMARY KEY,work_id TEXT,main_doll_id TEXT,partner_doll_id TEXT,title TEXT,duration_ms INTEGER,enabled INTEGER,folder TEXT,meta TEXT,created REAL,published_at REAL,visible_sns TEXT NOT NULL DEFAULT '')")
+   c.execute("INSERT INTO custom_pair_free_contents VALUES('pd_beta','w1','MINI-WOODY','MINI-BUZZ','西部生活',84900,1,'/tmp/p1','{}',1.0,2.0,'[\"TESTSN1\"]')")
+   c.execute("INSERT INTO custom_pair_free_contents VALUES('pd_pub','w2','MINI-WOODY','MINI-BUZZ','公开双人舞',60000,1,'/tmp/p2','{}',1.0,1.0,'')")
+  with patch.object(self.app.accounts,'bound_sns',return_value={'TESTSN1','BUZZSN2'},create=True):
+   res=self.free.listing('MINI-BUZZ',device_sn='BUZZSN2',headers={'apptoken':'owner'},partner_doll_id='MINI-WOODY')
+   self.assertEqual([p['content_id'] for p in res['pair_contents']],['pd_beta','pd_pub'])
+  with patch.object(self.app.accounts,'bound_sns',return_value={'OTHERSN'},create=True):
+   res=self.free.listing('MINI-WOODY',device_sn='OTHERSN',headers={'apptoken':'other'},partner_doll_id='MINI-BUZZ')
+   self.assertEqual([p['content_id'] for p in res['pair_contents']],['pd_pub'])
+
+ def test_role_content_playlist_add_list_playback_and_remove(self):
+  from studio.release_library import peer_api;peer_api()
+  self.publish_role()
+  cid='rc_50010_1'
+  with self.studio.connect() as c:
+   custom_cid='ab_'+'1'*32
+   c.execute("INSERT INTO custom_free_contents VALUES(?,?,?,?,?,?,?,?,?,?,?)",(custom_cid,'w_custom','MINI-WOODY','自定义角色内容',5000,1,'/tmp/unused','{}',1.0,2.0,''))
+  member={'sn':'TESTSN1','doll_id':'MINI-WOODY'}
+  for target_id in (cid,custom_cid):
+   res=self.app.change_playlist('owner',{'apptoken':'owner'},{'device':member,'content_id':target_id,'action':'add'})
+   self.assertTrue(res['ok'])
+  listed=self.app.playlist('owner',{'apptoken':'owner'},member)['contents']
+  self.assertEqual([x['content_id'] for x in listed],[cid,custom_cid])
+  self.assertEqual(listed[0]['device'],member)
+  from server import Server
+  server=Server(('127.0.0.1',0),self.studio,'long-test-access-code');server.app_content=self.app;server.free_content=self.free
+  worker=threading.Thread(target=server.serve_forever,daemon=True);worker.start();base='http://127.0.0.1:'+str(server.server_port);self.free.public_base=base
+  try:
+   req=Request(base+f'/api/v1/user-creations/{cid}/playback',data=json.dumps({'device':member}).encode(),headers={'apptoken':'owner','Content-Type':'application/json'})
+   with urlopen(req,timeout=15) as r:
+    body=json.loads(r.read())
+    self.assertEqual(body['content_id'],cid)
+    self.assertEqual(len(body['participants']),1)
+    self.assertEqual(body['participants'][0]['sn'],'TESTSN1')
+  finally:server.shutdown();server.server_close();worker.join(2)
+  self.app.change_playlist('owner',{'apptoken':'owner'},{'device':member,'content_id':cid,'action':'remove'})
+  listed_after=self.app.playlist('owner',{'apptoken':'owner'},member)['contents']
+  self.assertEqual([x['content_id'] for x in listed_after],[custom_cid])

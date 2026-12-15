@@ -162,6 +162,37 @@ class WoodySpeechMotionTests(unittest.TestCase):
                     "timingSource": "original_decoded_audio",
                 }
             ],
+            "dialogueTimeline": {
+                "schemaVersion": "audiobook-dialogue-timeline-1.0",
+                "kind": "chapter_dialogue_timeline",
+                "clock": "chapter_audio_position_ms",
+                "chapter": {"title": "胡迪测试章", "durationMs": 6165},
+                "audio": {
+                    "file": "chapter/chapter.mp3",
+                    "format": "mp3",
+                    "bytes": len(raw),
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                },
+                "status": "ready",
+                "pending": [],
+                "omitted": [],
+                "cues": [
+                    {
+                        "cueId": "u1/l1",
+                        "unitId": "u1",
+                        "lineId": "l1",
+                        "character": "胡迪",
+                        "roleType": "character",
+                        "text": "大家都听见了吗？",
+                        "startMs": 200,
+                        "endMs": 6000,
+                        "durationMs": 5800,
+                        "needsReview": False,
+                        "clipped": False,
+                        "timingSource": "original_decoded_audio",
+                    }
+                ],
+            },
         }
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -171,9 +202,9 @@ class WoodySpeechMotionTests(unittest.TestCase):
                 z.writestr("chapter/chapter.mp3", raw)
             imported = import_package(pkg, tmp_path / "out", action_library=library)
             built = json.loads((imported / "performance.json").read_text())
-            self.assertEqual(built["motion"]["mode"], "woody_speech_v1")
+            self.assertEqual(built["motion"]["mode"], "multi_role_speech_dance_listener_v1")
             self.assertEqual(len(built["motion"]["actions"]), 1)
-            self.assertEqual(built["motion"]["actions"][0]["diagnostics"]["engine"], "woody_speech_v1")
+            self.assertEqual(built["motion"]["actions"][0]["diagnostics"]["algorithm"], "co_speech_gesture_v4")
             track_bin, track_diag = chapter_actions(built, imported, bytes(load_woody_catalog().stand_joints))
             self.assertGreater(len(track_bin), 0)
             self.assertEqual(track_diag["duration_ms"], 6200)

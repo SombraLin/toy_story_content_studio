@@ -6,7 +6,7 @@
  <title>自定义动作风格 · 玩具剧场</title>
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="custom-styles.css?v=20261201-2">
- <script src="studio-shell.js?v=20261202-1" defer></script><script src="custom-styles.js?v=20261201-2" defer></script>
+ <script src="studio-shell.js?v=20261202-1" defer></script><script src="staff-login.js?v=20261202-accounts" defer></script><script src="custom-styles.js?v=20261201-2" defer></script>
 <link rel="stylesheet" href="studio-shell.css?v=20261202-1"></head>
 <body>
 <header data-studio-shell><button id="logout" class="text-button" type="button" hidden>退出登录</button></header>
@@ -21,8 +21,8 @@
  </div>
 
  <section id="login" class="panel cs-login">
-  <form id="loginForm">
-   <label>平台访问码<input id="code" type="password" autocomplete="current-password" required minlength="16"></label>
+  <form method="post" id="loginForm">
+   <label>员工账号<input id="staffUsername" type="text" autocomplete="username" required maxlength="40" placeholder="请输入员工账号"></label><label>密码<input id="code" type="password" autocomplete="current-password" required></label>
    <div class="release-actions"><button class="button primary" type="submit">进入工作台</button></div>
   </form>
  </section>

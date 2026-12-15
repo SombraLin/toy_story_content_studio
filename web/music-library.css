@@ -90,6 +90,203 @@
  flex-wrap: wrap;
 }
 
+.ml-tabs {
+ display: flex;
+ gap: 8px;
+ border-bottom: 1px solid var(--line, #e2e8f0);
+ padding-bottom: 8px;
+}
+
+.sfx-nl-row {
+ display: flex;
+ gap: 8px;
+ align-items: center;
+ margin-top: 6px;
+}
+
+.sfx-nl-row input {
+ flex: 1;
+}
+
+.sfx-draft-box {
+ display: grid;
+ gap: 10px;
+ padding: 14px;
+ border-radius: 10px;
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+}
+
+.sfx-tag-pill {
+ display: inline-block;
+ font-family: monospace;
+ font-size: 0.85rem;
+ padding: 2px 8px;
+ border-radius: 6px;
+ background: #eef2ff;
+ color: #3730a3;
+ border: 1px solid #c7d2fe;
+}
+
+.sfx-pending-pill {
+ display: inline-block;
+ font-size: 0.8rem;
+ font-weight: 600;
+ padding: 2px 8px;
+ border-radius: 6px;
+ background: #fef3c7;
+ color: #92400e;
+ border: 1px solid #fcd34d;
+}
+
+.sfx-preset-box {
+ display: grid;
+ gap: 10px;
+ padding: 12px 14px;
+ border-radius: 10px;
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+}
+
+.sfx-preset-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ flex-wrap: wrap;
+}
+
+.sfx-preset-bar {
+ display: flex;
+ gap: 8px;
+ align-items: center;
+ flex-wrap: wrap;
+}
+
+.sfx-preset-select {
+ flex: 1;
+ min-width: 240px;
+}
+
+.sfx-preset-panel {
+ display: grid;
+ gap: 10px;
+ padding-top: 8px;
+ border-top: 1px dashed #cbd5e1;
+}
+
+.sfx-preset-panel[hidden],
+.sfx-preset-picked[hidden],
+.sfx-draft-box[hidden] {
+ display: none !important;
+}
+
+.sfx-preset-filter-row {
+ display: flex;
+ gap: 12px;
+ align-items: center;
+ flex-wrap: wrap;
+}
+
+.sfx-preset-filter-row .search {
+ flex: 1;
+ min-width: 220px;
+}
+
+.sfx-preset-check {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ font-size: 0.88rem;
+ cursor: pointer;
+ user-select: none;
+ white-space: nowrap;
+}
+
+.sfx-preset-list {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+ gap: 8px;
+ max-height: 300px;
+ overflow-y: auto;
+ padding: 2px;
+}
+
+.sfx-preset-item {
+ display: grid;
+ gap: 4px;
+ text-align: left;
+ padding: 9px 11px;
+ border-radius: 8px;
+ border: 1px solid #e2e8f0;
+ background: #fff;
+ cursor: pointer;
+ transition: border-color 0.15s, background-color 0.15s;
+}
+
+.sfx-preset-item:hover {
+ border-color: #6366f1;
+ background: #eef2ff;
+}
+
+.sfx-preset-item.is-active {
+ border-color: #4f46e5;
+ background: #eef2ff;
+ box-shadow: 0 0 0 1px #4f46e5;
+}
+
+.sfx-preset-item-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+}
+
+.sfx-preset-item-title {
+ font-weight: 600;
+ font-size: 0.92rem;
+ color: #0f172a;
+}
+
+.sfx-preset-done {
+ font-size: 0.75rem;
+ font-weight: 600;
+ padding: 1px 6px;
+ border-radius: 999px;
+ background: #dcfce7;
+ color: #166534;
+ white-space: nowrap;
+}
+
+.sfx-preset-item-sub {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ flex-wrap: wrap;
+ font-size: 0.8rem;
+ color: #475569;
+}
+
+.sfx-preset-item-use {
+ font-size: 0.8rem;
+ color: #64748b;
+ line-height: 1.35;
+}
+
+.sfx-preset-picked {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ flex-wrap: wrap;
+ padding: 8px 10px;
+ border-radius: 8px;
+ background: #eef2ff;
+ border: 1px solid #c7d2fe;
+ font-size: 0.88rem;
+ color: #1e1b4b;
+}
+
 .ml-danger {
  color: #b91c1c;
  border-color: #fecaca;
@@ -97,4 +294,81 @@
 
 .ml-danger:hover {
  background: #fef2f2;
+}
+
+.ml-doll-picker {
+ display: grid;
+ gap: 8px;
+}
+
+.ml-doll-picker-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ font-size: 0.9rem;
+ font-weight: 500;
+}
+
+.ml-doll-quick {
+ display: flex;
+ gap: 10px;
+}
+
+.ml-doll-list {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+}
+
+.ml-doll-chip {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 5px 10px;
+ border: 1px solid #d4d4d8;
+ border-radius: 999px;
+ background: #fff;
+ font-size: 0.86rem;
+ cursor: pointer;
+ user-select: none;
+}
+
+.ml-doll-chip input {
+ margin: 0;
+}
+
+.ml-filter-select {
+ padding: 8px 12px;
+ border: 1px solid #d4d4d8;
+ border-radius: 8px;
+ background: #fff;
+ font-size: 0.92rem;
+}
+
+.ml-card-dolls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 6px;
+}
+
+.ml-doll-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 2px 8px;
+ border-radius: 999px;
+ background: #f4f4f5;
+ font-size: 0.78rem;
+ color: #3f3f46;
+}
+
+.ml-doll-editor {
+ display: grid;
+ gap: 10px;
+ padding: 10px 12px;
+ border-radius: 8px;
+ background: #fafafa;
+ border: 1px solid #e4e4e7;
 }

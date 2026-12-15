@@ -5,8 +5,8 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>音乐库管理 · 玩具剧场</title>
  <link rel="stylesheet" href="style.css">
- <link rel="stylesheet" href="music-library.css?v=20261130-1">
- <script src="studio-shell.js?v=20261202-1" defer></script><script src="music-library.js?v=20261130-1" defer></script>
+ <link rel="stylesheet" href="music-library.css?v=20261214-preset1">
+ <script src="studio-shell.js?v=20261202-1" defer></script><script src="staff-login.js?v=20261202-accounts" defer></script><script src="music-library.js?v=20261211-sfx" defer></script><script src="sfx-library.js?v=20261214-bgm1" defer></script><script src="bgm-library.js?v=20261214-bgm1" defer></script>
 <link rel="stylesheet" href="studio-shell.css?v=20261202-1"></head>
 <body>
 <header data-studio-shell><button id="logout" class="text-button" type="button" hidden>退出登录</button></header>
@@ -21,14 +21,20 @@
  </div>
 
  <section id="login" class="panel ml-login">
-  <form id="loginForm">
-   <label>平台访问码<input id="code" type="password" autocomplete="current-password" required minlength="16"></label>
+  <form method="post" id="loginForm">
+   <label>员工账号<input id="staffUsername" type="text" autocomplete="username" required maxlength="40" placeholder="请输入员工账号"></label><label>密码<input id="code" type="password" autocomplete="current-password" required></label>
    <div class="release-actions"><button class="button primary" type="submit">进入音乐库</button></div>
   </form>
  </section>
 
  <section id="workspace" hidden>
-  <div class="panel ml-upload-panel">
+  <div class="tabs ml-tabs" role="tablist">
+   <button id="tabMusic" type="button" class="active" role="tab" aria-selected="true">公共音乐库</button>
+   <button id="tabSfx" type="button" role="tab" aria-selected="false">音效库（火山 1.5）</button>
+   <button id="tabBgm" type="button" role="tab" aria-selected="false">对白背景乐（BGM）</button>
+  </div>
+  <div id="musicPane">
+   <div class="panel ml-upload-panel">
    <h2>添加音乐</h2>
    <div class="ml-upload-grid">
     <label>选择音频文件（可多选）
@@ -37,6 +43,16 @@
     <label>音乐名称（单文件时可自定义，留空默认取文件名）
      <input id="title" type="text" maxlength="100" placeholder="例如：欢乐牛仔舞曲">
     </label>
+   </div>
+   <div class="ml-doll-picker">
+    <div class="ml-doll-picker-head">
+     <span>适配玩偶（默认全选，至少选 1 个）</span>
+     <span class="ml-doll-quick">
+      <button id="selectAllDolls" class="text-button" type="button">全选</button>
+      <button id="clearAllDolls" class="text-button" type="button">清空</button>
+     </span>
+    </div>
+    <div id="uploadDolls" class="ml-doll-list"></div>
    </div>
    <div class="release-actions">
     <button id="upload" class="button primary" type="button">上传到音乐库</button>
@@ -47,10 +63,159 @@
 
   <div class="ml-toolbar">
    <input id="search" class="search" type="search" placeholder="搜索音乐名称…">
+   <select id="dollFilter" class="ml-filter-select" aria-label="按适配玩偶筛选">
+    <option value="">全部玩偶</option>
+   </select>
   </div>
 
-  <div id="tracks" class="ml-tracks"></div>
+   <div id="tracks" class="ml-tracks"></div>
+  </div>
+
+  <div id="sfxPane" hidden>
+   <div class="panel ml-upload-panel">
+    <h2>AI 生成音效（火山 Seed-Audio 1.5）</h2>
+    <div class="sfx-preset-box">
+     <div class="sfx-preset-head">
+      <strong>从预设 Prompt 库选择</strong>
+      <span id="sfxPresetStats" class="micro">正在加载预设库…</span>
+     </div>
+     <div class="sfx-preset-bar">
+      <select id="sfxPresetCategory" class="ml-filter-select" aria-label="按预设分类筛选">
+       <option value="">全部分类</option>
+      </select>
+      <select id="sfxPresetSelect" class="ml-filter-select sfx-preset-select" aria-label="选择预设音效 Prompt">
+       <option value="">— 选择预设音效（自动填入标准 Prompt、名称与标签）—</option>
+      </select>
+      <button id="sfxPresetToggleBtn" class="button secondary" type="button" aria-expanded="false">展开列表 ▾</button>
+     </div>
+     <div id="sfxPresetPanel" class="sfx-preset-panel" hidden>
+      <div class="sfx-preset-filter-row">
+       <input id="sfxPresetSearch" class="search" type="search" placeholder="搜索预设名称、标签或适用场景（如：欢呼、口哨、小狗、生日）…">
+       <label class="sfx-preset-check"><input id="sfxPresetOnlyNew" type="checkbox">仅显示未入库</label>
+      </div>
+      <div id="sfxPresetList" class="sfx-preset-list" role="listbox" aria-label="预设音效列表"></div>
+     </div>
+     <div id="sfxPresetPicked" class="sfx-preset-picked" hidden></div>
+    </div>
+    <label>自然语言描述（也可自定义输入，由大模型自动转为火山 1.5 标准音效 Prompt）
+     <div class="sfx-nl-row">
+      <input id="sfxNaturalInput" type="text" maxlength="1000" placeholder="例如：3秒经典冷笑话鼓点 Ba-Dum-Tss，不要人声，先军鼓再嗵鼓最后碎音镲">
+      <button id="sfxLlmPromptBtn" class="button secondary" type="button">✦ LLM 生成标准 Prompt</button>
+     </div>
+    </label>
+    <label>火山 1.5 音效 Prompt（可直接粘贴或修改上方生成的结果）
+     <textarea id="sfxPromptInput" rows="7" maxlength="4000" placeholder="Audio Duration: 3s。&#10;【限制】...&#10;【BGM】...&#10;【全局环境】...&#10;【0s-3s SFX】...&#10;【收尾】..."></textarea>
+    </label>
+    <div class="release-actions">
+     <button id="sfxGenerateBtn" class="button primary" type="button">调用火山 1.5 生成音效</button>
+     <button id="sfxUploadBtn" class="button secondary" type="button">手动上传音效文件</button>
+     <input id="sfxUploadFile" type="file" accept=".mp3,.wav,.m4a,.ogg,audio/*" hidden>
+    </div>
+
+    <div id="sfxDraftBox" class="sfx-draft-box" hidden>
+     <div class="ml-card-head">
+      <strong>试听与音轨裁剪</strong>
+      <span id="sfxDraftDuration" class="micro"></span>
+     </div>
+     <audio id="sfxDraftAudio" controls preload="auto"></audio>
+     <div class="ml-upload-grid">
+      <label>音效名称
+       <input id="sfxTitleInput" type="text" maxlength="60" placeholder="例如：经典冷笑话鼓点">
+      </label>
+      <label>绑定标签（对白中用 @ / / 呼出插入 [sfx:标签]）
+       <input id="sfxTagInput" type="text" maxlength="40" placeholder="例如：ba_dum_tss">
+      </label>
+     </div>
+     <div class="ml-doll-picker">
+      <div class="ml-doll-picker-head">
+       <span>适配玩偶（默认全选，至少选 1 个）</span>
+       <span class="ml-doll-quick">
+        <button id="sfxSelectAllDolls" class="text-button" type="button">全选</button>
+        <button id="sfxClearAllDolls" class="text-button" type="button">清空</button>
+       </span>
+      </div>
+      <div id="sfxSaveDolls" class="ml-doll-list"></div>
+     </div>
+     <div class="release-actions">
+      <button id="sfxTrimDraftBtn" class="button secondary" type="button">裁剪音轨</button>
+      <button id="sfxSaveBtn" class="button primary" type="button">保存并绑定标签到音效库</button>
+     </div>
+    </div>
+   </div>
+
+   <div class="ml-toolbar">
+    <input id="sfxSearch" class="search" type="search" placeholder="搜索音效名称或标签…">
+    <select id="sfxDollFilter" class="ml-filter-select" aria-label="按适配玩偶筛选">
+     <option value="">全部玩偶</option>
+    </select>
+    <button id="sfxRefreshBtn" class="button secondary" type="button">刷新音效库</button>
+   </div>
+   <div id="sfxList" class="ml-tracks"></div>
+  </div>
+
+  <div id="bgmPane" hidden>
+   <div class="panel ml-upload-panel">
+    <h2>对白循环背景乐管理（BGM · 火山 1.5 生成 / 上传）</h2>
+    <p class="micro">供 APP 端自定义创作由 LLM 自动匹配并循环播放的背景垫乐（混音时在人声与音效响起期间自动压低音量）。</p>
+    <label>自然语言描述（可由大模型转为 30 秒循环纯器乐 Prompt）
+     <div class="sfx-nl-row">
+      <input id="bgmNaturalInput" type="text" maxlength="1000" placeholder="例如：30秒轻快俏皮的室内脱口秀木吉他与拨弦贝斯循环背景乐，无任何歌词人声">
+      <button id="bgmLlmPromptBtn" class="button secondary" type="button">✦ LLM 生成 30s Prompt</button>
+     </div>
+    </label>
+    <label>火山 1.5 背景乐 Prompt（可直接编辑）
+     <textarea id="bgmPromptInput" rows="6" maxlength="4000" placeholder="Audio Duration: 30s。&#10;【限制】...&#10;【BGM】...&#10;【全局环境】...&#10;【0s-10s】...&#10;【收尾】..."></textarea>
+    </label>
+    <div class="release-actions">
+     <button id="bgmGenerateBtn" class="button primary" type="button">调用火山 1.5 生成 30s 背景乐</button>
+     <button id="bgmUploadBtn" class="button secondary" type="button">手动上传背景乐</button>
+     <input id="bgmUploadFile" type="file" accept=".mp3,.wav,.m4a,.ogg,audio/*" hidden>
+    </div>
+
+    <div id="bgmDraftBox" class="sfx-draft-box" hidden>
+     <div class="ml-card-head">
+      <strong>试听并入库</strong>
+      <span id="bgmDraftDuration" class="micro"></span>
+     </div>
+     <audio id="bgmDraftAudio" controls preload="auto"></audio>
+     <div class="ml-upload-grid">
+      <label>背景乐名称（供 LLM 选择与展示，如：轻快喜剧）
+       <input id="bgmNameInput" type="text" maxlength="30" placeholder="例如：轻快喜剧">
+      </label>
+      <label>适用场景描述（供 LLM 精准匹配对白情绪）
+       <input id="bgmMoodInput" type="text" maxlength="120" placeholder="例如：适合脱口秀、搞笑斗嘴、情景喜剧">
+      </label>
+     </div>
+     <div class="release-actions">
+      <button id="bgmSaveBtn" class="button primary" type="button">保存到对白背景乐库</button>
+     </div>
+    </div>
+   </div>
+
+   <div class="ml-toolbar">
+    <input id="bgmSearch" class="search" type="search" placeholder="搜索背景乐名称或适用场景…">
+    <button id="bgmRefreshBtn" class="button secondary" type="button">刷新背景乐库</button>
+   </div>
+   <div id="bgmList" class="ml-tracks"></div>
+  </div>
  </section>
+
+ <dialog id="sfxTrimDialog" class="ab-trim-dialog" aria-labelledby="sfxTrimTitle">
+  <div class="settings-header"><h2 id="sfxTrimTitle">音效音轨裁剪</h2><button id="sfxTrimClose" class="text-button" type="button">关闭</button></div>
+  <div class="settings-body">
+   <p id="sfxTrimStatus" class="micro" role="status">正在加载波形…</p>
+   <div id="sfxTrimScroll" class="ce-scroll"><canvas id="sfxTrimCanvas" height="140" aria-label="音效波形"></canvas></div>
+   <audio id="sfxTrimAudio" controls preload="auto"></audio>
+   <div class="ce-grid">
+    <label>起点（秒）<input id="sfxTrimStart" type="number" min="0" step="0.05" value="0"></label>
+    <label>终点（秒）<input id="sfxTrimEnd" type="number" min="0.15" step="0.05" value="1"></label>
+    <label>增益（dB）<input id="sfxTrimGain" type="number" min="-24" max="18" step="0.5" value="0"></label>
+    <label>淡入（秒）<input id="sfxTrimFadeIn" type="number" min="0" max="5" step="0.05" value="0"></label>
+    <label>淡出（秒）<input id="sfxTrimFadeOut" type="number" min="0" max="5" step="0.05" value="0"></label>
+   </div>
+  </div>
+  <div class="settings-footer"><button id="sfxTrimCancel" class="button secondary" type="button">取消</button><button id="sfxTrimApply" class="button primary" type="button">确认并应用裁剪</button></div>
+ </dialog>
 
  <p id="message" class="publication-status" role="status"></p>
 </main>

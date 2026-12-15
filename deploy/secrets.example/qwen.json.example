@@ -1,0 +1,6 @@
+{
+  "api_key": "sk-REPLACE_ME",
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "workspace_id": "llm-REPLACE_ME",
+  "ws_url": "wss://llm-REPLACE_ME.cn-beijing.maas.aliyuncs.com/api-ws/v1/inference"
+}

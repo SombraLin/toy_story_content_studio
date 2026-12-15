@@ -1,0 +1,6 @@
+{
+  "api_key": "REPLACE_ME",
+  "endpoint": "https://openspeech.bytedance.com/api/v3/tts/unidirectional",
+  "default_model": "seed-tts-2.0",
+  "request_timeout": 90
+}

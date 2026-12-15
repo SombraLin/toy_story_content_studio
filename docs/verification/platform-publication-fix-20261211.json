@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-11",
+  "issue": "Action library release manifest drift blocked publication; web creation must publish to platform before separate user enablement",
+  "deployment": {
+    "backup": "/opt/aliyun_realtime_dual/backups/studio-platform-publication-7d2dad49e2a94fbab0cb02dcf5c5a5d8",
+    "studio_release": "studio-3dadfd50cfe6c0a6",
+    "peer_release": "realtime-19780-20261211T043221Z-a3a91e2fdae1",
+    "reconciled_files": 1498,
+    "validated_assets": 1494,
+    "validated_actions": 456,
+    "changed_peer_code": [
+      "scripts/import_authored_actions.py",
+      "scripts/action_library_release.py"
+    ],
+    "changed_studio_files": [
+      "scripts/publication_broker.py",
+      "studio/custom.py",
+      "studio/publication.py",
+      "studio/content_releases.py",
+      "web/custom.js",
+      "web/app.js",
+      "web/index.html"
+    ]
+  },
+  "verification": {
+    "release_manifest_valid": true,
+    "studio_service": "active",
+    "publisher_service": "active",
+    "health_ok": true,
+    "public_web_files_match_local": [
+      "index.html",
+      "custom.js",
+      "app.js"
+    ],
+    "studio_tests_passed": 17,
+    "action_library_tests_passed": 10,
+    "javascript_syntax_valid": true
+  },
+  "retried": [
+    {
+      "work_id": "0092e358-1544-4b9e-8fb8-5f062e00b447",
+      "version": 50195,
+      "script_id": 1,
+      "content_id": "cp-2ba600cbeefc3d08b3027c3d33c2f6f6",
+      "enabled": false,
+      "publication_target": "content_platform"
+    },
+    {
+      "work_id": "d96b6ba9-e12d-4caa-b918-7da98401af0a",
+      "version": 50336,
+      "script_id": 1,
+      "content_id": "cp-53bfee0bc7278ffbf16ec0ca3513d5ee",
+      "enabled": false,
+      "publication_target": "content_platform"
+    }
+  ],
+  "existing_recommendation_entries_unchanged": true,
+  "existing_bindings_unchanged": true,
+  "active_peer_editions": 136,
+  "library_errors": [],
+  "new_contents_visible_to_users": false
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>内容动作轨道 · 玩具剧场</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio-shell.css"><link rel="stylesheet" href="content-motion.css?v=20261210-1">
+<script src="studio-shell.js?v=20261210-track-editor-v1" defer></script><script src="staff-login.js" defer></script><script src="content-motion.js?v=20261210-1" defer></script></head>
+<body><header data-studio-shell></header><main class="cm-main">
+<a href="index.html#releases">← 返回内容发布中心</a>
+<section id="cmLogin" hidden><h2>员工登录</h2><form id="sdLoginForm"><label>账号<input id="staffUsername" autocomplete="username" required></label><label>密码<input id="sdCode" type="password" autocomplete="current-password" required></label><button class="button primary">登录</button></form></section>
+<h1 id="cmTitle">内容动作轨道</h1><p id="cmInfo" class="micro"></p><p id="cmStatus" role="status" aria-live="polite">正在加载…</p>
+<section id="cmWorkspace" hidden>
+<div class="ce-toolbar"><button id="cmPlay" class="button primary">试听</button><button id="cmPause" class="button secondary">暂停</button><button id="cmStop" class="button secondary">回到开头</button><span id="cmClock">0.00s</span><label>缩放<select id="cmZoom"><option value="40">40 px/s</option><option value="80" selected>80 px/s</option><option value="160">160 px/s</option><option value="320">320 px/s</option></select></label><button id="cmSave" class="button primary">保存轨道草稿</button><button id="cmPublish" class="button primary">发布编辑版本</button></div>
+<p class="micro">点击动作块选择角色和帧，右侧修改立即更新。两条轨道共享音频时间线，各自保留撤销 / 重做。保存草稿后可关闭页面继续编辑；发布会生成新内容版本并下架同作品旧版本。</p>
+<audio id="cmAudio" preload="metadata"></audio>
+<div class="cm-layout"><section class="cm-timeline"><div id="cmScroll" class="cm-scroll"><div id="cmContent"><canvas id="cmCanvas" height="540" aria-label="音频、动作帧和舵机曲线时间线"></canvas></div></div><label>播放位置<input id="cmSeek" type="range" min="0" max="1" step="0.05" value="0"></label><div id="cmLegend" class="micro">s0 蓝色 · s1 红色 · s2 紫色 · s3 绿色 · 💡 胸灯开启</div></section>
+<aside class="cm-panel"><h2>当前动作帧</h2><label>角色轨道<select id="cmTrack"></select></label><label>帧号<input id="cmFrame" type="number" min="1" step="1"></label><p id="cmFrameInfo" class="micro"></p><div id="cmJoints"></div><label id="cmLampWrap" hidden><input id="cmLamp" type="checkbox">EVE 胸灯 (s4)</label><label>运动步数（每步 50ms）<input id="cmSpeed" type="number" min="1" max="199" step="1"></label><label>保持时长（每步 100ms）<input id="cmDelay" type="number" min="0" max="255" step="1"></label><p class="micro">调整时长会补偿相邻帧，保持双人动作和音频总长一致。</p><div class="ce-toolbar"><button id="cmUndo" class="button secondary">撤销</button><button id="cmRedo" class="button secondary">重做</button><button id="cmDownload" class="button secondary">下载当前角色 .sh</button></div></aside></div>
+</section></main></body></html>

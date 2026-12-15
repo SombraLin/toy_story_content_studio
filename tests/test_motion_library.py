@@ -128,7 +128,7 @@ class MotionLibraryTests(unittest.TestCase):
         with patch('studio.human_choreo_motion.analyze_beats',return_value=self.analysis):
             for role in ('woody','buzz','jessie','rex','alien','lotso'):
                 raw,d=generate_doll_motion(self.audio,12000,role=role,motion_type='music',intensity='intense',motion_style=style('human_choreo_rhythm'))
-                self.assertEqual(d['engine'],'human_choreo_v1')
+                self.assertEqual(d['engine'],'human_choreo_v2')
                 self.assertEqual(d['doll_id'],f'MINI-{role.upper()}')
                 self.assertEqual(len(raw)%59,0)
                 frames=[raw[i:i+59] for i in range(0,len(raw),59)]

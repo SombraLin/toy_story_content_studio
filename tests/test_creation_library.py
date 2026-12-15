@@ -62,6 +62,20 @@ class CreationLibraryTests(unittest.TestCase):
   playback=self.app.creation_playback('owner',{},id,{k:body[k] for k in ('device','partner')})
   self.assertEqual([m['doll_id'] for m in playback['participants']],['MINI-BUZZ','MINI-WOODY'])
   self.assertNotEqual(playback['participants'][0]['action_url'],playback['participants'][1]['action_url'])
+  from studio.creation_audio import decode
+  main_tok=playback['participants'][0]['audio_url'].split('/')[-2]
+  partner_tok=playback['participants'][1]['audio_url'].split('/')[-2]
+  main_audio,_=self.app.creation_asset(main_tok,'audio.mp3')
+  partner_audio,_=self.app.creation_asset(partner_tok,'audio.mp3')
+  self.assertTrue(any(b!=0 for b in decode(main_audio)))
+  self.assertFalse(any(b!=0 for b in decode(partner_audio)))
+  detail=self.app.detail(id,'owner')
+  self.assertIn(detail['style_id'],('dual_dance','dual_hiphop_battle','dual_lyrical_sway','dual_kids_playful','dual_rock_anthem'))
+  for idx,alg in enumerate(('dual_dance','dual_hiphop_battle','dual_lyrical_sway','dual_kids_playful','dual_rock_anthem')):
+   sid=self.ready({**body,'style':alg},key=f'dual-style-{idx}')
+   sd=self.app.detail(sid,'owner')
+   self.assertEqual(sd['style_id'],alg)
+   self.assertGreater(sd['duration_ms'],500)
   with self.assertRaises(Problem):self.app.creation_playback('owner',{},id,{'device':body['device'],'partner':None})
  def test_http_binary_upload_playlist_and_audio_ranges(self):
   from server import Server
@@ -87,13 +101,14 @@ class CreationLibraryTests(unittest.TestCase):
    styles=json.loads(raw)['styles'];self.assertEqual(styles[0]['id'],'auto');self.assertTrue(styles[0]['is_default']);self.assertTrue(any(s['id']=='human_choreo_rhythm' and s['label']=='流行欢快' for s in styles));self.assertTrue(any(s['id']=='lyrical_sway' and s['label']=='抒情慢歌' for s in styles))
    self.assertTrue(all(s['description']=='' and '（' not in s['label'] and '(' not in s['label'] for s in styles))
    _,raw=call('/api/v1/user-creations/music/styles?doll_id=MINI-BUZZ&mode=dual',headers=account)
-   self.assertEqual([s['id'] for s in json.loads(raw)['styles']],['auto','legacy'])
+   self.assertEqual([s['id'] for s in json.loads(raw)['styles']],['auto','dual_dance','dual_hiphop_battle','dual_lyrical_sway','dual_kids_playful','dual_rock_anthem'])
    from studio.motion_library import recommend_music_style
    self.assertEqual(recommend_music_style(None,120000,'woody','solo',{'silence':False,'confidence':0.6,'tempo_prominence':0.6,'percussiveness':0.6,'bpm':96.7,'active':[1.0]*100,'energy':[0.6]*100}),'dynamic_tempo_rhythm')
    self.assertEqual(recommend_music_style(None,120000,'woody','solo',{'silence':False,'confidence':0.6,'tempo_prominence':0.5,'percussiveness':0.5,'bpm':110.0,'active':[0.0]*50+[1.0]*50,'energy':[0.1]*30+[0.8]*30+[0.4]*40}),'buzz_arrangement_d3')
    self.assertEqual(recommend_music_style(None,120000,'woody','solo',{'silence':False,'confidence':0.35,'tempo_prominence':0.4,'percussiveness':0.5,'bpm':90.0,'active':[0.4]*100,'energy':[0.4]*100}),'human_choreo_rhythm')
    self.assertEqual(recommend_music_style(None,120000,'woody','solo',{'silence':False,'confidence':0.536,'tempo_prominence':0.121,'percussiveness':0.2,'bpm':176.47,'active':[0.96]*100,'energy':[0.5]*100}),'lyrical_sway')
-   self.assertEqual(recommend_music_style(None,120000,'woody','pair',{'silence':False,'confidence':0.8,'tempo_prominence':0.7,'percussiveness':0.7,'bpm':120.0,'active':[1.0]*100,'energy':[0.8]*100}),'legacy')
+   self.assertEqual(recommend_music_style(None,120000,'woody','pair',{'silence':False,'confidence':0.8,'tempo_prominence':0.7,'percussiveness':0.7,'bpm':120.0,'active':[1.0]*100,'energy':[0.8]*100}),'dual_dance')
+   self.assertEqual(recommend_music_style(None,120000,'woody','pair',{'silence':False,'confidence':0.536,'tempo_prominence':0.121,'percussiveness':0.2,'bpm':176.47,'active':[0.96]*100,'energy':[0.5]*100}),'dual_lyrical_sway')
    styled_query=urlencode({'device_sn':'TESTSN1','doll_id':'MINI-BUZZ','title':'风格测试','style':'human_choreo_rhythm'})
    with patch.object(self.app,'generate_music'):
     status,raw=call('/api/v1/user-creations/music?'+styled_query,self.raw,{**headers,'Idempotency-Key':'http-music-styled'})

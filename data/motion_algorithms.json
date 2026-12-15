@@ -3,7 +3,7 @@
   "algorithms": [
     {
       "id": "rock_anthem",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "活力摇滚",
       "roles": [
         "woody",
@@ -11,7 +11,19 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 1,
@@ -25,7 +37,7 @@
     },
     {
       "id": "audiobook_listener",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "有声读物",
       "roles": [
         "woody",
@@ -33,7 +45,19 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 4,
@@ -47,7 +71,7 @@
     },
     {
       "id": "kids_playful",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "儿歌童趣",
       "roles": [
         "woody",
@@ -55,7 +79,19 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 1,
@@ -69,7 +105,7 @@
     },
     {
       "id": "jazz_chill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "爵士轻摇",
       "roles": [
         "woody",
@@ -77,7 +113,19 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 2,
@@ -91,7 +139,7 @@
     },
     {
       "id": "hiphop_groove",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "嘻哈说唱",
       "roles": [
         "woody",
@@ -99,7 +147,19 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 1,
@@ -113,7 +173,7 @@
     },
     {
       "id": "lyrical_sway",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "抒情慢歌",
       "roles": [
         "woody",
@@ -121,7 +181,19 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 2,
@@ -143,10 +215,23 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 1,
+      "group_editor": true,
       "tags": [
         "自动变速",
         "变化点卡拍",
@@ -156,7 +241,7 @@
     },
     {
       "id": "human_choreo_rhythm",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "流行欢快",
       "roles": [
         "woody",
@@ -164,7 +249,19 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 1,
@@ -185,7 +282,19 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 1,
@@ -199,8 +308,25 @@
       "arrangement_editor": true
     },
     {
-      "id": "custom_choreo",
+      "id": "eve_impact_contrast",
       "version": "1.0.0",
+      "name": "冲击反差",
+      "roles": [
+        "eve"
+      ],
+      "type": "music",
+      "beat_divisor": 1,
+      "tags": [
+        "强反差",
+        "慢速大开合",
+        "冲击爆闪",
+        "胸灯联动"
+      ],
+      "description": "MINI-EVE 专属强反差编舞：安静段以大幅度慢速舒展滑翔并熄灭胸灯，冲击音瞬间以极快速度爆发并点亮/爆闪 s4 胸灯。"
+    },
+    {
+      "id": "custom_choreo",
+      "version": "1.1.0",
       "name": "自定义组合",
       "roles": [
         "woody",
@@ -208,7 +334,19 @@
         "jessie",
         "rex",
         "alien",
-        "lotso"
+        "lotso",
+        "eve",
+        "walle",
+        "shin_a1",
+        "shin_a2",
+        "shin_a3",
+        "shin_a4",
+        "maruko_wlgz",
+        "maruko_wpjl",
+        "maruko_wqgj",
+        "maruko_wqbh",
+        "minion_james",
+        "minion_henry"
       ],
       "type": "music",
       "beat_divisor": 1,

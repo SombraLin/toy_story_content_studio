@@ -41,6 +41,8 @@ class DollMotionTests(unittest.TestCase):
                         total_ms = sum(f[55] * 50 + f[56] * 100 for f in frames)
                         self.assertEqual(total_ms, 4000, (role, mtype, intensity))
                         self.assertEqual(diag["doll_id"], f"MINI-{role.upper()}")
+                        if mtype == "dialogue":
+                            self.assertEqual(diag["engine"], f"{role}_speech_v1")
                         max_disp = max(
                             sum(abs(f[7 + k] - cat.stand_joints[k]) for k in range(4))
                             for f in frames
@@ -102,7 +104,7 @@ class DollMotionTests(unittest.TestCase):
                     intensity="natural",
                     seed_material=f"dance:{role}",
                 )
-                self.assertEqual(mdi["engine"], f"{role}_dance_v1")
+                self.assertEqual(mdi["engine"], f"{role}_dance_v2")
                 mframes = [mb[i : i + 59] for i in range(0, len(mb), 59)]
                 self.assertEqual(tuple(mframes[-1][7:11]), stands[role])
                 for i in range(1, len(mframes) - 1):

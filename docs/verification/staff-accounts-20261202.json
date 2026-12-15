@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-02",
+  "baseline_release": "studio-58197f7d773d32ee",
+  "permissions": {
+    "staff": [
+      "upload",
+      "edit",
+      "generate",
+      "publish",
+      "own_audit"
+    ],
+    "admin": [
+      "staff_permissions",
+      "manage_accounts",
+      "all_audit"
+    ]
+  },
+  "tests": {
+    "targeted": {
+      "command": "python3 -m unittest tests.test_studio tests.test_music_library tests.test_audiobooks tests.test_user_creation tests.test_staff -q",
+      "passed": 48
+    },
+    "staff_security_and_audit": {
+      "passed": 15
+    },
+    "full_suite": {
+      "run": 343,
+      "passed": 340,
+      "failures": 1,
+      "errors": 2,
+      "baseline_reproduced": true,
+      "pre_existing_failures": [
+        {
+          "test": "tests.test_arrangement_publication.ArrangementPublicationTests.test_generic_manual_plan_publish_edit_regenerate_and_keep_source",
+          "reason": "CLI requests a disabled legacy algorithm"
+        },
+        {
+          "test": "tests.test_buzz_abc_publication.BuzzABCReleaseTests.test_preflight_publication_regeneration_and_idempotency",
+          "reason": "CLI requests a disabled legacy algorithm"
+        },
+        {
+          "test": "tests.test_creation_library.CreationLibraryTests.test_http_binary_upload_playlist_and_audio_ranges",
+          "reason": "Existing assertion requires all descriptions empty; custom style intentionally has a description"
+        }
+      ]
+    },
+    "browser": {
+      "engine": "system Chrome via playwright-core",
+      "passed": [
+        "bootstrap administrator",
+        "create employee",
+        "employee login",
+        "forced password change",
+        "admin permission isolation",
+        "real audio upload",
+        "rename evidence",
+        "failed publish evidence",
+        "employee audit isolation",
+        "desktop and 390px mobile layout",
+        "menu icon and backdrop behavior",
+        "no page JavaScript errors"
+      ]
+    }
+  },
+  "migration": {
+    "bootstrap": "Original studio access code verifies first administrator creation only",
+    "old_shared_code_login": false,
+    "historical_actor_backfill": false,
+    "data_file": "$STUDIO_DATA_DIR/staff.sqlite3",
+    "backup": "/opt/toy_story_content_studio/backups/pre-staff-20261202T095656Z"
+  },
+  "transport": "HTTP as requested by owner"
+}

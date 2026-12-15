@@ -156,6 +156,8 @@ class CustomTests(BatchTests):
    w=self.custom.save(None,0,solo)
    self.custom.start(w['id'],1,None,None);w=self.wait_custom(w['id'])
    self.assertEqual(w['status'],'ready',w);self.assertEqual(w.get('publish_channel'),'app_free',w)
+   self.assertGreater(w['motions'][0]['diagnostics']['duration_ms'],64000)
+   self.assertEqual(w['motions'][0]['diagnostics']['analysis_scope'],'whole_track')
    if prefix:self.assertTrue(w['motions'][0]['source_action'].startswith(prefix),w)
    self.custom.start(w['id'],1,None,None,True);w=self.wait_custom(w['id'])
    self.assertEqual(w['status'],'published',w)
@@ -167,6 +169,24 @@ class CustomTests(BatchTests):
    folder,meta=fc.material(items[0])
    self.assertTrue((folder/'audio.mp3').is_file() and (folder/'motion.sh').is_file())
    self.assertEqual(len((folder/'motion.sh').read_bytes()),meta['action']['bytes'])
+
+ def test_short_solo_lines_share_gesture_cooldown(self):
+  import subprocess
+  self.connect_broker()
+  with tempfile.TemporaryDirectory() as tmp:
+   audio=Path(tmp)/'voice.mp3'
+   expr='if(lt(mod(t,4),3.3),(0.45+0.4*max(0,sin(2*PI*3.4*t)))*sin(2*PI*320*t),0)'
+   subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',f"aevalsrc='{expr}':s=16000:d=3.3",str(audio)],check=True)
+   asset=self.custom.upload(audio.read_bytes())
+  line={'speaker_id':'buzz','audio_source':'upload','audio_asset_id':asset['fingerprint'],'text':'放心吧，我们一定可以！','emotion':'neutral'}
+  w=self.custom.save(None,0,{'performance_mode':'solo','main_role':'buzz','lines':[dict(line),dict(line)]})
+  self.custom.start(w['id'],1,None,None);w=self.wait_custom(w['id'])
+  self.assertEqual(w['status'],'ready',w)
+  manifests=list((self.data/'publication-jobs'/w['job_id']/'pack').glob('v*/manifest.json'))
+  lines=json.loads(manifests[0].read_text())['scripts'][0]['lines']
+  self.assertEqual(lines[0]['action_diagnostics']['signature_motifs'],['affirm_nod'])
+  self.assertEqual(lines[1]['action_diagnostics']['signature_motifs'],[])
+  self.assertGreater(lines[1]['action_diagnostics']['suppressed_repeat'],0)
 
  def test_waveform_and_audio_edit_with_auto_prepare_for_any_doll(self):
   import subprocess
@@ -183,7 +203,7 @@ class CustomTests(BatchTests):
   edited=self.custom.apply_audio_edit(w['id'],w['revision'],{'start':1.0,'end':9.0,'gainDb':3.0,'fadeIn':0.5,'fadeOut':0.8,'gains':[{'start':2.0,'end':4.0,'db':-3.0}],'motion_style':{'type':'music','intensity':'intense'},'auto_prepare':True})
   w=self.wait_custom(edited['id'])
   self.assertEqual(w['status'],'ready',w)
-  self.assertEqual(w['motions'][0]['source_action'],'jessie_dance_v1:music_intense')
+  self.assertEqual(w['motions'][0]['source_action'],'jessie_dance_v2:music_intense')
   self.assertTrue(7500<=w['motions'][0]['duration_ms']<=8500,w['motions'][0])
   self.custom.start(w['id'],w['revision'],None,None,True);w=self.wait_custom(w['id'])
   self.assertEqual(w['status'],'published',w)
@@ -206,7 +226,7 @@ class CustomTests(BatchTests):
   w=self.custom.save(None,0,data)
   self.custom.start(w['id'],w['revision'],None,None);w=self.wait_custom(w['id'])
   self.assertEqual(w['status'],'ready',w)
-  self.assertEqual(w['motions'][0]['source_action'],'woody_dance_v1:music_intense')
+  self.assertEqual(w['motions'][0]['source_action'],'woody_dance_v2:music_intense')
   self.assertGreater(w['motions'][0]['duration_ms'],64000)
   self.custom.start(w['id'],w['revision'],None,None,True);w=self.wait_custom(w['id'])
   self.assertEqual(w['status'],'published',w)

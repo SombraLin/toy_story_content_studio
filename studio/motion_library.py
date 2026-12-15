@@ -27,7 +27,7 @@ def normalize_style(value, role, mode='solo'):
         raise Problem('所选动作风格不支持当前角色或内容类型，请切换风格或角色')
     version = value.get('algorithm_version', definition['version'])
     # Saved 1.0 drafts remain editable; regeneration upgrades to the corrected clock.
-    if algorithm == 'dynamic_tempo_rhythm' and version == '1.0.0':
+    if version == '1.0.0' and definition['version'] == '1.1.0':
         version = definition['version']
     if version != definition['version']:
         raise Problem('动作策略版本不可用，请刷新后重新选择')

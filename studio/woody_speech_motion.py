@@ -105,27 +105,141 @@ class _Anchor:
 def load_speech_catalog(role: str = "woody") -> WoodyCatalog:
     norm = (role or "woody").strip().lower()
     path = SPEECH_POSE_FILES.get(norm)
-    if path is None:
-        raise ValueError(f"Unsupported speech motion role: {role}")
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    poses: dict[str, PoseDef] = {}
-    for item in payload["poses"]:
-        raw_j = [int(v) for v in item["joints"][:JOINT_COUNT]]
-        raw_j.extend([0] * (JOINT_COUNT - len(raw_j)))
-        poses[item["id"]] = PoseDef(
-            pose_id=item["id"],
-            joints=tuple(raw_j),
-            family=item["family"],
-            direction=item["direction"],
-            level=item["level"],
-            intensity=float(item["intensity"]),
-            roles=tuple(item.get("roles", ())),
+    if path is not None:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        poses: dict[str, PoseDef] = {}
+        for item in payload["poses"]:
+            raw_j = [int(v) for v in item["joints"][:JOINT_COUNT]]
+            raw_j.extend([0] * (JOINT_COUNT - len(raw_j)))
+            poses[item["id"]] = PoseDef(
+                pose_id=item["id"],
+                joints=tuple(raw_j),
+                family=item["family"],
+                direction=item["direction"],
+                level=item["level"],
+                intensity=float(item["intensity"]),
+                roles=tuple(item.get("roles", ())),
+            )
+        joint_cols = list(zip(*(p.joints for p in poses.values())))
+        limits = tuple((min(col), max(col)) for col in joint_cols)
+        return WoodyCatalog(
+            stand_pose_id=payload["stand_pose_id"],
+            max_joint_velocities=tuple(float(v) for v in payload["max_joint_velocities"]),
+            poses=poses,
+            limits=limits,
         )
-    joint_cols = list(zip(*(p.joints for p in poses.values())))
-    limits = tuple((min(col), max(col)) for col in joint_cols)
+    from .dolls import SUPPORTED_ROLES
+    if norm in SUPPORTED_ROLES:
+        return _build_derived_speech_catalog(norm)
+    raise ValueError(f"Unsupported speech motion role: {role}")
+
+
+def _build_derived_speech_catalog(role: str) -> WoodyCatalog:
+    """Build a hardware-safe semantic speech catalog for lotso/rex/alien from action-library."""
+    from .doll_motion import load_doll_catalog
+
+    dcat = load_doll_catalog(role)
+    stand = dcat.stand_joints
+    pool_all = (stand,) + dcat.poses_low + dcat.poses_mid + dcat.poses_high
+    limits = tuple((min(p[j] for p in pool_all), max(p[j] for p in pool_all)) for j in range(JOINT_COUNT))
+
+    def clamp_pose(j4: tuple[int, int, int, int]) -> tuple[int, ...]:
+        out = list(stand)
+        for k in range(4):
+            lo, hi = limits[k]
+            out[k] = max(lo, min(hi, int(round(j4[k]))))
+        return tuple(out)
+
+    poses: dict[str, PoseDef] = {
+        "stand": PoseDef("stand", stand, "stand", "center", "mid", 0.0, ("stand",)),
+    }
+
+    if role == "lotso":
+        # Calibrated Lotso channels: [s0=brow(10..70), s1=eye(100..180,180=open), s2=R_arm(55..180), s3=L_arm(20..180)]
+        specs = (
+            ("engage_up", (55, 180, 125, 120), "open", "center", "high", 0.55, ("accent_up",)),
+            ("listen_tilt_l", (38, 180, 175, 138), "head", "left", "low", 0.30, ("accent_down",)),
+            ("listen_tilt_r", (38, 180, 138, 175), "head", "right", "low", 0.30, ("accent_down",)),
+            ("settle_left", (30, 180, 178, 152), "head", "left", "low", 0.22, ("accent_down",)),
+            ("settle_right", (30, 180, 152, 178), "head", "right", "low", 0.22, ("accent_down",)),
+            ("sad_turn_l", (12, 145, 178, 165), "sad", "left", "low", 0.25, ("accent_down",)),
+            ("sad_low_r", (12, 150, 165, 178), "sad", "right", "low", 0.28, ("accent_down",)),
+            ("sad_soft", (18, 155, 155, 155), "sad", "center", "low", 0.32, ("accent_down",)),
+            ("head_nod_mild", (46, 180, 160, 160), "head", "center", "mid", 0.35, ("accent_up",)),
+            ("head_soft_blink", (52, 145, 150, 150), "head", "center", "low", 0.40, ("accent_down",)),
+            ("open_mild", (55, 180, 115, 110), "open", "center", "mid", 0.55, ("accent_up",)),
+            ("open_mild_nod", (48, 180, 130, 125), "open", "center", "low", 0.48, ("accent_down",)),
+            ("open_warm", (64, 180, 95, 90), "open", "center", "high", 0.68, ("accent_up",)),
+            ("open_strong", (70, 180, 62, 40), "open_high", "center", "high", 0.90, ("accent_up",)),
+            ("open_high_mid", (62, 180, 88, 72), "open_high", "center", "low", 0.72, ("accent_down",)),
+            ("point_left_mild", (48, 180, 172, 95), "point_left", "left", "mid", 0.55, ("accent_up",)),
+            ("point_left_low", (35, 180, 175, 125), "point_left", "left", "low", 0.42, ("accent_down",)),
+            ("point_left_high", (65, 180, 170, 35), "point_left", "left", "high", 0.85, ("accent_up",)),
+            ("point_right_mild", (48, 180, 98, 172), "point_right", "right", "mid", 0.55, ("accent_up",)),
+            ("point_right_low", (35, 180, 128, 175), "point_right", "right", "low", 0.42, ("accent_down",)),
+            ("point_right_high", (65, 180, 60, 170), "point_right", "right", "high", 0.85, ("accent_up",)),
+            ("scan_left_up", (58, 180, 145, 72), "scan", "left", "high", 0.65, ("accent_up",)),
+            ("scan_right_up", (58, 180, 78, 145), "scan", "right", "high", 0.65, ("accent_up",)),
+            ("scan_center_low", (42, 180, 132, 132), "scan", "center", "low", 0.45, ("accent_down",)),
+            ("debate_l", (22, 180, 155, 42), "debate", "left", "high", 0.82, ("accent_up",)),
+            ("debate_r", (22, 180, 62, 155), "debate", "right", "high", 0.82, ("accent_up",)),
+            ("debate_low", (15, 180, 128, 125), "debate", "center", "low", 0.60, ("accent_down",)),
+        )
+        for pid, j4, fam, direc, lvl, inten, roles in specs:
+            poses[pid] = PoseDef(pid, clamp_pose(j4), fam, direc, lvl, inten, roles)
+    else:
+        # Rex & Alien: directly reuse verified factory poses from action-library (100% hardware-safe)
+        lows = list(dcat.poses_low) or [stand]
+        mids = list(dcat.poses_mid) or lows
+        highs = list(dcat.poses_high) or mids
+
+        def pick(pool: list[tuple[int, ...]], idx: int) -> tuple[int, ...]:
+            return pool[idx % len(pool)]
+
+        # Partition mid/high poses into left-biased vs right-biased by joint asymmetry so alternation is natural
+        def split_lr(pool: list[tuple[int, ...]]) -> tuple[list[tuple[int, ...]], list[tuple[int, ...]]]:
+            ordered = sorted(pool, key=lambda p: (p[0] - stand[0]) - (p[3] - stand[3]))
+            half = max(1, len(ordered) // 2)
+            return ordered[:half], ordered[half:] or ordered
+
+        mid_l, mid_r = split_lr(mids)
+        high_l, high_r = split_lr(highs)
+        low_l, low_r = split_lr(lows)
+
+        specs_raw = (
+            ("engage_up", pick(mids, 0), "open", "center", "high", 0.55, ("accent_up",)),
+            ("listen_tilt_l", pick(low_l, 0), "head", "left", "low", 0.30, ("accent_down",)),
+            ("listen_tilt_r", pick(low_r, 0), "head", "right", "low", 0.30, ("accent_down",)),
+            ("settle_left", pick(low_l, 1), "head", "left", "low", 0.24, ("accent_down",)),
+            ("settle_right", pick(low_r, 1), "head", "right", "low", 0.24, ("accent_down",)),
+            ("sad_turn_l", pick(low_l, 0), "sad", "left", "low", 0.26, ("accent_down",)),
+            ("sad_low_r", pick(low_r, 0), "sad", "right", "low", 0.28, ("accent_down",)),
+            ("sad_soft", pick(lows, 2), "sad", "center", "low", 0.32, ("accent_down",)),
+            ("head_nod_mild", pick(lows, 3), "head", "center", "mid", 0.38, ("accent_up",)),
+            ("open_mild", pick(mids, 1), "open", "center", "mid", 0.55, ("accent_up",)),
+            ("open_mild_nod", pick(lows, 4), "open", "center", "low", 0.45, ("accent_down",)),
+            ("open_warm", pick(mids, 2), "open", "center", "high", 0.65, ("accent_up",)),
+            ("open_strong", pick(highs, 0), "open_high", "center", "high", 0.88, ("accent_up",)),
+            ("open_high_mid", pick(mids, 3), "open_high", "center", "low", 0.68, ("accent_down",)),
+            ("point_left_mild", pick(mid_l, 0), "point_left", "left", "mid", 0.55, ("accent_up",)),
+            ("point_left_low", pick(low_l, 2), "point_left", "left", "low", 0.40, ("accent_down",)),
+            ("point_left_high", pick(high_l, 0), "point_left", "left", "high", 0.82, ("accent_up",)),
+            ("point_right_mild", pick(mid_r, 0), "point_right", "right", "mid", 0.55, ("accent_up",)),
+            ("point_right_low", pick(low_r, 2), "point_right", "right", "low", 0.40, ("accent_down",)),
+            ("point_right_high", pick(high_r, 0), "point_right", "right", "high", 0.82, ("accent_up",)),
+            ("scan_left_up", pick(mid_l, 1), "scan", "left", "high", 0.62, ("accent_up",)),
+            ("scan_right_up", pick(mid_r, 1), "scan", "right", "high", 0.62, ("accent_up",)),
+            ("scan_center_low", pick(lows, 1), "scan", "center", "low", 0.42, ("accent_down",)),
+            ("debate_l", pick(high_l, 1), "debate", "left", "high", 0.85, ("accent_up",)),
+            ("debate_r", pick(high_r, 1), "debate", "right", "high", 0.85, ("accent_up",)),
+            ("debate_low", pick(mids, 4), "debate", "center", "low", 0.60, ("accent_down",)),
+        )
+        for pid, joints, fam, direc, lvl, inten, roles in specs_raw:
+            poses[pid] = PoseDef(pid, joints, fam, direc, lvl, inten, roles)
+
     return WoodyCatalog(
-        stand_pose_id=payload["stand_pose_id"],
-        max_joint_velocities=tuple(float(v) for v in payload["max_joint_velocities"]),
+        stand_pose_id="stand",
+        max_joint_velocities=dcat.max_joint_velocities,
         poses=poses,
         limits=limits,
     )
@@ -313,15 +427,36 @@ def _min_safe_ticks(before: Sequence[int], after: Sequence[int], catalog: WoodyC
     return req
 
 
-def _text_hints(text: str) -> dict[str, bool]:
+def _text_hints(text: str, tts_markup: str = "") -> dict[str, bool]:
     t = (text or "").strip()
+    m = (tts_markup or "").lower()
+    combined = f"{t} {m}"
     return {
         "has_question": ("？" in t or "?" in t or any(w in t for w in ("吗", "呢", "谁", "哪儿", "怎么"))),
         "has_exclaim": ("！" in t or "!" in t),
         "has_scan": any(w in t for w in ("大家", "你们", "谁", "找", "帽子", "瞧", "看", "哪儿")),
-        "has_sigh": "[sighing]" in t.lower() or "叹" in t,
-        "has_gasp": "[gasp]" in t.lower(),
+        "has_sigh": "[sighing]" in combined or "叹" in t,
+        "has_gasp": "[gasp]" in combined,
+        "has_laugh": "[giggles]" in combined or "[laughing]" in combined or "哈哈" in t or "嘿嘿" in t,
+        "has_throat": "[clears throat]" in combined,
     }
+
+
+def _emotion_family_bias(emotion: str) -> dict[str, float]:
+    emo = (emotion or "neutral").strip().lower()
+    if emo in ("excited", "shouting", "amazed"):
+        return {"open_high": 0.75, "open": 0.45}
+    if emo in ("angry", "deep and loud shouting", "scornful"):
+        return {"debate": 0.85, "point_left": 0.4, "point_right": 0.4}
+    if emo in ("empathetic", "whispers", "asmr"):
+        return {"open": 0.7, "head": 0.5, "open_high": -0.6, "debate": -0.8}
+    if emo in ("mischievously", "curious", "sarcastic", "like dracula"):
+        return {"point_left": 0.5, "point_right": 0.5, "scan": 0.6}
+    if emo in ("sad", "crying", "tired", "bored", "reluctantly", "very slowly"):
+        return {"sad": 0.9, "head": 0.5, "open_high": -1.0, "debate": -1.0}
+    if emo in ("serious",):
+        return {"point_right": 0.45, "head": 0.45, "open": 0.35}
+    return {}
 
 
 def _choose_family(
@@ -331,18 +466,20 @@ def _choose_family(
     balance: int,
     hints: dict[str, bool],
     rng: random.Random,
+    emotion_bias: dict[str, float] | None = None,
 ) -> str:
     cands = list(profile.clause_families)
     if hints["has_scan"] and "scan" not in cands:
         cands.append("scan")
-    if hints["has_exclaim"] and clause.peak_energy >= 0.72 and "open_high" not in cands:
+    if (hints["has_exclaim"] or hints["has_laugh"]) and clause.peak_energy >= 0.70 and "open_high" not in cands:
         cands.append("open_high")
     if hints["has_sigh"] and "sad" not in cands:
         cands.append("sad")
 
+    bias = emotion_bias or {}
     scored: list[tuple[float, str]] = []
     for fam in cands:
-        sc = rng.random() * 0.25
+        sc = rng.random() * 0.25 + bias.get(fam, 0.0)
         if fam == prev_family:
             sc -= 3.0
         if fam == "point_left" and balance > 0:
@@ -351,6 +488,8 @@ def _choose_family(
             sc += 0.9
         if fam == "scan" and hints["has_scan"]:
             sc += 1.2
+        if fam in ("open", "open_high") and hints["has_laugh"]:
+            sc += 0.65
         if fam in ("open_high", "debate") and clause.peak_energy >= 0.75:
             sc += 0.8
         elif fam in ("open_high", "debate") and clause.peak_energy < 0.45:
@@ -409,6 +548,7 @@ def _build_anchors(
     hints: dict[str, bool],
     body_end_tick: int,
     rng: random.Random,
+    emotion_bias: dict[str, float] | None = None,
 ) -> list[_Anchor]:
     events: list[_Anchor] = []
     prev_family: str | None = None
@@ -426,7 +566,7 @@ def _build_anchors(
         if start_tick >= body_end_tick - 2:
             break
 
-        family = _choose_family(profile, clause, prev_family, balance, hints, rng)
+        family = _choose_family(profile, clause, prev_family, balance, hints, rng, emotion_bias)
         if "left" in family:
             balance -= 1
         elif "right" in family:
@@ -435,7 +575,7 @@ def _build_anchors(
         prev_end = clauses[c_idx - 1].end_sec if c_idx > 0 else 0.0
         first_peak = clause.peaks[0].time_sec if clause.peaks else clause.end_sec
         if (c_idx == 0 and start_tick >= 6) or (clause.start_sec - prev_end >= 0.35 and first_peak - clause.start_sec >= 0.30):
-            prep = "engage_up" if (hints["has_gasp"] or profile.name != "calm") else "listen_tilt_l"
+            prep = "engage_up" if (hints["has_gasp"] or hints["has_throat"] or profile.name != "calm") else "listen_tilt_l"
             if prep == p1:
                 prep = "listen_tilt_r"
             prep_tick = max(4, min(body_end_tick - 2, start_tick))
@@ -451,7 +591,7 @@ def _build_anchors(
         sub_family = family
         for p_idx, peak in enumerate(clause.peaks):
             if p_idx > 0 and p_idx % 3 == 0:
-                sub_family = _choose_family(profile, clause, sub_family, balance, hints, rng)
+                sub_family = _choose_family(profile, clause, sub_family, balance, hints, rng, emotion_bias)
                 if "left" in sub_family:
                     balance -= 1
                 elif "right" in sub_family:
@@ -539,174 +679,31 @@ def generate_speech_action(
     start_ms: int = 0,
     emotion: str = "neutral",
     text: str = "",
+    tts_markup: str = "",
     audio_code: int = NO_AUDIO_CODE,
     seed_material: str = "",
+    frame_limit: int = 250,
+    motion_state=None,
+    timeline_start_ms: int | None = None,
 ) -> tuple[bytes, dict]:
-    """Generate a 59-byte expanded speech-aligned motion stream for woody/buzz/jessie."""
-    if type(duration_ms) is not int or duration_ms < 500:
-        raise ValueError("Invalid speech action budget (< 500ms)")
-    norm_role = (role or "woody").strip().lower()
-    norm_int = (intensity or "natural").strip().lower()
-    catalog = load_speech_catalog(norm_role)
-    duration_tick = duration_ms // TICK_MS
-    duration_sec = duration_tick * TICK_SEC
+    """Generate a 59-byte expanded co-speech body-language stream for any of the 6 dolls."""
+    from .speech_gesture import generate_co_speech_motion
 
-    norm_emo = (emotion or "neutral").strip().lower()
-    path_obj = Path(audio_path) if audio_path is not None else None
-    if path_obj is not None and path_obj.is_file():
-        samples = _decode_pcm_16k(path_obj, start_ms=start_ms, span_ms=duration_tick * TICK_MS)
-        prelim_clauses, inferred = _analyze_pcm(samples, duration_sec, 0.42)
-    else:
-        prelim_clauses = (
-            _Clause(0.05, max(0.2, duration_sec - 0.1), 0.5, 0.7, 0.8, (_Peak(min(duration_sec * 0.45, max(0.25, duration_sec - 0.3)), 0.65, False),)),
-        )
-        inferred = "conversational"
-    profile_name = EMOTION_TO_PROFILE.get(norm_emo, inferred) if norm_emo not in ("", "auto", "default", "neutral") else inferred
-    if norm_int == "gentle":
-        profile_name = "calm"
-    elif norm_int == "intense":
-        profile_name = "intense"
-    profile = PROFILES[profile_name]
-    amp_scale = 0.48 if norm_int == "gentle" else 1.0
-    if path_obj is not None and path_obj.is_file() and abs(profile.min_peak_gap_sec - 0.42) > 1e-6:
-        clauses = _analyze_pcm(samples, duration_sec, profile.min_peak_gap_sec)[0]
-    else:
-        clauses = prelim_clauses
-
-    seed_src = f"{seed_material}|{norm_emo}|{duration_tick}|{norm_role}_speech_v1"
-    seed = int.from_bytes(hashlib.sha256(seed_src.encode("utf-8")).digest()[:8], "big")
-    rng = random.Random(seed)
-    hints = _text_hints(text)
-
-    if duration_tick >= 20:
-        settle_pose = catalog.poses[rng.choice(("settle_left", "settle_right"))].joints
-        ending_ticks = 11
-    else:
-        settle_pose = None
-        ending_ticks = max(5, duration_tick // 2)
-    body_end_tick = max(1, duration_tick - ending_ticks)
-
-    events = _build_anchors(catalog, clauses, profile, hints, body_end_tick, rng)
-    raw_steps: list[tuple[tuple[int, ...], int, int]] = []
-    cur_tick = 0
-    cur_pose = catalog.stand_joints
-
-    for ev in events:
-        if ev.arrival_tick <= cur_tick or ev.arrival_tick > body_end_tick:
-            continue
-        raw_target = catalog.poses[ev.pose_id].joints
-        if amp_scale < 0.999:
-            st = catalog.stand_joints
-            target = tuple(round(st[k] + (raw_target[k] - st[k]) * amp_scale) for k in range(JOINT_COUNT))
-        else:
-            target = raw_target
-        if target == cur_pose:
-            continue
-        gap = ev.arrival_tick - cur_tick
-        min_safe = _min_safe_ticks(cur_pose, target, catalog)
-        if gap < max(4, min_safe):
-            continue
-        desired = max(4, min_safe, min(ev.preferred_speed, profile.speed_max))
-        if not raw_steps and gap <= 12:
-            move_ticks, hold_ticks = gap, 0
-        elif gap <= desired:
-            move_ticks, hold_ticks = gap, 0
-        else:
-            move_ticks = desired
-            hold_ticks = gap - move_ticks
-            if hold_ticks % 2 == 1:
-                if move_ticks + 1 <= min(14, gap):
-                    move_ticks += 1
-                    hold_ticks -= 1
-                elif move_ticks - 1 >= max(4, min_safe):
-                    move_ticks -= 1
-                    hold_ticks += 1
-        if hold_ticks > 0:
-            add_dl = hold_ticks // 2
-            if raw_steps and raw_steps[-1][2] + add_dl <= 255:
-                pp, ps, pd = raw_steps[-1]
-                raw_steps[-1] = (pp, ps, pd + add_dl)
-            else:
-                while add_dl > 0:
-                    c = min(198, add_dl * 2)
-                    raw_steps.append((cur_pose, c, 0))
-                    add_dl -= c // 2
-        raw_steps.append((target, move_ticks, 0))
-        cur_tick = ev.arrival_tick
-        cur_pose = target
-
-    rem_body = body_end_tick - cur_tick
-    if rem_body > 0:
-        if raw_steps:
-            lp, ls, ld = raw_steps[-1]
-            even = (rem_body // 2) * 2
-            if rem_body % 2:
-                if ls + 1 <= 199:
-                    ls += 1
-                else:
-                    even -= 1
-            if even > 0 and ld + even // 2 <= 255:
-                raw_steps[-1] = (lp, ls, ld + even // 2)
-            else:
-                raw_steps[-1] = (lp, ls, ld)
-                rem = even
-                while rem > 0:
-                    c = min(199, rem)
-                    raw_steps.append((lp, c, 0))
-                    rem -= c
-        else:
-            rem = rem_body
-            while rem > 0:
-                c = min(199, rem)
-                raw_steps.append((catalog.stand_joints, c, 0))
-                rem -= c
-        cur_tick = body_end_tick
-
-    rem_end = duration_tick - cur_tick
-    if settle_pose is not None and rem_end >= 11:
-        min_s = _min_safe_ticks(cur_pose, settle_pose, catalog)
-        st = max(min_s, rem_end - 4)
-        while st > 199:
-            raw_steps.append((cur_pose, 199, 0))
-            st -= 199
-        raw_steps.append((settle_pose, st, 0))
-        raw_steps.append((catalog.stand_joints, 4, 0))
-    else:
-        min_s = _min_safe_ticks(cur_pose, catalog.stand_joints, catalog)
-        if rem_end < min_s and raw_steps:
-            deficit = min_s - rem_end
-            lp, ls, ld = raw_steps[-1]
-            rec_dl = min(ld, (deficit + 1) // 2)
-            ld -= rec_dl
-            rem_end += rec_dl * 2
-            if rem_end < min_s and ls > 4:
-                rec_sp = min(ls - 4, min_s - rem_end)
-                ls -= rec_sp
-                rem_end += rec_sp
-            raw_steps[-1] = (lp, ls, ld)
-        while rem_end > 199:
-            raw_steps.append((catalog.stand_joints, 199, 0))
-            rem_end -= 199
-        raw_steps.append((catalog.stand_joints, max(1, rem_end), 0))
-
-    stats = _validate(raw_steps, catalog, duration_tick)
-    binary = b"".join(
-        _serialize_frame(p, sp, dl, audio_code if i == 0 else NO_AUDIO_CODE)
-        for i, (p, sp, dl) in enumerate(raw_steps)
+    return generate_co_speech_motion(
+        audio_path,
+        duration_ms,
+        role=role,
+        intensity=intensity,
+        start_ms=start_ms,
+        emotion=emotion,
+        text=text,
+        tts_markup=tts_markup,
+        audio_code=audio_code,
+        seed_material=seed_material,
+        frame_limit=frame_limit,
+        motion_state=motion_state,
+        timeline_start_ms=timeline_start_ms,
     )
-    engine_name = f"{norm_role}_speech_v1"
-    diagnostics = {
-        **stats,
-        "engine": engine_name,
-        "doll_id": f"MINI-{norm_role.upper()}",
-        "continuous": True,
-        "source_action": f"{engine_name}:{profile.name}",
-        "profile": profile.name,
-        "audio_duration_ms": duration_ms,
-        "clauses_count": len(clauses),
-        "peaks_count": sum(len(c.peaks) for c in clauses),
-    }
-    return binary, diagnostics
 
 
 def generate_woody_speech_action(

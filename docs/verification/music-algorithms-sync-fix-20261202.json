@@ -1,0 +1,3385 @@
+{
+  "song": "追风筝",
+  "scope": "All 10 registered algorithms; legacy music renderer also updated",
+  "changes": [
+    "Shared arrival-deadline scheduler, speed-limited travel instead of missing beat deadlines",
+    "Acoustic change entrances split 8-beat energy phrases and override half-time skips",
+    "Audio-time feature sampling is independent of motion offset",
+    "Lyrical and narration anchors honor sync offset; 500ms clips no longer expand to 1000ms",
+    "1.0 drafts migrate to 1.1 on regeneration; existing generated assets remain immutable",
+    "Silent middle/tail resets also use arrival deadlines, including hip-hop"
+  ],
+  "file_validation": {
+    "registered_algorithms": 10,
+    "roles_each": 6,
+    "full_song_outputs_valid": 60,
+    "legacy_roles_valid": 6,
+    "all_offset_tests_effective": true,
+    "all_500ms_tests_exact": true,
+    "related_unit_tests_passed": 69,
+    "on_device_verified": false
+  },
+  "woody_comparisons": [
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.1.0",
+      "before": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      },
+      "after": {
+        "count": 68,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "frames": 141,
+      "around_19s": [
+        {
+          "start_ms": 17350,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18000,
+          "end_ms": 18300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 18300,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19000,
+          "end_ms": 19300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 19300,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 19950,
+          "end_ms": 20250,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 20250,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20900,
+          "end_ms": 21200,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 21200,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": null,
+      "section_log": null
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.1.0",
+      "before": null,
+      "after": null,
+      "frames": 28,
+      "around_19s": [
+        {
+          "start_ms": 11900,
+          "arrival_ms": 11950,
+          "end_ms": 17750,
+          "hold_ms": 5800,
+          "moves": false
+        },
+        {
+          "start_ms": 17750,
+          "arrival_ms": 18500,
+          "end_ms": 18500,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18500,
+          "arrival_ms": 18550,
+          "end_ms": 21350,
+          "hold_ms": 2800,
+          "moves": false
+        },
+        {
+          "start_ms": 21350,
+          "arrival_ms": 22100,
+          "end_ms": 22100,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": null,
+      "section_log": null
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.1.0",
+      "before": {
+        "count": 63,
+        "min": -200,
+        "median": -200,
+        "max": -200,
+        "over_50ms_count": 63
+      },
+      "after": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "frames": 141,
+      "around_19s": [
+        {
+          "start_ms": 17150,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18050,
+          "end_ms": 18150,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 18150,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19000,
+          "end_ms": 19100,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 19100,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20000,
+          "end_ms": 20100,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 20100,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20950,
+          "end_ms": 21050,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 21050,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": null,
+      "section_log": null
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.1.0",
+      "before": {
+        "count": 63,
+        "min": -300,
+        "median": -200,
+        "max": 0,
+        "over_50ms_count": 62
+      },
+      "after": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "frames": 139,
+      "around_19s": [
+        {
+          "start_ms": 17250,
+          "arrival_ms": 18000,
+          "end_ms": 18000,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18000,
+          "arrival_ms": 18050,
+          "end_ms": 18250,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 18250,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19000,
+          "end_ms": 19200,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 19200,
+          "arrival_ms": 19950,
+          "end_ms": 19950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19950,
+          "arrival_ms": 20000,
+          "end_ms": 20200,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 20200,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20950,
+          "end_ms": 21150,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 21150,
+          "arrival_ms": 21850,
+          "end_ms": 21850,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": null,
+      "section_log": null
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.1.0",
+      "before": {
+        "count": 62,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "after": {
+        "count": 68,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "frames": 73,
+      "around_19s": [
+        {
+          "start_ms": 16950,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": null,
+      "section_log": [
+        {
+          "section": "right_beat",
+          "start_beat": 0,
+          "start_s": 1.5,
+          "origin": "phrase_variation"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 16,
+          "start_s": 16.95,
+          "origin": "phrase_variation"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 18,
+          "start_s": 18.9,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "alt_beat",
+          "start_beat": 34,
+          "start_s": 34.4,
+          "origin": "phrase_variation"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 39,
+          "start_s": 39.0,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 41,
+          "start_s": 40.7,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 44,
+          "start_s": 42.45,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 48,
+          "start_s": 45.4,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 54,
+          "start_s": 50.2,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 60,
+          "start_s": 55.1,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 66,
+          "start_s": 59.75,
+          "origin": "spectral_change"
+        }
+      ]
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.1.0",
+      "before": null,
+      "after": null,
+      "frames": 106,
+      "around_19s": [
+        {
+          "start_ms": 17450,
+          "arrival_ms": 18700,
+          "end_ms": 18700,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18700,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 18950,
+          "end_ms": 19150,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 19150,
+          "arrival_ms": 20050,
+          "end_ms": 20050,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20050,
+          "arrival_ms": 20100,
+          "end_ms": 20200,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 20200,
+          "arrival_ms": 21050,
+          "end_ms": 21050,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 21050,
+          "arrival_ms": 21100,
+          "end_ms": 21200,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 21200,
+          "arrival_ms": 22000,
+          "end_ms": 22000,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": null,
+      "section_log": null
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "before": null,
+      "after": null,
+      "frames": 107,
+      "around_19s": [
+        {
+          "start_ms": 17350,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18300,
+          "end_ms": 18300,
+          "hold_ms": 0,
+          "moves": false
+        },
+        {
+          "start_ms": 18300,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19400,
+          "end_ms": 19400,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19400,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20350,
+          "end_ms": 20350,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20350,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21350,
+          "end_ms": 21350,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 21350,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": null,
+      "section_log": null
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.1.0",
+      "before": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -200,
+        "over_50ms_count": 63
+      },
+      "after": {
+        "count": 67,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "frames": 131,
+      "around_19s": [
+        {
+          "start_ms": 17350,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18000,
+          "end_ms": 18300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 18300,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19000,
+          "end_ms": 19300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 19300,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 19950,
+          "end_ms": 20250,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 20250,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20900,
+          "end_ms": 21200,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 21200,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": null,
+      "section_log": null
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "before": null,
+      "after": null,
+      "frames": 65,
+      "around_19s": [
+        {
+          "start_ms": 16600,
+          "arrival_ms": 18200,
+          "end_ms": 18200,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18200,
+          "arrival_ms": 18400,
+          "end_ms": 18400,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18400,
+          "arrival_ms": 18600,
+          "end_ms": 18600,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18600,
+          "arrival_ms": 18750,
+          "end_ms": 18750,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18750,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19150,
+          "end_ms": 19150,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19150,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 21500,
+          "end_ms": 21500,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 21500,
+          "arrival_ms": 21850,
+          "end_ms": 21850,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": [
+        9250,
+        18900,
+        40950,
+        52050
+      ],
+      "section_log": null
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.1.0",
+      "before": {
+        "count": 63,
+        "min": -400,
+        "median": -300,
+        "max": -300,
+        "over_50ms_count": 63
+      },
+      "after": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "frames": 142,
+      "around_19s": [
+        {
+          "start_ms": 17300,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18000,
+          "end_ms": 18300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 18300,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 18950,
+          "end_ms": 19250,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 19250,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 19950,
+          "end_ms": 20250,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 20250,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20900,
+          "end_ms": 21200,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 21200,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": null,
+      "section_log": null
+    }
+  ],
+  "extra_checks": {
+    "offset_and_short_audio": [
+      {
+        "id": "rock_anthem",
+        "name": "活力摇滚",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "audiobook_listener",
+        "name": "有声读物",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "kids_playful",
+        "name": "儿歌童趣",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "jazz_chill",
+        "name": "爵士轻摇",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "hiphop_groove",
+        "name": "嘻哈说唱",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "lyrical_sway",
+        "name": "抒情慢歌",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "dynamic_tempo_rhythm",
+        "name": "电音热舞",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "human_choreo_rhythm",
+        "name": "流行欢快",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "buzz_arrangement_d3",
+        "name": "戏剧配乐",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      },
+      {
+        "id": "custom_choreo",
+        "name": "自定义组合",
+        "offset_300_changes_output": true,
+        "requested_500ms_actual_ms": 500
+      }
+    ],
+    "legacy": [
+      {
+        "role": "woody",
+        "valid": true,
+        "engine": "woody_dance_v2",
+        "frames": 132
+      },
+      {
+        "role": "buzz",
+        "valid": true,
+        "engine": "buzz_dance_v2",
+        "frames": 132
+      },
+      {
+        "role": "jessie",
+        "valid": true,
+        "engine": "jessie_dance_v2",
+        "frames": 132
+      },
+      {
+        "role": "rex",
+        "valid": true,
+        "engine": "doll_motion_v2",
+        "frames": 132
+      },
+      {
+        "role": "alien",
+        "valid": true,
+        "engine": "doll_motion_v2",
+        "frames": 132
+      },
+      {
+        "role": "lotso",
+        "valid": true,
+        "engine": "doll_motion_v2",
+        "frames": 132
+      }
+    ]
+  },
+  "all_role_results": [
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "rock_anthem_v2",
+      "frames": 141,
+      "duration_ms": 65300,
+      "max_joint_velocity": 252.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 68,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "around_19s": [
+        {
+          "start_ms": 17350,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18000,
+          "end_ms": 18300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 18300,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19000,
+          "end_ms": 19300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 19300,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 19950,
+          "end_ms": 20250,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 20250,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20900,
+          "end_ms": 21200,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 21200,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.0,
+          "end_s": 8.28,
+          "energy_mean": 0.298,
+          "section": "intro",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 18.92,
+          "energy_mean": 0.138,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 3,
+          "start_s": 18.92,
+          "end_s": 23.76,
+          "energy_mean": 0.997,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 4,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 5,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 6,
+          "start_s": 39.0,
+          "end_s": 40.7,
+          "energy_mean": 0.099,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 7,
+          "start_s": 40.7,
+          "end_s": 42.44,
+          "energy_mean": 0.758,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 8,
+          "start_s": 42.44,
+          "end_s": 45.4,
+          "energy_mean": 0.376,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 9,
+          "start_s": 45.4,
+          "end_s": 46.74,
+          "energy_mean": 0.82,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 10,
+          "start_s": 46.74,
+          "end_s": 50.22,
+          "energy_mean": 0.741,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 11,
+          "start_s": 50.22,
+          "end_s": 54.48,
+          "energy_mean": 0.667,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 12,
+          "start_s": 54.48,
+          "end_s": 55.08,
+          "energy_mean": 0.627,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 13,
+          "start_s": 55.08,
+          "end_s": 59.76,
+          "energy_mean": 0.686,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 14,
+          "start_s": 59.76,
+          "end_s": 62.18,
+          "energy_mean": 0.12,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 15,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro",
+          "boundary_origin": "phrase_grid"
+        }
+      ]
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "rock_anthem_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 493.33,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 66,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "rock_anthem_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 240.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 66,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "rock_anthem_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 496.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 67,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "rock_anthem_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 380.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 67,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "rock_anthem",
+      "name": "活力摇滚",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "rock_anthem_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 408.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 68,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "audiobook_listener_v2",
+      "frames": 28,
+      "duration_ms": 65300,
+      "max_joint_velocity": 81.33,
+      "around_19s": [
+        {
+          "start_ms": 11900,
+          "arrival_ms": 11950,
+          "end_ms": 17750,
+          "hold_ms": 5800,
+          "moves": false
+        },
+        {
+          "start_ms": 17750,
+          "arrival_ms": 18500,
+          "end_ms": 18500,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18500,
+          "arrival_ms": 18550,
+          "end_ms": 21350,
+          "hold_ms": 2800,
+          "moves": false
+        },
+        {
+          "start_ms": 21350,
+          "arrival_ms": 22100,
+          "end_ms": 22100,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "avg_interval_s": 5.02,
+      "reaction_count": 13
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "audiobook_listener_v2",
+      "frames": 28,
+      "duration_ms": 65300,
+      "max_joint_velocity": 196.0
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "audiobook_listener_v2",
+      "frames": 28,
+      "duration_ms": 65300,
+      "max_joint_velocity": 101.33
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "audiobook_listener_v2",
+      "frames": 28,
+      "duration_ms": 65300,
+      "max_joint_velocity": 196.0
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "audiobook_listener_v2",
+      "frames": 28,
+      "duration_ms": 65300,
+      "max_joint_velocity": 126.67
+    },
+    {
+      "id": "audiobook_listener",
+      "name": "有声读物",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "audiobook_listener_v2",
+      "frames": 28,
+      "duration_ms": 65300,
+      "max_joint_velocity": 189.33
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "kids_playful_v2",
+      "frames": 141,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "around_19s": [
+        {
+          "start_ms": 17150,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18050,
+          "end_ms": 18150,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 18150,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19000,
+          "end_ms": 19100,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 19100,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20000,
+          "end_ms": 20100,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 20100,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20950,
+          "end_ms": 21050,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 21050,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.0,
+          "end_s": 8.28,
+          "energy_mean": 0.298,
+          "section": "intro",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 18.92,
+          "energy_mean": 0.138,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 3,
+          "start_s": 18.92,
+          "end_s": 23.76,
+          "energy_mean": 0.997,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 4,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 5,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 6,
+          "start_s": 39.0,
+          "end_s": 40.7,
+          "energy_mean": 0.099,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 7,
+          "start_s": 40.7,
+          "end_s": 42.44,
+          "energy_mean": 0.758,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 8,
+          "start_s": 42.44,
+          "end_s": 45.4,
+          "energy_mean": 0.376,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 9,
+          "start_s": 45.4,
+          "end_s": 46.74,
+          "energy_mean": 0.82,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 10,
+          "start_s": 46.74,
+          "end_s": 50.22,
+          "energy_mean": 0.741,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 11,
+          "start_s": 50.22,
+          "end_s": 54.48,
+          "energy_mean": 0.667,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 12,
+          "start_s": 54.48,
+          "end_s": 55.08,
+          "energy_mean": 0.627,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 13,
+          "start_s": 55.08,
+          "end_s": 59.76,
+          "energy_mean": 0.686,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 14,
+          "start_s": 59.76,
+          "end_s": 62.18,
+          "energy_mean": 0.12,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 15,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro",
+          "boundary_origin": "phrase_grid"
+        }
+      ]
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "kids_playful_v2",
+      "frames": 140,
+      "duration_ms": 65300,
+      "max_joint_velocity": 488.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "kids_playful_v2",
+      "frames": 141,
+      "duration_ms": 65300,
+      "max_joint_velocity": 210.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "kids_playful_v2",
+      "frames": 141,
+      "duration_ms": 65300,
+      "max_joint_velocity": 476.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "kids_playful_v2",
+      "frames": 141,
+      "duration_ms": 65300,
+      "max_joint_velocity": 328.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "kids_playful",
+      "name": "儿歌童趣",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "kids_playful_v2",
+      "frames": 141,
+      "duration_ms": 65300,
+      "max_joint_velocity": 393.33,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "jazz_chill_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 172.5,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "around_19s": [
+        {
+          "start_ms": 17250,
+          "arrival_ms": 18000,
+          "end_ms": 18000,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18000,
+          "arrival_ms": 18050,
+          "end_ms": 18250,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 18250,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19000,
+          "end_ms": 19200,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 19200,
+          "arrival_ms": 19950,
+          "end_ms": 19950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19950,
+          "arrival_ms": 20000,
+          "end_ms": 20200,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 20200,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20950,
+          "end_ms": 21150,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 21150,
+          "arrival_ms": 21850,
+          "end_ms": 21850,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.0,
+          "end_s": 8.28,
+          "energy_mean": 0.298,
+          "section": "intro",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 18.92,
+          "energy_mean": 0.138,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 3,
+          "start_s": 18.92,
+          "end_s": 23.76,
+          "energy_mean": 0.997,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 4,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 5,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 6,
+          "start_s": 39.0,
+          "end_s": 40.7,
+          "energy_mean": 0.099,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 7,
+          "start_s": 40.7,
+          "end_s": 42.44,
+          "energy_mean": 0.758,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 8,
+          "start_s": 42.44,
+          "end_s": 45.4,
+          "energy_mean": 0.376,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 9,
+          "start_s": 45.4,
+          "end_s": 46.74,
+          "energy_mean": 0.82,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 10,
+          "start_s": 46.74,
+          "end_s": 50.22,
+          "energy_mean": 0.741,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 11,
+          "start_s": 50.22,
+          "end_s": 54.48,
+          "energy_mean": 0.667,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 12,
+          "start_s": 54.48,
+          "end_s": 55.08,
+          "energy_mean": 0.627,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 13,
+          "start_s": 55.08,
+          "end_s": 59.76,
+          "energy_mean": 0.686,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 14,
+          "start_s": 59.76,
+          "end_s": 62.18,
+          "energy_mean": 0.12,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 15,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro",
+          "boundary_origin": "phrase_grid"
+        }
+      ]
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "jazz_chill_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 400.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "jazz_chill_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 206.67,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "jazz_chill_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 248.57,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "jazz_chill_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 154.29,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "jazz_chill",
+      "name": "爵士轻摇",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "jazz_chill_v2",
+      "frames": 139,
+      "duration_ms": 65300,
+      "max_joint_velocity": 356.67,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "hiphop_groove_v2",
+      "frames": 73,
+      "duration_ms": 65300,
+      "max_joint_velocity": 252.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 68,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "around_19s": [
+        {
+          "start_ms": 16950,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.0,
+          "end_s": 8.28,
+          "energy_mean": 0.298,
+          "section": "intro",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 18.92,
+          "energy_mean": 0.138,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 3,
+          "start_s": 18.92,
+          "end_s": 23.76,
+          "energy_mean": 0.997,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 4,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 5,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 6,
+          "start_s": 39.0,
+          "end_s": 40.7,
+          "energy_mean": 0.099,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 7,
+          "start_s": 40.7,
+          "end_s": 42.44,
+          "energy_mean": 0.758,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 8,
+          "start_s": 42.44,
+          "end_s": 45.4,
+          "energy_mean": 0.376,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 9,
+          "start_s": 45.4,
+          "end_s": 46.74,
+          "energy_mean": 0.82,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 10,
+          "start_s": 46.74,
+          "end_s": 50.22,
+          "energy_mean": 0.741,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 11,
+          "start_s": 50.22,
+          "end_s": 54.48,
+          "energy_mean": 0.667,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 12,
+          "start_s": 54.48,
+          "end_s": 55.08,
+          "energy_mean": 0.627,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 13,
+          "start_s": 55.08,
+          "end_s": 59.76,
+          "energy_mean": 0.686,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 14,
+          "start_s": 59.76,
+          "end_s": 62.18,
+          "energy_mean": 0.12,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 15,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro",
+          "boundary_origin": "phrase_grid"
+        }
+      ],
+      "section_log": [
+        {
+          "section": "right_beat",
+          "start_beat": 0,
+          "start_s": 1.5,
+          "origin": "phrase_variation"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 16,
+          "start_s": 16.95,
+          "origin": "phrase_variation"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 18,
+          "start_s": 18.9,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "alt_beat",
+          "start_beat": 34,
+          "start_s": 34.4,
+          "origin": "phrase_variation"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 39,
+          "start_s": 39.0,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 41,
+          "start_s": 40.7,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 44,
+          "start_s": 42.45,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 48,
+          "start_s": 45.4,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 54,
+          "start_s": 50.2,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 60,
+          "start_s": 55.1,
+          "origin": "spectral_change"
+        },
+        {
+          "section": "both_beat",
+          "start_beat": 66,
+          "start_s": 59.75,
+          "origin": "spectral_change"
+        }
+      ]
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "hiphop_groove_v2",
+      "frames": 73,
+      "duration_ms": 65300,
+      "max_joint_velocity": 448.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 68,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "hiphop_groove_v2",
+      "frames": 73,
+      "duration_ms": 65300,
+      "max_joint_velocity": 240.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "hiphop_groove_v2",
+      "frames": 73,
+      "duration_ms": 65300,
+      "max_joint_velocity": 496.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 68,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "hiphop_groove_v2",
+      "frames": 73,
+      "duration_ms": 65300,
+      "max_joint_velocity": 380.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 68,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "hiphop_groove",
+      "name": "嘻哈说唱",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "hiphop_groove_v2",
+      "frames": 73,
+      "duration_ms": 65300,
+      "max_joint_velocity": 408.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 68,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "lyrical_sway_v2",
+      "frames": 106,
+      "duration_ms": 65300,
+      "max_joint_velocity": 368.0,
+      "around_19s": [
+        {
+          "start_ms": 17450,
+          "arrival_ms": 18700,
+          "end_ms": 18700,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18700,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 18950,
+          "end_ms": 19150,
+          "hold_ms": 200,
+          "moves": false
+        },
+        {
+          "start_ms": 19150,
+          "arrival_ms": 20050,
+          "end_ms": 20050,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20050,
+          "arrival_ms": 20100,
+          "end_ms": 20200,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 20200,
+          "arrival_ms": 21050,
+          "end_ms": 21050,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 21050,
+          "arrival_ms": 21100,
+          "end_ms": 21200,
+          "hold_ms": 100,
+          "moves": false
+        },
+        {
+          "start_ms": 21200,
+          "arrival_ms": 22000,
+          "end_ms": 22000,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ]
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "lyrical_sway_v2",
+      "frames": 106,
+      "duration_ms": 65300,
+      "max_joint_velocity": 444.0
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "lyrical_sway_v2",
+      "frames": 105,
+      "duration_ms": 65300,
+      "max_joint_velocity": 244.0
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "lyrical_sway_v2",
+      "frames": 106,
+      "duration_ms": 65300,
+      "max_joint_velocity": 500.0
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "lyrical_sway_v2",
+      "frames": 106,
+      "duration_ms": 65300,
+      "max_joint_velocity": 268.0
+    },
+    {
+      "id": "lyrical_sway",
+      "name": "抒情慢歌",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "lyrical_sway_v2",
+      "frames": 105,
+      "duration_ms": 65300,
+      "max_joint_velocity": 355.0
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 107,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0,
+      "around_19s": [
+        {
+          "start_ms": 17350,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18300,
+          "end_ms": 18300,
+          "hold_ms": 0,
+          "moves": false
+        },
+        {
+          "start_ms": 18300,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19400,
+          "end_ms": 19400,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19400,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 20350,
+          "end_ms": 20350,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20350,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 21350,
+          "end_ms": 21350,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 21350,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "tempo_zones": [
+        {
+          "start_s": 0.0,
+          "end_s": 18.92,
+          "rate": 0.5,
+          "reason": "intro_or_outro"
+        },
+        {
+          "start_s": 18.92,
+          "end_s": 39.0,
+          "rate": 2.0,
+          "reason": "vocal_climax_2x",
+          "detected_start_s": 18.8,
+          "coarse_start_s": 18.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 39.0,
+          "end_s": 40.7,
+          "rate": 0.5,
+          "reason": "verse_half_0.5x",
+          "detected_start_s": 39.12,
+          "coarse_start_s": 38.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 40.7,
+          "end_s": 42.44,
+          "rate": 2.0,
+          "reason": "vocal_climax_2x",
+          "detected_start_s": 40.7,
+          "coarse_start_s": 40.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 42.44,
+          "end_s": 45.4,
+          "rate": 0.5,
+          "reason": "verse_half_0.5x",
+          "detected_start_s": 42.44,
+          "coarse_start_s": 42.0,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 45.4,
+          "end_s": 50.22,
+          "rate": 2.0,
+          "reason": "vocal_climax_2x",
+          "detected_start_s": 45.4,
+          "coarse_start_s": 45.0,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 50.22,
+          "end_s": 55.08,
+          "rate": 1.0,
+          "reason": "groove_1x",
+          "detected_start_s": 50.22,
+          "coarse_start_s": 50.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 55.08,
+          "end_s": 59.76,
+          "rate": 2.0,
+          "reason": "vocal_climax_2x",
+          "detected_start_s": 55.08,
+          "coarse_start_s": 54.5,
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "start_s": 59.76,
+          "end_s": 65.3,
+          "rate": 0.5,
+          "reason": "verse_half_0.5x",
+          "detected_start_s": 59.76,
+          "coarse_start_s": 59.5,
+          "boundary_origin": "spectral_change"
+        }
+      ],
+      "max_beat_alignment_error_ms": 20
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 107,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 107,
+      "duration_ms": 65300,
+      "max_joint_velocity": 216.0
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 103,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 103,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "dynamic_tempo_rhythm",
+      "name": "电音热舞",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "dynamic_tempo_v2",
+      "frames": 107,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "human_choreo_v2",
+      "frames": 131,
+      "duration_ms": 65300,
+      "max_joint_velocity": 224.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 67,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "around_19s": [
+        {
+          "start_ms": 17350,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18000,
+          "end_ms": 18300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 18300,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19000,
+          "end_ms": 19300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 19300,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 19950,
+          "end_ms": 20250,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 20250,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20900,
+          "end_ms": 21200,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 21200,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.0,
+          "end_s": 8.28,
+          "energy_mean": 0.298,
+          "section": "intro",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 18.92,
+          "energy_mean": 0.138,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 3,
+          "start_s": 18.92,
+          "end_s": 23.76,
+          "energy_mean": 0.997,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 4,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 5,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 6,
+          "start_s": 39.0,
+          "end_s": 40.7,
+          "energy_mean": 0.099,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 7,
+          "start_s": 40.7,
+          "end_s": 42.44,
+          "energy_mean": 0.758,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 8,
+          "start_s": 42.44,
+          "end_s": 45.4,
+          "energy_mean": 0.376,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 9,
+          "start_s": 45.4,
+          "end_s": 46.74,
+          "energy_mean": 0.82,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 10,
+          "start_s": 46.74,
+          "end_s": 50.22,
+          "energy_mean": 0.741,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 11,
+          "start_s": 50.22,
+          "end_s": 54.48,
+          "energy_mean": 0.667,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 12,
+          "start_s": 54.48,
+          "end_s": 55.08,
+          "energy_mean": 0.627,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 13,
+          "start_s": 55.08,
+          "end_s": 59.76,
+          "energy_mean": 0.686,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 14,
+          "start_s": 59.76,
+          "end_s": 62.18,
+          "energy_mean": 0.12,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 15,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro",
+          "boundary_origin": "phrase_grid"
+        }
+      ]
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "human_choreo_v2",
+      "frames": 131,
+      "duration_ms": 65300,
+      "max_joint_velocity": 425.71,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 67,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "human_choreo_v2",
+      "frames": 131,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 66,
+        "min": 0,
+        "median": 0.0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "human_choreo_v2",
+      "frames": 131,
+      "duration_ms": 65300,
+      "max_joint_velocity": 425.71,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 57,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "human_choreo_v2",
+      "frames": 131,
+      "duration_ms": 65300,
+      "max_joint_velocity": 274.29,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 55,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "human_choreo_rhythm",
+      "name": "流行欢快",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "human_choreo_v2",
+      "frames": 131,
+      "duration_ms": 65300,
+      "max_joint_velocity": 334.29,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 67,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 65,
+      "duration_ms": 65300,
+      "max_joint_velocity": 173.33,
+      "around_19s": [
+        {
+          "start_ms": 16600,
+          "arrival_ms": 18200,
+          "end_ms": 18200,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18200,
+          "arrival_ms": 18400,
+          "end_ms": 18400,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18400,
+          "arrival_ms": 18600,
+          "end_ms": 18600,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18600,
+          "arrival_ms": 18750,
+          "end_ms": 18750,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18750,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 19150,
+          "end_ms": 19150,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19150,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 21500,
+          "end_ms": 21500,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 21500,
+          "arrival_ms": 21850,
+          "end_ms": 21850,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "impact_times_ms": [
+        9250,
+        18900,
+        40950,
+        52050
+      ],
+      "arrangement_origin": "automatic_candidates",
+      "warnings": [
+        "自动重音仅为候选，请试听后调整；不自动标注主副歌"
+      ]
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 106,
+      "duration_ms": 65300,
+      "max_joint_velocity": 540.0
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 77,
+      "duration_ms": 65300,
+      "max_joint_velocity": 220.0
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 150,
+      "duration_ms": 65300,
+      "max_joint_velocity": 600.0
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 102,
+      "duration_ms": 65300,
+      "max_joint_velocity": 400.0
+    },
+    {
+      "id": "buzz_arrangement_d3",
+      "name": "戏剧配乐",
+      "version": "3.0.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "arranged_music_v3",
+      "frames": 115,
+      "duration_ms": 65300,
+      "max_joint_velocity": 400.0
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.1.0",
+      "role": "woody",
+      "ok": true,
+      "engine": "custom_choreo_v2",
+      "frames": 142,
+      "duration_ms": 65300,
+      "max_joint_velocity": 306.67,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      },
+      "around_19s": [
+        {
+          "start_ms": 17300,
+          "arrival_ms": 17950,
+          "end_ms": 17950,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 17950,
+          "arrival_ms": 18000,
+          "end_ms": 18300,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 18300,
+          "arrival_ms": 18900,
+          "end_ms": 18900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 18900,
+          "arrival_ms": 18950,
+          "end_ms": 19250,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 19250,
+          "arrival_ms": 19900,
+          "end_ms": 19900,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 19900,
+          "arrival_ms": 19950,
+          "end_ms": 20250,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 20250,
+          "arrival_ms": 20850,
+          "end_ms": 20850,
+          "hold_ms": 0,
+          "moves": true
+        },
+        {
+          "start_ms": 20850,
+          "arrival_ms": 20900,
+          "end_ms": 21200,
+          "hold_ms": 300,
+          "moves": false
+        },
+        {
+          "start_ms": 21200,
+          "arrival_ms": 21800,
+          "end_ms": 21800,
+          "hold_ms": 0,
+          "moves": true
+        }
+      ],
+      "phrases": [
+        {
+          "index": 0,
+          "start_s": 0.0,
+          "end_s": 8.28,
+          "energy_mean": 0.298,
+          "section": "intro",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 1,
+          "start_s": 8.28,
+          "end_s": 16.0,
+          "energy_mean": 0.462,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 2,
+          "start_s": 16.0,
+          "end_s": 18.92,
+          "energy_mean": 0.138,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 3,
+          "start_s": 18.92,
+          "end_s": 23.76,
+          "energy_mean": 0.997,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 4,
+          "start_s": 23.76,
+          "end_s": 31.5,
+          "energy_mean": 0.896,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 5,
+          "start_s": 31.5,
+          "end_s": 39.0,
+          "energy_mean": 0.813,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 6,
+          "start_s": 39.0,
+          "end_s": 40.7,
+          "energy_mean": 0.099,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 7,
+          "start_s": 40.7,
+          "end_s": 42.44,
+          "energy_mean": 0.758,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 8,
+          "start_s": 42.44,
+          "end_s": 45.4,
+          "energy_mean": 0.376,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 9,
+          "start_s": 45.4,
+          "end_s": 46.74,
+          "energy_mean": 0.82,
+          "section": "chorus",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 10,
+          "start_s": 46.74,
+          "end_s": 50.22,
+          "energy_mean": 0.741,
+          "section": "chorus",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 11,
+          "start_s": 50.22,
+          "end_s": 54.48,
+          "energy_mean": 0.667,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 12,
+          "start_s": 54.48,
+          "end_s": 55.08,
+          "energy_mean": 0.627,
+          "section": "verse",
+          "boundary_origin": "phrase_grid"
+        },
+        {
+          "index": 13,
+          "start_s": 55.08,
+          "end_s": 59.76,
+          "energy_mean": 0.686,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 14,
+          "start_s": 59.76,
+          "end_s": 62.18,
+          "energy_mean": 0.12,
+          "section": "verse",
+          "boundary_origin": "spectral_change"
+        },
+        {
+          "index": 15,
+          "start_s": 62.18,
+          "end_s": 65.3,
+          "energy_mean": 0.0,
+          "section": "outro",
+          "boundary_origin": "phrase_grid"
+        }
+      ]
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.1.0",
+      "role": "buzz",
+      "ok": true,
+      "engine": "custom_choreo_v2",
+      "frames": 142,
+      "duration_ms": 65300,
+      "max_joint_velocity": 448.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.1.0",
+      "role": "jessie",
+      "ok": true,
+      "engine": "custom_choreo_v2",
+      "frames": 142,
+      "duration_ms": 65300,
+      "max_joint_velocity": 232.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.1.0",
+      "role": "rex",
+      "ok": true,
+      "engine": "custom_choreo_v2",
+      "frames": 141,
+      "duration_ms": 65300,
+      "max_joint_velocity": 492.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.1.0",
+      "role": "alien",
+      "ok": true,
+      "engine": "custom_choreo_v2",
+      "frames": 141,
+      "duration_ms": 65300,
+      "max_joint_velocity": 376.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    },
+    {
+      "id": "custom_choreo",
+      "name": "自定义组合",
+      "version": "1.1.0",
+      "role": "lotso",
+      "ok": true,
+      "engine": "custom_choreo_v2",
+      "frames": 140,
+      "duration_ms": 65300,
+      "max_joint_velocity": 364.0,
+      "beat_arrival_minus_deadline_ms": {
+        "count": 69,
+        "min": 0,
+        "median": 0,
+        "max": 0,
+        "over_50ms_count": 0
+      }
+    }
+  ]
+}

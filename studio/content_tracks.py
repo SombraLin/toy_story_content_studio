@@ -46,12 +46,21 @@ def pcm_duration(file):
  return len(raw)/96
 
 
-def chapter_actions(data,directory,resting_pose):
- targets={c['cueId']:c for c in data['cues']};cues=[]
- for action in data['motion']['actions']:
+def chapter_actions(data,directory,resting_pose,role_id=None):
+ roles=data.get('motion',{}).get('roles')
+ if roles:
+  key=role_id or ('woody' if 'woody' in roles else next(iter(roles)))
+  if key not in roles:raise ValueError('当前章节未生成该玩偶动作：'+str(key))
+  action_list=roles[key]['actions']
+ else:
+  action_list=data['motion']['actions']
+ targets={c['cueId']:c for c in (data.get('dialogueTimeline',{}).get('cues',[]) or data['cues'])}
+ cues=[]
+ for action in action_list:
   raw=(directory/action['file']).read_bytes()
   if hashlib.sha256(raw).hexdigest()!=action['sha256']:raise ValueError('Action integrity check failed')
-  cues.append({'startMs':action['startMs'],'limitEndMs':targets[action['cueId']]['endMs'],'raw':raw})
+  limit=targets[action['cueId']]['endMs'] if action['cueId'] in targets else action['endMs']
+  cues.append({'startMs':action['startMs'],'limitEndMs':limit,'raw':raw})
  return motion_track(data['chapter']['durationMs'],cues,resting_pose)
 
 

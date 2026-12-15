@@ -1,0 +1,170 @@
+{
+  "service_account_verified": true,
+  "actual_generated_frames_verified": true,
+  "velocity_and_return_verified": true,
+  "robot_commands_sent": false,
+  "results": [
+    {
+      "role": "woody",
+      "mode": "look_left",
+      "axis": 3,
+      "rest": 80,
+      "target": 20,
+      "factory_limits": [
+        10,
+        155
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": 0.8571428571428571,
+      "rest_is_direction_endpoint": false,
+      "generated_duration_ms": 1400
+    },
+    {
+      "role": "woody",
+      "mode": "look_right",
+      "axis": 3,
+      "rest": 80,
+      "target": 144,
+      "factory_limits": [
+        10,
+        155
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": 0.8533333333333334,
+      "rest_is_direction_endpoint": false,
+      "generated_duration_ms": 1400
+    },
+    {
+      "role": "buzz",
+      "mode": "look_left",
+      "axis": 3,
+      "rest": 90,
+      "target": 39,
+      "factory_limits": [
+        30,
+        160
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": 0.85,
+      "rest_is_direction_endpoint": false,
+      "generated_duration_ms": 1400
+    },
+    {
+      "role": "buzz",
+      "mode": "look_right",
+      "axis": 3,
+      "rest": 90,
+      "target": 150,
+      "factory_limits": [
+        30,
+        160
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": 0.8571428571428571,
+      "rest_is_direction_endpoint": false,
+      "generated_duration_ms": 1400
+    },
+    {
+      "role": "jessie",
+      "mode": "look_left",
+      "axis": 1,
+      "rest": 60,
+      "target": 17,
+      "factory_limits": [
+        10,
+        100
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": 0.86,
+      "rest_is_direction_endpoint": false,
+      "generated_duration_ms": 1400
+    },
+    {
+      "role": "jessie",
+      "mode": "look_right",
+      "axis": 1,
+      "rest": 60,
+      "target": 94,
+      "factory_limits": [
+        10,
+        100
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": 0.85,
+      "rest_is_direction_endpoint": false,
+      "generated_duration_ms": 1400
+    },
+    {
+      "role": "alien",
+      "mode": "look_left",
+      "axis": 0,
+      "rest": 80,
+      "target": 29,
+      "factory_limits": [
+        20,
+        150
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": 0.85,
+      "rest_is_direction_endpoint": false,
+      "generated_duration_ms": 1400
+    },
+    {
+      "role": "alien",
+      "mode": "look_right",
+      "axis": 0,
+      "rest": 80,
+      "target": 140,
+      "factory_limits": [
+        20,
+        150
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": 0.8571428571428571,
+      "rest_is_direction_endpoint": false,
+      "generated_duration_ms": 1400
+    },
+    {
+      "role": "rex",
+      "mode": "look_left",
+      "axis": 3,
+      "rest": 170,
+      "target": 42,
+      "factory_limits": [
+        20,
+        170
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": 0.8533333333333334,
+      "rest_is_direction_endpoint": false,
+      "generated_duration_ms": 1400
+    },
+    {
+      "role": "rex",
+      "mode": "look_right",
+      "axis": 3,
+      "rest": 170,
+      "target": 170,
+      "factory_limits": [
+        20,
+        170
+      ],
+      "requested_amplitude": 0.85,
+      "actual_amplitude": null,
+      "rest_is_direction_endpoint": true,
+      "generated_duration_ms": 1400
+    }
+  ],
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "server_release": "studio-d03c6c6787c8c5b0",
+  "backup": "/opt/toy_story_content_studio/backups/20261204T104925Z",
+  "server_tests_passed": 9,
+  "baseline_woody": {
+    "stand": 80,
+    "left_target": 53,
+    "right_target": 108
+  },
+  "existing_exports": "Preserved; saving and regenerating from the editor applies the new amplitude.",
+  "implementation": "85% of verified factory direction-specific travel from resting position; round away from rest; preserve per-role velocity limits and return within original interval. Look diagnostics are stored in export track.json."
+}

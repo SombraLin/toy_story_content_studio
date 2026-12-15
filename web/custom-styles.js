@@ -281,7 +281,7 @@ $('runPreview').onclick = async () => {
 $('loginForm').onsubmit = async e => {
  e.preventDefault();
  try {
-  await api('api/login', { code: $('code').value });
+  await window.StudioLogin.login();
   $('code').value = '';
   $('message').textContent = '';
   await refresh();

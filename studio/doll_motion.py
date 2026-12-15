@@ -70,11 +70,12 @@ def _peer_root() -> Path:
     return Path(os.getenv("STUDIO_DEVICE_SERVICE_ROOT", str(ROOT.parent / "aliyun_realtime_mock")))
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=32)
 def load_doll_catalog(role: str) -> DollMotionCatalog:
     """Build hardware-safe pose & velocity catalog for any doll from action-library."""
-    role = role.lower().strip()
-    doll_id = f"MINI-{role.upper()}"
+    from .dolls import doll_id_for_role, role_for_doll_id
+    role = role_for_doll_id(role)
+    doll_id = doll_id_for_role(role)
     if role == "woody":
         wc = load_woody_catalog()
         poses = [p.joints for pid, p in wc.poses.items() if pid != "stand"]
@@ -253,10 +254,14 @@ def generate_doll_motion(
     start_ms: int = 0,
     emotion: str = "neutral",
     text: str = "",
+    tts_markup: str = "",
     audio_code: int = NO_AUDIO_CODE,
     seed_material: str = "",
     motion_style: dict | None = None,
     source_audio_id: str | None = None,
+    speech_frame_limit: int = 250,
+    speech_motion_state=None,
+    timeline_start_ms: int | None = None,
 ) -> tuple[bytes, dict]:
     """Generate a 59-byte hardware-safe motion stream for any single-role doll."""
     role = (role or "woody").strip().lower()
@@ -271,47 +276,26 @@ def generate_doll_motion(
 
     if motion_style and motion_style.get('algorithm', 'legacy') != 'legacy':
         from .motion_library import normalize_style
-        from .groove_motion import generate_groove_motion
+        from .dolls import generate_doll_music
         style = normalize_style({**motion_style, 'type': mtype, 'intensity': mint}, role)
-        if style['algorithm'] == 'custom_choreo':
-            from .custom_choreo_motion import generate_custom_choreo_motion
-            return generate_custom_choreo_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code, role=role)
-        if style['algorithm'] == 'rock_anthem':
-            from .rock_anthem_motion import generate_rock_anthem_motion
-            return generate_rock_anthem_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code, role=role)
-        if style['algorithm'] == 'audiobook_listener':
-            from .audiobook_listener_motion import generate_audiobook_listener_motion
-            return generate_audiobook_listener_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code, role=role)
-        if style['algorithm'] == 'kids_playful':
-            from .kids_playful_motion import generate_kids_playful_motion
-            return generate_kids_playful_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code, role=role)
-        if style['algorithm'] == 'jazz_chill':
-            from .jazz_chill_motion import generate_jazz_chill_motion
-            return generate_jazz_chill_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code, role=role)
-        if style['algorithm'] == 'hiphop_groove':
-            from .hiphop_groove_motion import generate_hiphop_groove_motion
-            return generate_hiphop_groove_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code, role=role)
-        if style['algorithm'] == 'lyrical_sway':
-            from .lyrical_sway_motion import generate_lyrical_sway_motion
-            return generate_lyrical_sway_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code, role=role)
-        if style['algorithm'] == 'human_choreo_rhythm':
-            from .human_choreo_motion import generate_human_choreo_motion
-            return generate_human_choreo_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code, role=role)
-        if style['algorithm'] == 'dynamic_tempo_rhythm':
-            from .dynamic_tempo_motion import generate_dynamic_tempo_motion
-            return generate_dynamic_tempo_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code, role=role)
-        if style['algorithm'] in ('buzz_arrangement_d','buzz_arrangement_d2','buzz_arrangement_d3'):
-            from .arranged_motion import generate_arranged_motion
-            return generate_arranged_motion(audio_path,duration_ms,style,start_ms=start_ms,audio_code=audio_code,source_audio_id=source_audio_id,role=role)
-        if style['algorithm'].startswith('buzz_beat_'):
-            from .beat_dance import generate_beat_dance
-            return generate_beat_dance(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code)
+        res = generate_doll_music(
+            role,
+            audio_path,
+            duration_ms,
+            style,
+            start_ms=start_ms,
+            audio_code=audio_code,
+            source_audio_id=source_audio_id,
+        )
+        if res is not None:
+            return res
+        from .groove_motion import generate_groove_motion
         return generate_groove_motion(audio_path, duration_ms, style, start_ms=start_ms, audio_code=audio_code)
 
-    # Route all 6 dolls' dialogue motions through the dynamic 8-emotion motif speech engine
-    if mtype == "dialogue" and role in ("woody", "buzz", "jessie", "lotso", "rex", "alien"):
-        from .emotion_speech_motion import generate_emotion_speech_motion
-        return generate_emotion_speech_motion(
+    # Route all supported dolls' dialogue motions through the unified speech-aligned semantic engine
+    from .dolls import SUPPORTED_ROLES, doll_id_for_role
+    if role in SUPPORTED_ROLES and mtype == "dialogue":
+        return generate_speech_action(
             audio_path,
             duration_ms,
             role=role,
@@ -319,8 +303,12 @@ def generate_doll_motion(
             start_ms=start_ms,
             emotion=emotion,
             text=text,
+            tts_markup=tts_markup,
             audio_code=audio_code,
             seed_material=seed_material,
+            frame_limit=speech_frame_limit,
+            motion_state=speech_motion_state,
+            timeline_start_ms=timeline_start_ms,
         )
 
     tier = TIERS[mint]
@@ -408,19 +396,12 @@ def generate_doll_motion(
                     gap = tick - cur_tick
 
         min_safe = _min_ticks(cur_pose, target, max_vels)
-        if gap < max(4, min_safe):
+        if gap < 4 or (mtype != "music" and gap < min_safe):
             continue
         if mtype == "music":
-            # Direct beat keyframe: let firmware interpolate smoothly without micro-step slicing
-            if gap > 16 and gap >= min_safe + 4:
-                dl = min(255, (gap - max(min_safe, 12)) // 2)
-                sp = gap - dl * 2
-                while sp > 199:
-                    raw_steps.append((cur_pose, 199, 0))
-                    sp -= 199
-                raw_steps.append((target, sp, dl))
-            else:
-                raw_steps.append((target, min(199, gap), 0))
+            from .motion_timing import append_arrival_move
+            target = append_arrival_move(raw_steps, target, gap,
+                                         move_ticks=min(gap, max(min_safe, 12)), max_velocities=max_vels[:4])
         else:
             move_ticks = max(4, min_safe, min(desired_speed, gap))
             hold_ticks = gap - move_ticks
@@ -476,10 +457,10 @@ def generate_doll_motion(
         _serialize_frame(p, sp, dl, audio_code if i == 0 else NO_AUDIO_CODE)
         for i, (p, sp, dl) in enumerate(raw_steps)
     )
-    engine_tag = f"{role}_dance_v1" if speech_cat is not None else "doll_motion_v1"
+    engine_tag = f"{role}_dance_v2" if speech_cat is not None else "doll_motion_v2"
     diagnostics = {
         "engine": engine_tag,
-        "doll_id": f"MINI-{role.upper()}",
+        "doll_id": doll_id_for_role(role),
         "continuous": True,
         "source_action": f"{engine_tag}:{mtype}_{mint}",
         "motion_type": mtype,
@@ -492,4 +473,11 @@ def generate_doll_motion(
         "clauses_count": len(clauses),
         "peaks_count": sum(len(c.peaks) for c in clauses),
     }
+    if mtype == "music":
+        from .motion_timing import arrival_diagnostics
+        diagnostics.update(arrival_diagnostics(raw_steps, [tick for tick, _, _ in anchors]))
+    if role == "eve" and mtype == "music":
+        from .dolls.eve import apply_chest_light_s4
+        lit_raw, light_diag = apply_chest_light_s4(binary, audio_path, duration_ms, algorithm="legacy")
+        return lit_raw, {**diagnostics, "chest_light": light_diag}
     return binary, diagnostics

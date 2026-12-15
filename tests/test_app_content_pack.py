@@ -92,3 +92,85 @@ class PrivatePackTests(BatchTests):
    for asset in (own,own['action']):
     raw,_=manager.asset(act['activation_id'],headers,f"v60000/{asset['file']}");self.assertEqual(len(raw),asset['bytes'])
    with self.assertRaises(Problem):manager.asset(act['activation_id'],headers,f'v60000/full/wb_greeting_01/0{2-role_index}_{other_name}.mp3')
+ def test_edited_blessing_generates_fresh_tts_tags_before_synthesis_and_uses_legacy_motion(self):
+  seen_tts=[]
+  base_tts=self.app.tts_provider
+  def capture_tts(text,model,voice,emotion,rate):
+   seen_tts.append({'text':text,'model':model,'emotion':emotion})
+   return base_tts(text,model,voice,emotion,rate)
+  tag_inputs=[]
+  def provider(messages):
+   sys_prompt=messages[0]['content']
+   payload=json.loads(messages[1]['content'])
+   if '情绪与拟声词标注师' in sys_prompt:
+    tag_inputs.append(payload)
+    lines=payload['lines']
+    return {'lines':[
+     {'index':1,'emotion':'empathetic','qwen_tts_text':'[empathetic]'+lines[0]['text']},
+     {'index':2,'emotion':'mischievously','qwen_tts_text':'[mischievously][giggles]'+lines[1]['text']},
+    ]},{}
+   return {'lines':[
+    {'speaker_id':'buzz','text':'老林生日快乐，今天你是全场最亮的星！','emotion':'excited','qwen_tts_text':'[excited]老林生日快乐，今天你是全场最亮的星！'},
+    {'speaker_id':'buzz','text':'祝你每天都开开心心，好运连连！','emotion':'excited','qwen_tts_text':'[excited]祝你每天都开开心心，好运连连！'},
+   ]},{}
+  self.app.provider=provider;self.app.tts_provider=capture_tts
+  manager=AppContent(self.app,Accounts())
+  body={'device':{'sn':'TESTSN1','doll_id':'MINI-BUZZ'},'partner':None,'creation_request':'老林生日祝福'}
+  with patch('studio.app_content.threading.Thread'):
+   id=manager.create('owner',{},body,'edit-tag-test-key')['content_id']
+  manager.generate(id)
+  draft=manager.detail(id,'owner');self.assertEqual(draft['status'],'draft')
+  edited_lines=[
+   {'speaker_id':'buzz','text':'谢谢你一直默默照顾大家，真的辛苦了。','emotion':'excited'},
+   {'speaker_id':'buzz','text':'不过今晚蛋糕可别忘了分我一块呀！','emotion':'excited'},
+  ]
+  saved=manager.edit('owner',{},id,{'revision':draft['revision'],'title':'暖心祝福','lines':edited_lines,'background_music':'温暖'})
+  with patch('studio.app_content.threading.Thread'):
+   manager.confirm('owner',{},id,{'revision':saved['revision']},'edit-tag-confirm-key')
+  manager.synthesize(id)
+  ready=manager.detail(id,'owner');self.assertEqual(ready['status'],'ready',ready)
+  self.assertEqual(len(tag_inputs),1)
+  self.assertNotIn('emotion',tag_inputs[0]['lines'][0])
+  self.assertEqual([l['text'] for l in ready['lines']],[l['text'] for l in edited_lines])
+  self.assertEqual([l['emotion'] for l in ready['lines']],['empathetic','mischievously'])
+  self.assertEqual(seen_tts,[
+   {'text':'[empathetic]谢谢你一直默默照顾大家，真的辛苦了。','model':'qwen-audio-3.1-tts-flash','emotion':'empathetic'},
+   {'text':'[mischievously][giggles]不过今晚蛋糕可别忘了分我一块呀！','model':'qwen-audio-3.1-tts-flash','emotion':'mischievously'},
+  ])
+  w=manager.custom.get(manager.row(id)['work_id'])
+  manifest=json.loads(next(manager.pack(w).glob('v*/manifest.json')).read_text())
+  for line in manifest['scripts'][0]['source_lines']:
+   self.assertEqual(line['action_diagnostics']['engine'],'buzz_speech_v1')
+   self.assertTrue(line['action_diagnostics']['continuous'])
+   self.assertNotIn('emotion_archetype',line['action_diagnostics'])
+ def test_blessing_refine_updates_draft_from_edited_lines(self):
+  seen=[]
+  def provider(messages):
+   ctx=json.loads(messages[1]['content']);seen.append(ctx)
+   if ctx.get('action')=='refine':
+    return {'background_music':'开心','lines':[
+     {'speaker_id':'buzz','text':'老林四十三岁啦，今天你最帅气！','emotion':'excited','qwen_tts_text':'[excited]老林四十三岁啦，今天你最帅气！'},
+     {'speaker_id':'buzz','text':'祝你每天开心笑哈哈，钱包鼓鼓发大财！','emotion':'mischievously','qwen_tts_text':'[mischievously]祝你每天开心笑哈哈，钱包鼓鼓发大财！'},
+    ]},{}
+   return {'background_music':'温暖','lines':[
+    {'speaker_id':'buzz','text':'老林生日快乐，今天你是主角！','emotion':'excited','qwen_tts_text':'[excited]老林生日快乐，今天你是主角！'},
+    {'speaker_id':'buzz','text':'祝你天天开心，万事顺意！','emotion':'neutral','qwen_tts_text':'祝你天天开心，万事顺意！'},
+   ]},{}
+  self.app.provider=provider
+  manager=AppContent(self.app,Accounts())
+  body={'device':{'sn':'TESTSN1','doll_id':'MINI-BUZZ'},'partner':None,'creation_request':'老林生日祝福'}
+  with patch('studio.app_content.threading.Thread'):
+   id=manager.create('owner',{},body,'refine-create-key')['content_id']
+  manager.generate(id)
+  draft=manager.detail(id,'owner');self.assertEqual(draft['status'],'draft')
+  edited_lines=[{'speaker_id':'buzz','text':'老林43岁最帅，祝你发大财！','emotion':'neutral'}]
+  with patch('studio.app_content.threading.Thread'):
+   queued=manager.refine('owner',{},id,{'revision':draft['revision'],'title':'老林专属祝福','lines':edited_lines,'background_music':'节日'},'refine-action-key')
+  self.assertEqual(queued['status'],'queued')
+  manager.run_refine(id)
+  refined=manager.detail(id,'owner')
+  self.assertEqual(refined['status'],'draft')
+  self.assertEqual(refined['title'],'老林专属祝福')
+  self.assertEqual(refined['background_music'],'开心')
+  self.assertEqual(len(refined['lines']),2)
+  self.assertTrue(any(c.get('action')=='refine' and c['current_draft'][0]['text']=='老林43岁最帅，祝你发大财！' for c in seen))

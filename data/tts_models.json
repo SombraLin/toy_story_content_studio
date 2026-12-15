@@ -1,7 +1,7 @@
 [
   {
-    "id": "seed-audio-1.0",
-    "name": "火山 Seed-Audio · 角色声音＋氛围音效",
+    "id": "seed-audio-1.5",
+    "name": "火山 Seed-Audio 1.5 · 角色声音＋氛围音效",
     "voices": {
       "buzz": "volc-reference/buzz.mp3",
       "woody": "volc-reference/woody.mp3",
@@ -15,14 +15,26 @@
   },
   {
     "id": "cosyvoice-v3.5-plus",
-    "name": "CosyVoice 3.5 Plus · 六角色原声",
+    "name": "CosyVoice 3.5 Plus · 全角色原声",
     "voices": {
       "lotso": "cosyvoice-v3.5-plus-lotso-49ffdf5a5c024a6499a4e7e904ed3cc5",
       "rex": "cosyvoice-v3.5-plus-rex-c008de89e1124f1196d351d13b09412d",
       "buzz": "cosyvoice-v3.5-plus-basi-c089616919d0464eb820fad3154a8d6b",
       "woody": "cosyvoice-v3.5-plus-hudi-a528aa91d91e4beab1ef260045ed923e",
       "jessie": "cosyvoice-v3.5-plus-cuisi-b4d2df1e23a44c568e717df50519af00",
-      "alien": "cosyvoice-v3.5-plus-sanyan-81d62547475d47e0abf003cbb9136c4e"
+      "alien": "cosyvoice-v3.5-plus-sanyan-81d62547475d47e0abf003cbb9136c4e",
+      "eve": "cosyvoice-v3.5-plus-eve-76eecb8fbc604f02b1ad6d8bc08fa7d7",
+      "walle": "cosyvoice-v3.5-plus-wall-4328e5f8f4a14de4a8253e57e6af5ab0",
+      "shin_a1": "cosyvoice-v3.5-plus-xiaoxin-1ce29def63a44fd1980a8d3ef04209b6",
+      "shin_a2": "cosyvoice-v3.5-plus-xiaoxin-1ce29def63a44fd1980a8d3ef04209b6",
+      "shin_a3": "cosyvoice-v3.5-plus-xiaoxin-1ce29def63a44fd1980a8d3ef04209b6",
+      "shin_a4": "cosyvoice-v3.5-plus-xiaoxin-1ce29def63a44fd1980a8d3ef04209b6",
+      "maruko_wlgz": "cosyvoice-v3.5-plus-wanzi-2de095b4499040f6b00397ff53f58afe",
+      "maruko_wpjl": "cosyvoice-v3.5-plus-wanzi-2de095b4499040f6b00397ff53f58afe",
+      "maruko_wqgj": "cosyvoice-v3.5-plus-wanzi-2de095b4499040f6b00397ff53f58afe",
+      "maruko_wqbh": "cosyvoice-v3.5-plus-wanzi-2de095b4499040f6b00397ff53f58afe",
+      "minion_james": "cosyvoice-v3.5-plus-sanyan-81d62547475d47e0abf003cbb9136c4e",
+      "minion_henry": "cosyvoice-v3.5-plus-sanyan-81d62547475d47e0abf003cbb9136c4e"
     },
     "emotion_tags": false
   },

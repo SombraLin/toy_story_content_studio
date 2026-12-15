@@ -118,6 +118,62 @@ def quiet_gain(t,ranges):
 def _role_rig(role: str):
     """Return calibrated or catalog-derived joint rig (limits, velocities, poses) for any role."""
     r = (role or 'buzz').strip().lower()
+    if r == 'eve':
+        from .doll_motion import load_doll_catalog
+        from .woody_speech_motion import WoodyCatalog, PoseDef
+        dcat = load_doll_catalog('eve')
+        pool_all = (dcat.stand_joints,) + dcat.poses_low + dcat.poses_mid + dcat.poses_high
+        limits = tuple((min(p[j] for p in pool_all), max(p[j] for p in pool_all)) for j in range(48))
+        stand_4 = tuple(float(v) for v in dcat.stand_joints[:4])
+        cat_shim = WoodyCatalog(
+            stand_pose_id='stand',
+            max_joint_velocities=dcat.max_joint_velocities,
+            poses={'stand': PoseDef('stand', dcat.stand_joints, 'stand', 'center', 'mid', 0.0, ('stand',))},
+            limits=limits,
+        )
+        # EVE [s0=L_arm(10..170,stand=170), s1=R_arm(10..170,stand=170), s2=pitch(40..140,stand=50), s3=yaw(10..160,stand=95), s4=chest_light(0/1)]
+        return {
+            'cat': cat_shim, 'limits': limits, 'max_vels': dcat.max_joint_velocities,
+            'stand_full': dcat.stand_joints, 'stand': stand_4,
+            'vel_table': (360., 360., 220., 280.), 'accel': 2200.,
+            'base': (155., 155., 55., 95.), 'ready': (25., 25., 115., 95.),
+            'hits': ((155., 155., 120., 95.), (155., 45., 95., 50.), (45., 155., 95., 140.), (155., 155., 115., 95.), (25., 25., 130., 95.)),
+            'motifs': (
+                ((35., 35., 120., 95.), (155., 155., 45., 95.)),
+                ((30., 155., 105., 40.), (145., 160., 50., 70.)),
+                ((155., 30., 105., 150.), (160., 145., 50., 120.)),
+            ),
+            'intro': ((120., 155., 70., 75.), (85., 125., 90., 115.), (120., 75., 100., 75.), (25., 25., 115., 95.)),
+            'arm_indices': (0, 1),
+        }
+    if r == 'walle':
+        from .doll_motion import load_doll_catalog
+        from .woody_speech_motion import WoodyCatalog, PoseDef
+        dcat = load_doll_catalog('walle')
+        pool_all = (dcat.stand_joints,) + dcat.poses_low + dcat.poses_mid + dcat.poses_high
+        limits = tuple((min(p[j] for p in pool_all), max(p[j] for p in pool_all)) for j in range(48))
+        stand_4 = tuple(float(v) for v in dcat.stand_joints[:4])
+        cat_shim = WoodyCatalog(
+            stand_pose_id='stand',
+            max_joint_velocities=dcat.max_joint_velocities,
+            poses={'stand': PoseDef('stand', dcat.stand_joints, 'stand', 'center', 'mid', 0.0, ('stand',))},
+            limits=limits,
+        )
+        # WALL-E [s0=L_arm(10..155,stand=155), s1=R_arm(10..155,stand=155), s2=head_pitch(10..140,stand=70), s3=head_yaw(10..150,stand=90)]
+        return {
+            'cat': cat_shim, 'limits': limits, 'max_vels': dcat.max_joint_velocities,
+            'stand_full': dcat.stand_joints, 'stand': stand_4,
+            'vel_table': (320., 320., 220., 260.), 'accel': 2000.,
+            'base': (145., 145., 70., 90.), 'ready': (25., 25., 115., 90.),
+            'hits': ((145., 145., 25., 90.), (145., 45., 40., 45.), (45., 145., 40., 135.), (145., 145., 25., 90.), (25., 25., 125., 90.)),
+            'motifs': (
+                ((35., 35., 115., 90.), (145., 145., 30., 90.)),
+                ((30., 145., 105., 40.), (135., 150., 40., 68.)),
+                ((145., 30., 105., 140.), (150., 135., 40., 112.)),
+            ),
+            'intro': ((115., 145., 55., 70.), (80., 115., 95., 110.), (115., 70., 85., 70.), (25., 25., 115., 90.)),
+            'arm_indices': (0, 1),
+        }
     if r == 'lotso':
         from .doll_motion import load_doll_catalog
         from .woody_speech_motion import WoodyCatalog, PoseDef

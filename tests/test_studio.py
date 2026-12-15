@@ -79,7 +79,7 @@ class HTTPTest(unittest.TestCase):
  def request(self,path,data=None,headers=None):
   h={'Content-Type':'application/json','X-Studio-Request':'1',**(headers or {})};req=urllib.request.Request(self.base+path,data=json.dumps(data).encode() if data is not None else None,headers=h)
   return self.client.open(req,timeout=5)
- def login(self):self.request('/api/login',{'code':'test-access-code-123456'}).close()
+ def login(self):self.request('/api/auth/setup',{'code':'test-access-code-123456','username':'test.admin','name':'测试管理员','password':'test-password-123456'}).close()
  def test_auth_csrf_and_read_only_endpoints(self):
   with self.assertRaises(urllib.error.HTTPError) as e:self.request('/api/catalog')
   self.assertEqual(e.exception.code,401);self.login()

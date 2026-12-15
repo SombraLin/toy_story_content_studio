@@ -1,0 +1,32 @@
+{
+  "algorithm": "co_speech_gesture_v4",
+  "published_dialogue_contents": 139,
+  "peer_contents": 136,
+  "peer_solo": 45,
+  "peer_pair": 91,
+  "peer_lines": 470,
+  "app_dialogue_contents": 3,
+  "speech_segments": 473,
+  "roles": {
+    "woody": 192,
+    "buzz": 180,
+    "lotso": 24,
+    "alien": 24,
+    "rex": 24,
+    "jessie": 26
+  },
+  "max_speaking_still_ms": 4000,
+  "min_opening_amplitude": 0.9492753623188406,
+  "all_audio_bytes_preserved": true,
+  "all_dialogue_text_and_timing_preserved": true,
+  "all_asset_integrity_checks_passed": true,
+  "app_visibility_preserved": true,
+  "music_audiobooks_and_inactive_history_unchanged": true,
+  "peer_inventory_errors": [],
+  "peer_version_range": [
+    50200,
+    50335
+  ],
+  "backup": "/opt/aliyun_realtime_dual/backups/dialogue-motion-all-ff5c2426ed224d33a725db75bd9555b7",
+  "release_id": "realtime-19780-20261211T030551Z-bcc9f69c6502"
+}

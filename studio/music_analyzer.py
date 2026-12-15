@@ -12,7 +12,7 @@ def _percentile(sorted_vals: list[float], pct: float) -> float:
 
 
 def segment_phrases(analysis: dict, duration_ms: int, beats_per_phrase: int = 8) -> list[dict]:
-    """Group beats into bar-aligned musical phrases and tag each phrase as intro/verse/chorus/outro."""
+    """Group beat phrases with acoustic-change overrides and heuristic energy labels."""
     dur_s = duration_ms / 1000.0
     beats = list(analysis.get("beats") or [])
     energy = analysis.get("energy") or []
@@ -24,24 +24,27 @@ def segment_phrases(analysis: dict, duration_ms: int, beats_per_phrase: int = 8)
         while t < dur_s:
             beats.append(t)
             t += step
+    # Keep musical phrasing for variety, but split at evidenced acoustic
+    # changes so averaging eight beats cannot hide a local entrance.
+    from .music_sections import segment_tempo_zones
+    boundaries = {0.: 'phrase_grid'}
+    for idx in range(beats_per_phrase, len(beats), beats_per_phrase):
+        if 0. < beats[idx] < dur_s:
+            boundaries[beats[idx]] = 'phrase_grid'
+    for zone in segment_tempo_zones(analysis, duration_ms):
+        if zone.get('boundary_origin') == 'spectral_change' and 0. < zone['start_s'] < dur_s:
+            boundaries[zone['start_s']] = 'spectral_change'
+    points = sorted(boundaries) + [dur_s]
     phrases: list[dict] = []
-    for idx in range(0, len(beats), beats_per_phrase):
-        chunk = beats[idx : idx + beats_per_phrase]
-        if not chunk:
-            continue
-        start_s = chunk[0]
-        end_s = beats[idx + beats_per_phrase] if idx + beats_per_phrase < len(beats) else dur_s
-        e0 = max(0, min(len(energy) - 1, int(round(start_s / hop_s)))) if energy else 0
-        e1 = max(e0 + 1, min(len(energy), int(round(end_s / hop_s)))) if energy else 0
-        e_mean = (sum(energy[e0:e1]) / max(1, e1 - e0)) if energy else 0.5
-        phrases.append({
-            "index": len(phrases),
-            "start_s": round(start_s, 3),
-            "end_s": round(min(dur_s, end_s), 3),
-            "beats": chunk,
-            "energy_mean": round(e_mean, 3),
-            "section": "verse",
-        })
+    for start_s, end_s in zip(points, points[1:]):
+        e0 = max(0, min(len(energy), round(start_s / hop_s)))
+        e1 = max(e0, min(len(energy), round(end_s / hop_s)))
+        e_mean = sum(energy[e0:e1]) / max(1, e1 - e0) if energy else .5
+        phrases.append({'index': len(phrases), 'start_s': round(start_s, 3),
+                        'end_s': round(end_s, 3), 'beats': [b for b in beats if start_s <= b < end_s],
+                        'energy_mean': round(e_mean, 3), 'section': 'verse',
+                        'boundary_origin': boundaries[start_s]})
+
     if not phrases:
         return phrases
     energies = sorted(p["energy_mean"] for p in phrases)
@@ -71,7 +74,10 @@ def classify_music_type(analysis: dict) -> str:
     energy = analysis.get("energy") or []
     active_ratio = sum(1 for v in active if v >= 0.5) / max(1, len(active))
     e_sorted = sorted(energy)
-    energy_contrast = (_percentile(e_sorted, 90) - _percentile(e_sorted, 20)) if e_sorted else 0.0
+    energy_p20 = _percentile(e_sorted, 20) if e_sorted else 0.5
+    energy_p50 = _percentile(e_sorted, 50) if e_sorted else 0.5
+    energy_p90 = _percentile(e_sorted, 90) if e_sorted else 0.5
+    energy_contrast = (energy_p90 - energy_p20) if e_sorted else 0.0
     feats = analysis.get("timbre_features") or []
     rms = analysis.get("rms_envelope") or []
 
@@ -122,8 +128,28 @@ def classify_music_type(analysis: dict) -> str:
     # High contrast with substantial quiet/build-up passages -> dramatic arrangement
     if confidence >= 0.40 and 0.30 <= active_ratio < 0.70 and energy_contrast >= 0.45:
         return "dramatic"
+    # Warm/calm mid-slow songs with steady light drums or acoustic strumming (e.g. ballad/folk/ambient):
+    # avoid routing <110 BPM low-brightness or quiet-passage tracks into high-energy EDM/pop dance!
+    low_hi_ratio = (low / max(1e-4, high)) if has_timbre else 0.0
+    if bpm < 110.0 and ((e_sorted and energy_p20 < 0.20) or (has_timbre and low_hi_ratio >= 2.0)):
+        return "lyrical"
+    # Bright, playful mid-upbeat tracks (nursery/cartoon/cheerful pop) without heavy rock/sub-bass grit
+    if (
+        has_timbre
+        and 105.0 <= bpm <= 138.0
+        and confidence >= 0.35
+        and prominence >= 0.25
+        and percussiveness < 0.72
+        and (high / max(1e-4, low) >= 0.55 or mid / max(1e-4, low) >= 1.05)
+    ):
+        return "kids_playful"
     # Strong steady beat & high continuous energy -> energetic dance / EDM / upbeat pop
-    if confidence >= 0.45 and prominence >= 0.30 and active_ratio >= 0.70:
+    if (
+        confidence >= 0.45
+        and prominence >= 0.30
+        and active_ratio >= 0.70
+        and (bpm >= 112.0 or (e_sorted and energy_p50 >= 0.45))
+    ):
         return "energetic_dance"
     # Relaxed Jazz / Lo-Fi / R&B chill groove
     if (
@@ -162,7 +188,18 @@ def analyze_music_profile(audio_path, duration_ms: int, start_ms: int = 0, _anal
 
 def recommend_algorithm(profile: dict, role: str, mode: str = "solo") -> str:
     if mode != "solo":
-        return "legacy"
+        dual_mapping = {
+            "lyrical": "dual_lyrical_sway",
+            "audiobook": "dual_lyrical_sway",
+            "jazz_chill": "dual_lyrical_sway",
+            "hiphop": "dual_hiphop_battle",
+            "rock": "dual_rock_anthem",
+            "kids_playful": "dual_kids_playful",
+            "energetic_dance": "dual_dance",
+            "pop_groove": "dual_dance",
+            "dramatic": "dual_rock_anthem",
+        }
+        return dual_mapping.get(profile.get("music_type", ""), "dual_dance")
     supported = {a["id"] for a in algorithms() if a.get("type") == "music" and role in a.get("roles", [])}
     if not supported:
         return "legacy"

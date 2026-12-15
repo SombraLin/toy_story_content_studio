@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>舵机与动作调试台 · 玩具剧场</title>
-<link rel="stylesheet" href="style.css?v=20261126-daw-debug">
-<script src="studio-shell.js?v=20261202-1" defer></script><script src="servo-debug.js?v=20261126-daw-debug" defer></script>
+<link rel="stylesheet" href="style.css?v=20261209-pyramid-v1">
+<script src="studio-shell.js?v=20261202-1" defer></script><script src="staff-login.js?v=20261202-accounts" defer></script><script src="motion-editor.js?v=20261208-timewarp-v1" defer></script><script src="group-editor.js?v=20261203-group-v3" defer></script><script src="servo-debug.js?v=20261210-track-editor-v1" defer></script>
 <link rel="stylesheet" href="studio-shell.css?v=20261202-1"></head>
 <body>
 <header data-studio-shell></header>
 <main class="sd-page">
  <div class="sd-topbar panel">
   <h1>实机舵机与动作调试台（WS 长连接）</h1>
-  <div class="ce-toolbar"><label>已连服务器设备 (SN)<select id="sdDevice"></select></label><button id="sdRefresh" class="button secondary" type="button">刷新设备</button><button id="sdBind" class="button primary" type="button">绑定并控制</button><label>玩偶型号<select id="sdDoll"></select></label><span id="sdStatus" class="publication-status" role="status">未连接</span></div>
+  <div class="ce-toolbar"><label>已绑定设备<select id="sdDevice"></select></label><input id="sdPairCode" type="text" inputmode="numeric" maxlength="4" placeholder="4位配对码" style="width:96px"><button id="sdPairBind" class="button primary" type="button">配对绑定</button><button id="sdPairUnbind" class="button secondary" type="button">解绑</button><button id="sdRefresh" class="button secondary" type="button">刷新</button><label>玩偶型号<select id="sdDoll"></select></label><span id="sdStatus" class="publication-status" role="status">未连接</span></div>
  </div>
- <section id="sdLogin" class="panel" hidden><form id="sdLoginForm"><label>平台访问码<input id="sdCode" type="password" autocomplete="current-password" required minlength="16"></label><button class="button primary" type="submit">登录</button></form></section>
+ <section id="sdLogin" class="panel" hidden><form method="post" id="sdLoginForm"><label>员工账号<input id="staffUsername" type="text" autocomplete="username" required maxlength="40" placeholder="请输入员工账号"></label><label>密码<input id="sdCode" type="password" autocomplete="current-password" required></label><button class="button primary" type="submit">登录</button></form></section>
  <section id="sdWorkspace" class="sd-stack" hidden>
    <section class="panel">
     <div class="ce-toolbar sd-pub-bar">
@@ -32,9 +32,11 @@
       <label>内容类型<select id="sdGenType"><option value="dialogue">对白 / 故事</option><option value="music">音乐 / 舞蹈</option></select></label>
       <label>动作策略<select id="sdGenAlgo"></select></label>
       <label>作品标题<input id="sdGenTitle" type="text" placeholder="发布到 App 时的标题"></label>
+      <label>发布范围<select id="sdPubVisibility"><option value="beta" selected>SN 隔离（仅绑定 SN 可见）</option><option value="public">全网发布（所有用户可见）</option></select></label>
+      <label id="sdPubBetaSnWrap">隔离 SN<input id="sdPubBetaSn" type="text" placeholder="自动使用当前绑定 SN，多个逗号分隔" style="width:210px"></label>
      </div>
      <div id="sdGenAdv" class="ce-toolbar" hidden>
-      <label>动作幅度<select id="sdGenAmp"><option value="0.7">0.70</option><option value="0.85">0.85</option><option value="1" selected>1.00</option><option value="1.15">1.15</option><option value="1.25">1.25</option></select></label>
+      <label>动作幅度<select id="sdGenAmp"><option value="0.55">小 (55%)</option><option value="0.8">中 (80%)</option><option value="1" selected>大 (100%)</option></select></label>
       <label>节拍倍率<select id="sdGenPace"><option value="normal">原速</option><option value="half">半速</option></select></label>
       <label>同步微调(ms)<input id="sdGenOffset" type="number" min="-1000" max="1000" step="50" value="0"></label>
       <label>帧编码<select id="sdGenEnc"><option value="keyframes">关键帧</option><option value="dense">逐帧</option></select></label>
@@ -48,40 +50,99 @@
     </div>
     <div class="release-actions"><button id="sdRegenBtn" class="button secondary" type="button">重新生成动作</button><button id="sdRegenPlayBtn" class="button primary" type="button">生成并实机播放</button><button id="sdDevicePlay" class="button secondary" type="button">实机联动播放</button><button id="sdDeviceStop" class="button secondary" type="button">停止设备</button><button id="sdPublishBtn" class="button primary" type="button">直接发布到 App</button><button id="sdClearTrack" class="button secondary" type="button">清空轨道</button></div>
    </section>
-   <section class="panel">
+   <div id="sdTrackEditor" class="sd-track-editor">
+   <section class="panel sd-track-panel">
     <div class="sd-tl-header">
-     <h2>音频与动作轨道</h2>
+     <div class="sd-tl-heading"><h2>音频与动作轨道</h2><button id="sdFullscreen" class="button secondary" type="button" aria-controls="sdTrackEditor" aria-pressed="false">全屏编辑</button></div>
      <div class="ce-toolbar">
       <button id="sdZoomOut" class="button secondary" type="button">−</button><span id="sdZoomLabel" class="micro">80 px/s</span><button id="sdZoomIn" class="button secondary" type="button">+</button>
-      <button id="sdWebPlay" class="button secondary" type="button">▶ 网页试听</button><button id="sdWebPause" class="button secondary" type="button">⏸ 暂停</button><button id="sdWebStop" class="button secondary" type="button">⏹ 停止</button>
+      <button id="sdWebPlay" class="button secondary" type="button" title="空格键播放/暂停">▶ 网页试听</button><button id="sdWebPause" class="button secondary" type="button" title="空格键暂停并定位当前帧">⏸ 暂停</button><button id="sdWebStop" class="button secondary" type="button">⏹ 停止</button>
+      <label class="sd-snap-label" title="网页试听时将动作帧推送到设备 RAM 同步播放，空格暂停即停"><input id="sdSyncDevicePlay" type="checkbox" checked>试听联动实机</label>
       <button id="sdDownloadSh" class="button secondary" type="button">下载 .sh</button>
+      <span class="sd-editor-device-controls"><button id="sdEditorDevicePlay" class="button secondary" type="button">实机联动播放</button><button id="sdEditorDeviceStop" class="button secondary" type="button">停止设备</button></span>
      </div>
     </div>
+    <span id="sdFullscreenHint" class="micro" role="status" hidden></span>
+    <div class="sd-editor-tools ce-toolbar">
+     <button id="sdFineTuneToggle" class="button secondary" type="button" aria-pressed="false" title="开启后：按空格播放/暂停定位帧，调整右侧滑块或时长自动写入当前帧并缓存">✏️ 逐帧微调模式：关</button>
+     <button id="sdGenerateNewAction" class="button primary" type="button" hidden title="将所有缓存的微调帧编译为新动作 .sh，可直接下载、实机播放或发布">✨ 生成新动作</button>
+     <button id="sdDiscardFineTune" class="button secondary" type="button" hidden title="恢复为微调前的原始动作">放弃微调</button>
+     <span id="sdFineTuneBadge" class="sd-finetune-badge" hidden></span>
+     <label id="sdEditModeWrap">编辑模式<select id="sdEditMode"><option value="group">组编排模式 · 动作组</option><option value="simple">普通模式 · 关键动作</option><option value="professional">专业模式 · 帧与曲线</option></select></label>
+     <span id="sdGroupTools" class="ce-toolbar" hidden>
+      <button id="sdGroupSplit" class="button secondary" type="button" title="在当前播放头位置将段落一分为二">✂ 在播放头拆分段落</button>
+      <label class="sd-snap-label"><input id="sdGroupLoop" type="checkbox">循环试播选中段</label>
+      <button id="sdGroupAutoReplan" class="button secondary" type="button">重新自动分段</button>
+     </span>
+     <span id="sdKeyTools" class="ce-toolbar">
+      <button id="sdAnalyzeKeys" class="button secondary" type="button">智能标记重音 / 节奏变化</button>
+      <button id="sdAddKey" class="button secondary" type="button">在播放头添加关键点</button>
+      <label class="sd-snap-label"><input id="sdSnapBeat" type="checkbox" checked>吸附拍点</label>
+     </span>
+     <button id="sdUndo" class="button secondary" type="button" disabled>撤销</button><button id="sdRedo" class="button secondary" type="button" disabled>重做</button>
+    </div>
+    <p id="sdEditorSummary" class="micro" hidden></p>
+    <p id="sdEditError" class="sd-edit-error" role="alert" hidden></p>
     <audio id="sdWebAudio" preload="auto" hidden></audio>
     <div id="sdTimelineScroll" class="sd-tl-scroll">
      <div id="sdTimelineContent" class="sd-tl-content">
       <div id="sdPlayhead" class="sd-playhead"></div>
       <canvas id="sdRulerCanvas" height="24"></canvas>
       <canvas id="sdWaveCanvas" height="72"></canvas>
+      <div id="sdGroupTrack" class="sd-group-track" hidden aria-label="动作组编排轨道"></div>
+      <div id="sdKeyTrack" class="sd-key-track" aria-label="锁定关键动作轨道"></div>
+      <div id="sdTransitionTrack" class="sd-transition-track" aria-label="自动过渡区间"></div>
+      <canvas id="sdCurveCanvas" height="130" hidden aria-label="四关节运动曲线"></canvas>
       <div id="sdFrameTrack" class="sd-frame-track"></div>
      </div>
+    </div>
+    <div id="sdGroupInspector" class="ce-toolbar sd-group-inspector" hidden>
+     <strong id="sdSelectedGroup">动作段</strong>
+     <label>倍速<select id="sdGroupRate"><option value="0">待机静止 (0x)</option><option value="0.5">0.5x 慢摆</option><option value="1">1x 律动</option><option value="2">2x 快拍</option></select></label>
+     <label>动作组合<select id="sdGroupMotif"></select></label>
+     <label>幅度<select id="sdGroupAmp"><option value="0.55">小 (55%)</option><option value="0.8">中 (80%)</option><option value="1">大 (100%)</option></select></label>
+     <button id="sdGroupPlay" class="button secondary" type="button">▶ 网页试听该段</button>
+     <button id="sdGroupDevicePlay" class="button primary" type="button">▶ 实机预览该段</button>
+     <button id="sdGroupMerge" class="button secondary" type="button">合并下一段</button>
+    </div>
+    <div id="sdKeyInspector" class="ce-toolbar" hidden>
+     <strong id="sdSelectedKey">关键点</strong>
+     <label>到位时间(秒)<input id="sdKeyArrival" type="number" min="0.05" step="0.05"></label>
+     <label>准备时长(秒)<input id="sdKeyEntry" type="number" min="0.05" step="0.05"></label>
+     <label>停留时长(秒)<input id="sdKeyHold" type="number" min="0" step="0.05"></label>
+     <label>类型<select id="sdKeyKind"><option value="beat">重音</option><option value="boundary">节奏变化</option><option value="manual">手动</option></select></label>
+     <button id="sdApplyKey" class="button secondary" type="button">应用时间设置</button>
+    </div>
+    <div id="sdTransitionInspector" class="ce-toolbar sd-transition-inspector" hidden>
+     <strong id="sdSelectedTransition">过渡区间</strong>
+     <label>替换动作模板<select id="sdTransTemplate"><option value="auto">自动过渡（保持原算法）</option></select></label>
+     <label>幅度<select id="sdTransAmp"><option value="0.6">小 (60%)</option><option value="0.8">中 (80%)</option><option value="1" selected>大 (100%)</option></select></label>
+     <label>节奏<select id="sdTransSpeed"><option value="0.7">偏慢 (0.7x)</option><option value="1" selected>标准 (1.0x)</option><option value="1.35">偏快 (1.35x)</option></select></label>
+     <label id="sdTransS4Wrap" hidden>胸灯(s4)<select id="sdTransS4"><option value="auto">跟随模板</option><option value="off">常灭</option><option value="pulse">随拍闪烁</option><option value="on">常亮</option></select></label>
+     <button id="sdApplyTransition" class="button primary" type="button">应用模板到该区间</button>
+     <button id="sdRestoreTransition" class="button secondary" type="button">恢复自动过渡</button>
+     <button id="sdPlayTransition" class="button secondary" type="button">▶ 试听该区间</button>
     </div>
     <div class="ce-toolbar">
      <span id="sdTimeInfo" class="micro">00:00.00 / 00:00.00</span>
      <span id="sdFrameInfo" class="micro">0 帧 · 0.00 秒</span>
-     <button id="sdInsertBefore" class="button secondary" type="button">前插帧</button>
-     <button id="sdInsertAfter" class="button secondary" type="button">后插帧</button>
-     <button id="sdDupFrame" class="button secondary" type="button">复制帧</button>
-     <button id="sdUpdateFrame" class="button secondary" type="button">更新选中帧</button>
-     <button id="sdDelFrame" class="button secondary" type="button">删除帧</button>
+     <button id="sdInsertBefore" class="button secondary" type="button">播放头前添加关键点</button>
+     <button id="sdInsertAfter" class="button secondary" type="button">播放头后添加关键点</button>
+     <button id="sdDupFrame" class="button secondary" type="button">复制关键点</button>
+     <button id="sdUpdateFrame" class="button secondary" type="button">将当前姿态应用到关键点</button>
+     <button id="sdDelFrame" class="button secondary" type="button">删除关键点</button>
     </div>
+    <div class="ce-toolbar sd-project-toolbar"><button id="sdSaveProject" class="button primary" type="button">保存编辑项目</button><select id="sdProjectSelect" aria-label="已保存编辑项目"><option value="">选择编辑项目</option></select><button id="sdLoadProject" class="button secondary" type="button">打开项目</button><button id="sdExportProject" class="button secondary" type="button">导出项目 JSON</button><button id="sdImportProject" class="button secondary" type="button">导入项目 JSON</button><input id="sdProjectFile" type="file" accept=".json,application/json" hidden></div>
    </section>
-   <section class="panel">
+   <section class="panel sd-pose-panel">
     <h2>实时舵机控制</h2>
-    <div class="ce-toolbar"><label>速度(ticks)<input id="sdSpeed" type="number" min="1" max="199" value="8"></label><label>保持(100ms)<input id="sdDelay" type="number" min="0" max="255" value="0"></label><label>循环标志<input id="sdLoop" type="number" min="0" max="255" value="0"></label></div>
+    <p id="sdEditorStatus" class="publication-status" role="status" hidden></p>
+    <div class="ce-toolbar"><label>动作时长(50ms)<input id="sdSpeed" type="number" min="1" max="199" value="8"></label><label>保持(100ms)<input id="sdDelay" type="number" min="0" max="255" value="0"></label><label>循环标志<input id="sdLoop" type="number" min="0" max="255" value="0"></label></div>
     <div id="sdSliders" class="sd-sliders"></div>
+    <div id="sdS4Wrap" class="sd-s4-row" hidden></div>
     <div class="release-actions"><button id="sdStand" class="button secondary" type="button">一键归位</button><button id="sdStop" class="button secondary" type="button">急停</button><button id="sdSend" class="button primary" type="button">发送当前姿态</button></div>
    </section>
+   </div>
  </section>
 </main>
 </body>

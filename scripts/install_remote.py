@@ -3,6 +3,10 @@
 import csv,grp,hashlib,json,os,pwd,shutil,sqlite3,subprocess,sys,tarfile,time,urllib.request
 from pathlib import Path
 archive=Path(sys.argv[1]);access=Path(sys.argv[2]);base=Path('/opt/toy_story_content_studio')
+secrets_dir=None
+if '--secrets-dir' in sys.argv:
+ idx=sys.argv.index('--secrets-dir')
+ if idx+1<len(sys.argv):secrets_dir=Path(sys.argv[idx+1])
 def ensure_no_active_jobs():
  db=Path('/var/lib/toy_story_content_studio/studio.sqlite3')
  if db.exists():
@@ -21,11 +25,20 @@ ensure_no_active_jobs()
 ensure_no_private_jobs()
 subprocess.run(['id','toy-content'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0 or subprocess.run(['useradd','--system','--no-create-home','--shell','/usr/sbin/nologin','toy-content'],check=True)
 uid=pwd.getpwnam('toy-content').pw_uid;gid=grp.getgrnam('toy-content').gr_gid
-secret=Path('/etc/toy_story_content_studio');secret.mkdir(mode=0o750,exist_ok=True);os.chown(secret,0,gid)
-data=Path('/var/lib/toy_story_content_studio');data.mkdir(mode=0o750,exist_ok=True);os.chown(data,uid,gid)
+secret=Path('/etc/toy_story_content_studio');secret.mkdir(mode=0o750,exist_ok=True);os.chmod(secret,0o750);os.chown(secret,0,gid)
+data=Path('/var/lib/toy_story_content_studio');data.mkdir(mode=0o750,exist_ok=True);os.chmod(data,0o750);os.chown(data,uid,gid)
+# Create runtime audio parents with the same identity as the systemd service.
+for folder in (data/'app-private', data/'app-private/dialogue'):
+ folder.mkdir(mode=0o700,exist_ok=True);os.chown(folder,uid,gid);os.chmod(folder,0o700)
+def install_secret_file(src,dst):
+ temp=dst.with_suffix('.pending');shutil.copyfile(src,temp);os.chmod(temp,0o640);os.chown(temp,0,gid);os.replace(temp,dst)
+if secrets_dir and secrets_dir.is_dir():
+ for fname in ('access-code','qwen.json','volc.json','oss.json'):
+  src=secrets_dir/fname
+  if src.is_file():install_secret_file(src,secret/fname)
 code=secret/'access-code'
-if not code.exists():shutil.copyfile(access,code)
-os.chmod(code,0o640);os.chown(code,0,gid)
+if not code.exists() and access.is_file():install_secret_file(access,code)
+if code.exists():os.chmod(code,0o640);os.chown(code,0,gid)
 config=secret/'qwen.json'
 if not config.exists():
  with open('/opt/aliyun_realtime_dual/aliyun_apikey.csv',encoding='utf-8-sig',newline='') as f:rows=list(csv.reader(f))
@@ -36,7 +49,7 @@ if not config.exists():
  config.write_text(json.dumps(cfg));os.chmod(config,0o640);os.chown(config,0,gid)
 # Backfill the existing workspace binding without replacing administrator keys/endpoints.
 cfg=json.loads(config.read_text())
-if not cfg.get('workspace_id'):
+if not cfg.get('workspace_id') and Path('/opt/aliyun_realtime_dual/aliyun_apikey.csv').is_file():
  with open('/opt/aliyun_realtime_dual/aliyun_apikey.csv',encoding='utf-8-sig',newline='') as f:rows=list(csv.reader(f))
  v={r[0].strip():r[1].strip() for r in rows[1:] if len(r)>=2}
  if v.get('workspaceId'):
@@ -44,7 +57,7 @@ if not cfg.get('workspace_id'):
   cfg.setdefault('ws_url','wss://'+v['workspaceId']+'.cn-beijing.maas.aliyuncs.com/api-ws/v1/inference')
   temporary=config.with_suffix('.pending');temporary.write_text(json.dumps(cfg));os.chmod(temporary,0o640);os.chown(temporary,0,gid);os.replace(temporary,config)
 volc_config=secret/'volc.json'
-if len(sys.argv)>3:
+if len(sys.argv)>3 and sys.argv[3]!='--secrets-dir' and Path(sys.argv[3]).is_file():
  incoming=json.loads(Path(sys.argv[3]).read_text())
  from urllib.parse import urlsplit
  if not incoming.get('api_key') or urlsplit(incoming.get('endpoint','')).hostname!='openspeech.bytedance.com':raise ValueError('Invalid authorized Volc configuration')
@@ -60,10 +73,17 @@ with tarfile.open(archive) as tar:
 for name,digest in manifest['files'].items():
  if hashlib.sha256((release/name).read_bytes()).hexdigest()!=digest:raise ValueError('Release hash mismatch')
 for p in release.rglob('*'):p.chmod(0o755 if p.is_dir() else 0o644)
-release.chmod(0o755);base.chmod(0o755)
-venv=base/'venv'
-if not (venv/'bin/python').exists():subprocess.run(['python3','-m','venv',str(venv)],check=True)
-subprocess.run([str(venv/'bin/pip'),'install','--disable-pip-version-check','--quiet','-r',str(release/'requirements.txt')],check=True,timeout=120)
+base.chmod(0o755);(base/'releases').chmod(0o755);release.chmod(0o755)
+old_umask=os.umask(0o022)
+try:
+ venv=base/'venv'
+ if not (venv/'bin/pip').exists():
+  if venv.exists():shutil.rmtree(venv)
+  subprocess.run(['python3','-m','venv',str(venv)],check=True)
+ subprocess.run([str(venv/'bin/pip'),'install','--disable-pip-version-check','--quiet','-r',str(release/'requirements.txt')],check=True,timeout=120)
+ subprocess.run(['chmod','-R','a+rX',str(venv)],check=True)
+finally:
+ os.umask(old_umask)
 if not shutil.which('ffprobe'):raise RuntimeError('ffprobe is required for TTS validation')
 ensure_no_active_jobs()
 ensure_no_private_jobs()
@@ -76,12 +96,25 @@ try:
  tmp=base/'next';tmp.unlink(missing_ok=True);tmp.symlink_to(release);os.replace(tmp,current)
  shutil.copy2(release/'deploy/toy-story-content-studio.service',unit)
  shutil.copy2(release/'deploy/toy-story-content-publisher.service',publisher_unit)
+ import re
+ snippet.parent.mkdir(parents=True,exist_ok=True)
  shutil.copy2(release/'deploy/nginx.conf',snippet)
- content=site.read_text();include='        include /etc/nginx/snippets/toy-story-content-studio.conf;'
- if include.strip() not in content:
-  anchor='        server_name _;'
-  if content.count(anchor)!=1:raise ValueError('Nginx configuration requires a reviewed insertion point')
-  site.write_text(content.replace(anchor,anchor+'\n'+include))
+ include='include /etc/nginx/snippets/toy-story-content-studio.conf;'
+ if site.exists():
+  content=site.read_text()
+  if include not in content:
+   updated,replaced=re.subn(r'^([ \t]*server_name[ \t]+_;[ \t]*)$',lambda m:m.group(1)+'\n\t'+include,content,count=1,flags=re.M)
+   if replaced!=1:
+    updated,replaced=re.subn(r'^([ \t]*listen[ \t]+80[^;]*;[ \t]*)$',lambda m:m.group(1)+'\n\t'+include,content,count=1,flags=re.M)
+   if replaced!=1:raise ValueError('Nginx configuration requires a reviewed insertion point')
+   site.write_text(updated)
+ else:
+  site.parent.mkdir(parents=True,exist_ok=True)
+  site.write_text(f'server {{\n\tlisten 80 default_server;\n\tserver_name _;\n\t{include}\n}}\n')
+  enabled=Path('/etc/nginx/sites-enabled/default')
+  if not enabled.exists():
+   enabled.parent.mkdir(parents=True,exist_ok=True)
+   enabled.symlink_to(site)
  subprocess.run(['nginx','-t'],check=True)
  subprocess.run(['systemctl','daemon-reload'],check=True);subprocess.run(['systemctl','enable','--now','toy-story-content-studio.service'],check=True)
  subprocess.run(['systemctl','enable','toy-story-content-publisher.service'],check=True)

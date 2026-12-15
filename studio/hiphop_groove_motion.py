@@ -10,9 +10,12 @@ from .arranged_motion import _role_rig
 from .beat_dance import MAX_FRAMES, analyze_beats, append_hold_move, make_energy_gate
 from .human_choreo_motion import _role_choreo_bank
 from .motion_library import algorithms
+from .motion_timing import append_arrival_move, arrival_diagnostics, build_dynamic_beat_schedule
+from .music_analyzer import segment_phrases
+from .music_sections import phrase_at, include_section_entrances
 from .woody_speech_motion import NO_AUDIO_CODE, TICK_MS, _serialize_frame, _validate
 
-ENGINE = "hiphop_groove_v1"
+ENGINE = "hiphop_groove_v2"
 
 
 def generate_hiphop_groove_motion(
@@ -26,7 +29,7 @@ def generate_hiphop_groove_motion(
     _analysis: dict | None = None,
 ) -> tuple[bytes, dict]:
     norm_role = (role or "buzz").strip().lower()
-    total_ticks = max(20, duration_ms // TICK_MS)
+    total_ticks = max(1, duration_ms // TICK_MS)
     duration_ms = total_ticks * TICK_MS
     path = Path(path)
 
@@ -43,7 +46,7 @@ def generate_hiphop_groove_motion(
     amp = min(1.0, amp_map.get(style.get("intensity", "intense"), 1.00) * float(style.get("amplitude", 1.0)))
 
     def scale_pose(pose4: tuple[float, ...], local_amp: float = 1.0) -> tuple[int, ...]:
-        eff = amp * local_amp
+        eff = max(0.62, amp * local_amp)
         return tuple(
             max(limits_4[j][0], min(limits_4[j][1], int(round(stand[j] + eff * (pose4[j] - stand[j])))))
             for j in range(4)
@@ -55,22 +58,17 @@ def generate_hiphop_groove_motion(
     cur_tick = steady_ticks
     cur_pose = stand_4
 
-    beats = analysis.get("beats") or []
     offset_s = style.get("sync_offset_ms", 0) / 1000.0
-    pace = 2 if style.get("pace") == "half" else 1
-    beat_ticks: list[int] = []
-    if analysis.get("reliable") and len(beats) >= 2:
-        for i in range(0, len(beats), pace):
-            tk = int(round((beats[i] + offset_s) / 0.05))
-            if tk >= cur_tick + 4 and tk <= total_ticks - 10:
-                if not beat_ticks or tk - beat_ticks[-1] >= 4:
-                    beat_ticks.append(tk)
-    else:
-        step_t = 12 * pace
-        tk = cur_tick + step_t
-        while tk <= total_ticks - 10:
-            beat_ticks.append(tk)
-            tk += step_t
+    pace_mode = "half" if style.get("pace") == "half" else "normal"
+    schedule = build_dynamic_beat_schedule(
+        analysis, duration_ms, offset_s=offset_s, cur_tick=cur_tick,
+        max_rate=2.0, min_rate=0.5, pace=pace_mode, allow_rest=True, tail_ticks=10, fallback_step_ticks=12,
+    )
+    beat_ticks = [tk for tk, _ in schedule]
+    rate_by_tick = {tk: r for tk, r in schedule}
+
+    phrases = segment_phrases(analysis, duration_ms)
+    beat_ticks = include_section_entrances(beat_ticks, phrases, offset_s, cur_tick, total_ticks, tail_ticks=10)
 
     # Distinct section beat styles: each section holds one unmistakable visual silhouette
     # before switching cleanly at a bar boundary (e.g. Right-arm -> Both-arms climax -> Left-arm -> Alt -> Both-arms).
@@ -117,61 +115,56 @@ def generate_hiphop_groove_motion(
         if ratio >= 0.80:
             return 1.00
         if ratio <= 0.45:
-            return 0.58
-        return 0.58 + 0.42 * ((ratio - 0.45) / 0.35)
+            return 0.72
+        return 0.72 + 0.28 * ((ratio - 0.45) / 0.35)
 
     section_log: list[dict] = []
-    prev_sec_idx = -1
+    previous_phrase_change = None
+    section_origin = 0
+    section_serial = 0
+    prev_sec_name = None
+    active_sec_name = section_order[0]
     vocal_gains_used: list[float] = []
 
     for idx, target_tick in enumerate(beat_ticks):
         if target_tick <= cur_tick:
             continue
-        t_s = target_tick * 0.05
+        t_s = target_tick * 0.05 - offset_s
+        rate = rate_by_tick.get(target_tick, 1.0)
         eg = energy_gate(t_s)
-        if eg <= 0.0:
+        if rate <= 0.0 or eg <= 0.0:
             if cur_pose != stand_4:
-                append_hold_move(steps, stand_4, target_tick - cur_tick, move_ticks=min(12, target_tick - cur_tick))
+                cur_pose = append_arrival_move(steps, stand_4, target_tick - cur_tick,
+                                               move_ticks=min(10, target_tick - cur_tick), max_velocities=max_vels)
                 cur_tick = target_tick
-                cur_pose = stand_4
             continue
 
-        sec_idx = min(len(section_order) - 1, idx // max(1, seg_beats))
-        sec_name = section_order[sec_idx]
-        if sec_idx != prev_sec_idx:
-            section_log.append({"section": sec_name, "start_beat": idx, "start_s": round(t_s, 2)})
-            prev_sec_idx = sec_idx
-
+        phrase = phrase_at(phrases, t_s)
+        changed = phrase.get('boundary_origin') == 'spectral_change' and phrase['index'] != previous_phrase_change
+        if changed or idx - section_origin >= seg_beats:
+            section_serial += 1
+            section_origin = idx
+            active_sec_name = section_order[min(len(section_order) - 1, section_serial)]
+        if changed:
+            previous_phrase_change = phrase['index']
+        if (changed and phrase['section'] == 'chorus') or rate >= 1.99:
+            active_sec_name = 'both_beat'
+        sec_name = active_sec_name
+        if sec_name != prev_sec_name or changed:
+            section_log.append({'section': sec_name, 'start_beat': idx, 'start_s': round(t_s, 2),
+                                'origin': 'spectral_change' if changed else 'phrase_variation'})
+            prev_sec_name = sec_name
         pat = section_patterns[sec_name]
-        key = pat[idx % len(pat)]
+        key = pat[(idx - section_origin) % len(pat)]
         vg = vocal_gain_at(t_s)
         vocal_gains_used.append(vg)
-        eff_eg = (0.88 + 0.12 * eg) * vg
+        eff_eg = (0.88 + 0.12 * eg) * vg * (0.85 if rate <= 0.51 else 1.0)
         raw_target = scale_pose(bank[key], local_amp=min(1.0, eff_eg))
 
         gap = target_tick - cur_tick
-        dt = gap * 0.05
-        # Never skip a beat: scale displacement smoothly if a joint travel exceeds velocity limit.
-        safe_scale = 1.0
-        for j in range(4):
-            diff = abs(raw_target[j] - cur_pose[j])
-            max_diff = max(1.0, (max_vels[j] - 20.0) * dt)
-            if diff > max_diff:
-                safe_scale = min(safe_scale, max_diff / diff)
-
-        if safe_scale < 1.0:
-            target = tuple(
-                max(limits_4[j][0], min(limits_4[j][1], int(round(cur_pose[j] + safe_scale * (raw_target[j] - cur_pose[j])))))
-                for j in range(4)
-            )
-        else:
-            target = raw_target
-
-        sp = gap
-        while sp > 199:
-            steps.append((cur_pose, 199, 0))
-            sp -= 199
-        steps.append((target, sp, 0))
+        # Crisp hip-hop snap: wait-before-move with capped travel ticks so every beat hits & freezes!
+        mv_cap = 8 if rate >= 1.99 else (12 if rate <= 0.51 else 10)
+        target = append_arrival_move(steps, raw_target, gap, move_ticks=min(gap, mv_cap), max_velocities=max_vels)
 
         cur_tick = target_tick
         cur_pose = target
@@ -212,6 +205,7 @@ def generate_hiphop_groove_motion(
         beat_count=len(beat_ticks),
         sections=section_log,
         vocal_gain_range=[round(min(vocal_gains_used), 2), round(max(vocal_gains_used), 2)] if vocal_gains_used else [1.0, 1.0],
+        **arrival_diagnostics(full_steps, beat_ticks),
         frames=len(full_steps),
         bytes=len(raw_bytes),
     )

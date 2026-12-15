@@ -19,6 +19,7 @@ Environment=STUDIO_QWEN_CONFIG=/etc/toy_story_content_studio/qwen.json
 Environment=STUDIO_ACCESS_CODE_FILE=/etc/toy_story_content_studio/access-code
 Environment=STUDIO_QWEN_MODEL=qwen-plus
 Environment=STUDIO_VOLC_CONFIG=/etc/toy_story_content_studio/volc.json
+Environment=STUDIO_OSS_CONFIG=/etc/toy_story_content_studio/oss.json
 ExecStart=/opt/toy_story_content_studio/venv/bin/python /opt/toy_story_content_studio/current/server.py
 Restart=on-failure
 RestartSec=3

@@ -50,7 +50,7 @@ async function generate(){
 }
 async function loadHistory(){const data=await api('api/history?'+query());const root=$('historyList');root.replaceChildren();if(!data.revisions.length&&!data.jobs.length){root.append(el('p','这里还没有历史。可以手动编写保存，或点击生成。','muted'));return;}for(const v of data.revisions){const box=el('div',undefined,'history-item');const text=el('div');text.append(el('strong',`版本 ${v.revision} · ${v.origin==='qwen'?'Qwen 生成':'手动保存'}`),el('small',`${new Date(v.created*1000).toLocaleString('zh-CN')} · ${v.data.title||'未命名对白'}`));const b=el('button','载入编辑','button secondary');b.onclick=()=>restore(v.data);box.append(text,b);root.append(box);}if(data.jobs.length)root.append(el('h3','生成请求记录（含未覆盖的结果）'));for(const j of data.jobs){const box=el('div',undefined,'history-item');const text=el('div');text.append(el('strong',(j.status==='completed'?'生成完成':j.status==='failed'?'生成失败':'正在生成')+' · '+(j.creative_intent==='follow_design'?'按用户设计改编':j.generation_mode==='new'?'另写一版':j.generation_mode==='polish'?'润色当前稿':'旧版生成')),el('small',`${new Date(j.created*1000).toLocaleString('zh-CN')} · ${j.model||''} · ${j.error||j.id.slice(0,8)}`));box.append(text);if(j.result){const b=el('button','载入结果','button secondary');b.onclick=()=>restore(j.result);box.append(b);}root.append(box);}}
 function restore(data){if(!canLeave())return;S.draft={...data,revision:S.draft.revision};drawDraft();dirty();refreshSpeechButtons();tab('dialogue');toast('已载入到编辑区；点击保存后才会替换当前稿件。');}
-$('loginForm').onsubmit=async event=>{event.preventDefault();$('loginError').textContent='';const b=event.target.querySelector('button');b.disabled=true;try{await api('api/login',{code:$('accessCode').value});$('accessCode').value='';await init();}catch(e){$('loginError').textContent=e.message;}finally{b.disabled=false;}};
+$('loginForm').onsubmit=async event=>{event.preventDefault();$('loginError').textContent='';const b=event.target.querySelector('button');b.disabled=true;try{await window.StudioLogin.login();$('accessCode').value='';await init();}catch(e){$('loginError').textContent=e.message;}finally{b.disabled=false;}};
 $('search').oninput=()=>{if(S.catalog)drawList();};
 for(const id of ['instructions','cardTitle','cardTranscript','cardMainline','cardNotes'])$(id).oninput=dirty;
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tab(b.dataset.tab);
@@ -65,13 +65,13 @@ function preference(key,value){try{if(value!==undefined)localStorage.setItem(key
 function drawModels(){
  const llm=$('llmModel');const selected=llm.value||preference('studio-llm')||S.catalog.model;llm.replaceChildren();
  for(const m of S.catalog.llm_models){const o=el('option',m.name);o.value=m.id;llm.append(o);}llm.value=[...llm.options].some(o=>o.value===selected)?selected:S.catalog.llm_models[0].id;
- const tts=$('ttsModel');const chosen=tts.value||preference('studio-tts')||'seed-audio-1.0';tts.replaceChildren();
+ const tts=$('ttsModel');const chosen=tts.value||preference('studio-tts')||'seed-audio-1.5';tts.replaceChildren();
  for(const m of S.catalog.tts_models){const supported=m.role_ids.includes(S.role)&&m.role_ids.includes(S.partner);const o=el('option',m.name+(supported?'':' · 当前 CP 音色未齐'));o.value=m.id;o.disabled=!supported;tts.append(o);}
  const valid=[...tts.options].filter(o=>!o.disabled);tts.value=valid.some(o=>o.value===chosen)?chosen:valid[0]?.value||'';
  $('voiceHint').textContent=isVolc()?`火山音频使用角色原声参考，默认加入贴合对白的氛围音效；Prompt 可通过每句旁的按钮修改。`:`语音自动绑定${role(S.role).short_name}和${role(S.partner).short_name}的专属音色。CosyVoice 使用角色音色；Qwen 3.1 还可使用台词语气。`;
  $('modelStatus').textContent=`${llm.value} · ${S.catalog.qwen_configured?'已配置':'待配置'}`;
 }
-function isVolc(){return $('ttsModel').value==='seed-audio-1.0';}
+function isVolc(){return ['seed-audio-1.0','seed-audio-1.5'].includes($('ttsModel').value);}
 function refreshSpeechButtons(){for(const button of document.querySelectorAll('.speech-button,.audio-prompt-button')){const card=button.closest('.line-card');button.disabled=S.busy||!(isVolc()?S.catalog?.volc_configured:S.catalog?.qwen_configured)||!$('ttsModel').value||!card.querySelector('textarea').value.trim();if(button.classList.contains('audio-prompt-button'))button.hidden=!isVolc();}document.querySelectorAll('.qwen-expression').forEach(n=>n.hidden=$('ttsModel').value!=='qwen-audio-3.1-tts-flash');document.querySelectorAll('.voice-label').forEach((n,i)=>n.textContent=role(S.draft.lines[i].speaker_id).short_name+(isVolc()?'原声参考':'专属音色'));}
 function showSpeech(index,info){const box=$('lines').children[index-1]?.querySelector('.speech-player');if(!box)return;box.replaceChildren();if(!info)return;const audio=el('audio');audio.controls=true;audio.preload='none';audio.src=info.url;const meta=el('div',undefined,'speech-meta');const link=el('a','下载 MP3');link.href=info.url;link.download=`${S.source}-${S.partner}-${index}.mp3`;meta.append(el('span',`${role(info.speaker_id).short_name} · ${(info.duration_ms/1000).toFixed(1)} 秒 · ${info.rate}×`),link);box.append(audio,meta);}
 async function loadSpeech(){if(!S.source||!$('ttsModel').value)return;const identity=[S.source,S.partner,$('ttsModel').value,$('ttsRate').value,$('llmModel').value].join('|');const q=new URLSearchParams({source:S.source,partner:S.partner,model:$('ttsModel').value,rate:$('ttsRate').value,prompt_model:$('llmModel').value});const data=await api('api/tts?'+q);if(identity!==[S.source,S.partner,$('ttsModel').value,$('ttsRate').value,$('llmModel').value].join('|'))return;data.lines.forEach((info,i)=>showSpeech(i+1,info));await loadPublication();}
@@ -95,8 +95,8 @@ function publicationGate(){
  const state=S.publication;const button=$('publish');if(!button)return;
  button.disabled=S.busy||S.dirty||!state?.eligible||state?.latest?.status==='building'||state?.current_published;
  if(S.busy)return;
- button.textContent=state?.current_published?'此稿已上架':'发布新内容';
- $('publicationStatus').textContent=S.dirty?'尚未发布：当前修改未保存。可直接点击“生成当前 CP 对白”；发布前再保存并合成音频。':!state?'正在检查发布条件…':state.latest?.status==='building'?'正在发布，请等待完成后刷新查看。':state.current_published?`已发布 · v${(state.published?.version||state.latest?.result?.version)} · 原声完整结束后自动续演`:state.reason|| (state.latest?.status==='failed'?`上次发布失败：${state.latest.error}`:'四句音频已齐全，可发布为独立内容；已有内容继续保留。');
+ button.textContent=state?.current_published?'此稿已入库':'发布到内容平台';
+ $('publicationStatus').textContent=S.dirty?'尚未发布：当前修改未保存。可直接点击“生成当前 CP 对白”；发布前再保存并合成音频。':!state?'正在检查发布条件…':state.latest?.status==='building'?'正在发布，请等待完成后刷新查看。':state.current_published?`已发布 · v${(state.published?.version||state.latest?.result?.version)} · 已进入平台内容库，用户端可用状态请在内容发布中心管理`:state.reason|| (state.latest?.status==='failed'?`上次发布失败：${state.latest.error}`:'四句音频已齐全，可发布为独立内容；已有内容继续保留。');
 }
 async function loadPublication(){
  const identity=[S.source,S.partner,$('ttsModel').value,$('ttsRate').value,$('llmModel').value].join('|');
@@ -107,7 +107,7 @@ async function loadPublication(){
 }
 $('publish').onclick=async()=>{
  if(S.busy)return;setBusy(true,'publish');$('publish').textContent='正在处理音频和动作…';$('publicationStatus').textContent='正在归一化响度、匹配人工动作并发布，请稍候…';
- try{await save();const result=await api('api/publish',{source:S.source,partner:S.partner,revision:S.draft.revision,model:$('ttsModel').value,rate:Number($('ttsRate').value),prompt_model:$('llmModel').value,request_id:uuid()});await loadPublication();toast(`发布成功 · v${result.version}，对应原声播放结束后生效。`);}
+ try{await save();const result=await api('api/publish',{source:S.source,partner:S.partner,revision:S.draft.revision,model:$('ttsModel').value,rate:Number($('ttsRate').value),prompt_model:$('llmModel').value,request_id:uuid()});await loadPublication();toast(`发布成功 · v${result.version}，已进入平台内容库，请在内容发布中心单独上架。`);}
  catch(e){toast(e.message);$('publicationStatus').textContent=e.message;try{await loadPublication();}catch(ignore){}}
  finally{setBusy(false);}
 };
@@ -117,7 +117,7 @@ $('publish').onclick=async()=>{
 function initReleaseFilters(){for(const id of ['releaseRole','releasePartner']){const select=$(id);select.replaceChildren(el('option',id==='releaseRole'?'全部角色':'全部伙伴'));select.firstChild.value='';for(const r of S.catalog.roles){const option=el('option',r.short_name);option.value=r.id;select.append(option);}}}
 function showStudioView(releases){if(!S.catalog||S.busy)return;$('customStudio').hidden=true;$('customNav').classList.remove('nav-current');$('releaseCenter').hidden=!releases;document.querySelector('.workspace-grid').hidden=releases;document.querySelector('.intro').hidden=releases;$('editorNav').classList.toggle('nav-current',!releases);$('releasesNav').classList.toggle('nav-current',releases);document.querySelectorAll('audio').forEach(a=>a.pause());if(releases){if(location.hash!=='#releases')history.replaceState(null,'','#releases');refreshReleases();}else{if(location.hash==='#releases'||location.hash==='#custom')history.replaceState(null,'','#editor');loadPublication().catch(e=>toast(e.message));}}
 async function refreshReleases(){const button=$('releasesRefresh');button.disabled=true;$('releaseNotice').textContent='正在读取服务器内容…';try{S.releases=await api('api/releases');drawReleases();}catch(e){$('releaseNotice').textContent=e.message;toast(e.message);}finally{button.disabled=false;}}
-function releasePair(item){if(item.partner==='solo')return `${role(item.main_role||item.source.split('-')[0])?.short_name||'单角色'} · ${item.source} · 原声单人续演`;if(item.creation_mode==='custom')return `${role(item.main_role)?.short_name||item.main_role}${item.partner?' × '+(role(item.partner)?.short_name||item.partner):' · 单角色'} · ${item.purpose==='greeting'?'伙伴打招呼':'自定义'}`;const main=item.source.split('-')[0];return `${role(main)?.short_name||main} · ${item.source.match(/action-(\d+)/)?.[1]?'Action'+Number(item.source.match(/action-(\d+)/)[1]):item.source} × ${role(item.partner)?.short_name||item.partner}`;}
+function releasePair(item){if(item.channel==='audiobook'){const names=(item.target_roles&&item.target_roles.length?item.target_roles:[item.main_role||'woody']).map(r=>role(r)?.short_name||r).join('、');return `${names} · 有声读物`;}if(item.partner==='solo')return `${role(item.main_role||item.source.split('-')[0])?.short_name||'单角色'} · ${item.source} · 原声单人续演`;if(item.creation_mode==='custom')return `${role(item.main_role)?.short_name||item.main_role}${item.partner?' × '+(role(item.partner)?.short_name||item.partner):' · 单角色'} · ${item.purpose==='greeting'?'伙伴打招呼':'自定义'}`;const main=item.source.split('-')[0];return `${role(main)?.short_name||main} · ${item.source.match(/action-(\d+)/)?.[1]?'Action'+Number(item.source.match(/action-(\d+)/)[1]):item.source} × ${role(item.partner)?.short_name||item.partner}`;}
 async function editRelease(item){if(S.busy||!canLeave())return;S.source=item.source;S.role=item.source.split('-')[0];S.partner=item.partner;S.dirty=false;showStudioView(false);await loadWorkspace();window.scrollTo({top:0,behavior:'smooth'});}
 function releaseActions(item){
  const actions=el('div',undefined,'release-actions'),buttons=[];
@@ -136,6 +136,48 @@ function releaseActions(item){
  }
  button(channel==='peer'?'重新发布':'重新发布此版本',()=>submit('republish'),true);
  button(item.enabled?'下架内容':'上架内容',()=>submit('state'));
+ button('修改标题',async()=>{
+  const next=prompt('请输入新的内容标题（1～100 字）：',item.title||'');
+  if(next===null)return;
+  const trimmed=next.trim();
+  if(!trimmed||trimmed.length>100){toast('标题须为 1～100 个字符');return;}
+  if(trimmed===(item.title||'').trim())return;
+  buttons.forEach(n=>n.disabled=true);
+  try{
+   await api('api/releases/title',{...identity(),title:trimmed});
+   toast('标题已更新');
+   await refreshReleases();
+  }catch(e){toast(e.message);}finally{buttons.forEach(n=>n.disabled=false);}
+ });
+ if(channel==='app_free'){
+  const isBeta=item.visibility==='beta';
+  async function changeVisibility(targetVis){
+   let visibleSns=[];
+   if(targetVis==='beta'){
+    let defSn=(item.visible_sns||[]).join(',');
+    if(!defSn){
+     try{const dev=await api('api/debug/devices');defSn=(dev.devices||[]).map(d=>d.sn).filter(Boolean).join(',');}catch(_){}
+    }
+    const input=prompt('请输入允许内测可见的设备 SN（多个用逗号分隔；留空将自动使用当前账号已绑定的调试设备 SN）：',defSn);
+    if(input===null)return;
+    visibleSns=input.split(/[,\s;]+/).map(s=>s.trim().toUpperCase()).filter(Boolean);
+   }else{
+    if(!confirm(`确认将“${item.title||item.content_id}”切换为【全网发布】？切换后所有用户均可在 App 中看到此内容。`))return;
+   }
+   buttons.forEach(n=>n.disabled=true);
+   try{
+    const res=await api('api/releases/visibility',{channel:'app_free',content_id:item.content_id,visibility:targetVis,visible_sns:visibleSns});
+    toast(res.visibility==='beta'?`已设为 SN 隔离（仅 ${(res.visible_sns||[]).join(',')} 可见）`:'已切换为全网发布（所有用户可见）');
+    await refreshReleases();
+   }catch(e){toast(e.message);}finally{buttons.forEach(n=>n.disabled=false);}
+  }
+  if(isBeta){
+   button('改为全网发布',()=>changeVisibility('public'));
+   button('修改隔离 SN',()=>changeVisibility('beta'));
+  }else{
+   button('设为 SN 隔离',()=>changeVisibility('beta'));
+  }
+ }
  if(item.has_prepared_update){
   button('发布最新动作',async()=>{
    buttons.forEach(n=>n.disabled=true);
@@ -149,6 +191,12 @@ function releaseActions(item){
  }
  if(item.creation_mode!=='custom'&&channel==='peer'&&item.partner!=='solo')button('编辑此 CP 新稿',()=>editRelease(item));
  else if(item.custom_work_id)button('打开自定义草稿',()=>openCustomWork(item.custom_work_id).catch(e=>toast(e.message)));
+ if(channel==='app_free'&&/^(ab|pd)_[a-f0-9]{32}$/.test(item.content_id)){
+  button(item.performance_mode==='pair'?'编辑双人动作轨道':'编辑动作轨道',()=>{location.href='content-motion.html?content_id='+encodeURIComponent(item.content_id);});
+ }
+ if((channel==='peer'&&item.performance_mode==='solo')||channel==='audiobook'){
+  button('编辑动作轨道',()=>{location.href='servo-debug.html?content_id='+encodeURIComponent(item.content_id)+'&doll_id='+encodeURIComponent(role(item.main_role)?.doll_id||'');});
+ }
  button('删除内容',()=>submit('delete'));
  return actions;
 }
@@ -157,12 +205,21 @@ function drawReleases(){
  const stats=$('releaseStats');stats.replaceChildren();for(const [n,label] of [[active,'已上架内容'],[contents.length,'已发布版本'],[ready,'当前完整草稿']]){const box=el('div');box.append(el('strong',String(n)),el('span',label));stats.append(box);}
  const state=$('releaseState').value,main=$('releaseRole').value,partner=$('releasePartner').value,term=$('releaseSearch').value.trim().toLowerCase();
  let items=state==='drafts'?drafts:state==='failed'?(data.attempts||[]).filter(a=>a.status==='failed'):contents.filter(c=>state==='all'||(state==='enabled'?c.enabled:!c.enabled));
- items=items.filter(c=>(!$('releaseMode').value||($('releaseMode').value==='audiobook'?c.channel==='audiobook':$('releaseMode').value==='app_free'?c.channel==='app_free':$('releaseMode').value==='native-solo'?(c.channel||'peer')==='peer'&&c.creation_mode!=='custom'&&c.performance_mode==='solo':$('releaseMode').value==='native'?(c.channel||'peer')==='peer'&&c.creation_mode!=='custom':c.creation_mode==='custom'&&($('releaseMode').value==='greeting'?c.purpose==='greeting':c.purpose!=='greeting'&&c.performance_mode===$('releaseMode').value)))&&(!main||c.main_role===main||c.source.startsWith(main+'-'))&&(!partner||c.partner===partner)&&(!term||JSON.stringify([c.source,c.title,c.lines,c.data,c.error]).toLowerCase().includes(term)));
+ items=items.filter(c=>(!$('releaseMode').value||($('releaseMode').value==='audiobook'?c.channel==='audiobook':$('releaseMode').value==='app_free'?c.channel==='app_free':$('releaseMode').value==='native-solo'?(c.channel||'peer')==='peer'&&c.creation_mode!=='custom'&&c.performance_mode==='solo':$('releaseMode').value==='native'?(c.channel||'peer')==='peer'&&c.creation_mode!=='custom':c.creation_mode==='custom'&&($('releaseMode').value==='greeting'?c.purpose==='greeting':c.purpose!=='greeting'&&c.performance_mode===$('releaseMode').value)))&&(!main||c.main_role===main||c.source.startsWith(main+'-')||(Array.isArray(c.target_roles)&&c.target_roles.includes(main)))&&(!partner||c.partner===partner)&&(!term||JSON.stringify([c.source,c.title,c.lines,c.data,c.error]).toLowerCase().includes(term)));
  $('releaseNotice').textContent=`共 ${items.length} 条`+(data.errors?.length?` ${data.errors.length} 个异常素材包未列入，请联系维护人员检查。`:'');
  if(data.warnings?.length)$('releaseNotice').textContent+=' · '+data.warnings.join('；');
  const list=$('releaseList');list.replaceChildren();if(!items.length){list.append(el('p',state==='drafts'?'还没有符合条件的草稿。返回对白创作保存或生成即可。':'暂无符合条件的内容。','release-empty'));return;}
  for(const item of items){const box=el('article',undefined,'release-card');const head=el('div',undefined,'release-card-head');const heading=el('div');heading.append(el('h3',item.title||item.data?.title||releasePair(item)),el('p',releasePair(item),'micro'));
- const badge=el('span',state==='drafts'?(item.complete?'文案完整 · 待合成发布':'草稿待完善'):state==='failed'?'发布失败':item.enabled?((item.channel||'peer')==='peer'?'已上架推荐':'已上架'):'未上架／已下架','badge'+(item.enabled?' release-live':''));head.append(heading,badge);box.append(head);
+ const badgeWrap=el('div',undefined,'release-actions');
+ const badge=el('span',state==='drafts'?(item.complete?'文案完整 · 待合成发布':'草稿待完善'):state==='failed'?'发布失败':item.enabled?((item.channel||'peer')==='peer'?'已上架推荐':'已上架'):'未上架／已下架','badge'+(item.enabled?' release-live':''));
+ badgeWrap.append(badge);
+ if(state!=='drafts'&&state!=='failed'&&item.channel==='app_free'){
+  const isBeta=item.visibility==='beta';
+  const visBadge=el('span',isBeta?`🔒 SN 隔离 (${(item.visible_sns||[]).join(',')})`:'🌐 全网发布','badge');
+  if(isBeta){visBadge.style.background='#fef3c7';visBadge.style.color='#92400e';visBadge.style.borderColor='#f59e0b';}
+  badgeWrap.append(visBadge);
+ }
+ head.append(heading,badgeWrap);box.append(head);
  if(state==='drafts'){box.append(el('p',item.data.lines?.find(l=>l.text)?.text||'暂无台词','release-summary'));const b=el('button','打开草稿','button secondary');b.onclick=()=>item.custom_work_id?openCustomWork(item.custom_work_id).catch(e=>toast(e.message)):editRelease(item);box.append(b);}
  else if(state==='failed'){box.append(el('p',item.error||'发布未完成','error'));const b=el('button','返回编辑','button secondary');b.onclick=()=>item.custom_work_id?openCustomWork(item.custom_work_id).catch(e=>toast(e.message)):editRelease(item);box.append(b);}
  else{

@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "universal_motifs": [
+    {
+      "id": "welcome_open",
+      "label": "举起双手最高欢迎",
+      "mode": "hold_high_welcome",
+      "priority": 14,
+      "keywords": ["欢迎大家", "欢迎你", "欢迎来到", "热烈欢迎", "欢迎", "大家好", "很高兴见到", "久仰"]
+    },
+    {
+      "id": "farewell_wave",
+      "label": "挥动右手臂再见",
+      "mode": "wave_right_arm",
+      "priority": 14,
+      "keywords": ["再见", "拜拜", "回头见", "明天见", "下次见", "待会儿见", "保重", "一路顺风"]
+    },
+    {
+      "id": "affirm_nod",
+      "label": "连点头/眨眼表示肯定",
+      "mode": "nod_or_blink_affirm",
+      "priority": 13,
+      "keywords": ["一定", "当然", "没错", "肯定", "必须", "绝对", "保证", "放心", "没问题", "好的", "是的", "对的", "答应你"]
+    },
+    {
+      "id": "negate_shake",
+      "label": "左右转腰表示否定",
+      "mode": "waist_shake_negate",
+      "priority": 13,
+      "keywords": ["不要", "不是", "不能", "不会", "不行", "没有", "不对", "才不", "别担心", "别怕", "别哭", "别忘", "千万别"]
+    }
+  ],
+  "role_motifs": {
+    "buzz": [
+      {
+        "id": "buzz_comm",
+        "label": "高举右臂对讲呼叫+点头转腰输出",
+        "mode": "lock_right_comm",
+        "scope": "line",
+        "priority": 16,
+        "keywords": ["呼叫", "对讲", "收到", "总部", "星际总部", "汇报", "报告", "频道", "联络", "信号", "听见了吗", "请回话", "请指示", "立刻指示"]
+      },
+      {
+        "id": "buzz_infinity",
+        "label": "飞向太空宇宙无限",
+        "mode": "hero_launch",
+        "priority": 15,
+        "keywords": ["飞向太空", "宇宙无限", "飞向宇宙", "起飞", "太空骑警", "一二三", "马上出发"]
+      },
+      {
+        "id": "buzz_salute",
+        "label": "太空骑警致敬",
+        "mode": "right_salute_nod",
+        "priority": 15,
+        "keywords": ["和平而来", "致敬", "敬礼", "敬个礼", "行礼", "使命", "交给我", "从不做没把握"]
+      }
+    ],
+    "woody": [
+      {
+        "id": "woody_sheriff_greet",
+        "label": "警长招手问候",
+        "mode": "wave_right_arm",
+        "priority": 15,
+        "keywords": ["嗨伙计", "伙计们", "警长", "牛仔", "很高兴认识"]
+      },
+      {
+        "id": "woody_rally",
+        "label": "警长号召环视全场",
+        "mode": "rally_scan",
+        "priority": 15,
+        "keywords": ["大家听我说", "听好了", "拧成一股绳", "所有伙伴", "集合"]
+      },
+      {
+        "id": "woody_heart",
+        "label": "真心承诺深点头",
+        "mode": "nod_or_blink_affirm",
+        "priority": 14,
+        "keywords": ["真正的朋友", "不会丢下", "听从内心", "一直陪着你", "真心"]
+      }
+    ],
+    "jessie": [
+      {
+        "id": "jessie_yeehaw",
+        "label": "西部女牛仔欢呼",
+        "mode": "double_cheer_bounce",
+        "priority": 15,
+        "keywords": ["耶", "唱起来", "站起来", "团圆", "成功了", "太精彩", "太开心"]
+      }
+    ],
+    "lotso": [
+      {
+        "id": "lotso_hug",
+        "label": "草莓熊招牌大熊抱",
+        "mode": "hold_high_welcome",
+        "priority": 16,
+        "keywords": ["拥抱狂", "大熊抱", "抱抱", "拥抱", "大熊", "阳光幼儿园"]
+      },
+      {
+        "id": "lotso_goodnight",
+        "label": "草莓熊晚安温柔眨眼",
+        "mode": "gentle_blink_goodnight",
+        "scope": "line",
+        "priority": 15,
+        "keywords": ["晚安", "睡个好觉", "做个好梦", "好梦", "早点睡"]
+      }
+    ],
+    "rex": [
+      {
+        "id": "rex_roar_joy",
+        "label": "抱抱龙狂喜张嘴猛摇尾",
+        "mode": "rex_joy_wag",
+        "priority": 15,
+        "keywords": ["太好了", "终于", "高兴", "玩游戏", "万岁", "太棒了", "好开心"]
+      },
+      {
+        "id": "rex_shy",
+        "label": "抱抱龙胆小躲避",
+        "mode": "waist_shake_negate",
+        "priority": 14,
+        "keywords": ["不敢看", "害怕", "紧张", "完蛋", "淘汰", "蒙上眼睛"]
+      }
+    ],
+    "alien": [
+      {
+        "id": "alien_claw",
+        "label": "三眼仔仰望朝拜神爪",
+        "mode": "alien_worship",
+        "scope": "line",
+        "priority": 16,
+        "keywords": ["神爪", "选中", "奇迹", "神奇", "好地方", "许愿", "哇哦"]
+      },
+      {
+        "id": "alien_thanks",
+        "label": "三眼仔挥手感恩",
+        "mode": "hold_high_welcome",
+        "priority": 15,
+        "keywords": ["永远感谢", "救了我们", "谢谢你", "感谢你"]
+      }
+    ]
+  }
+}

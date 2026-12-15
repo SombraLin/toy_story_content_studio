@@ -199,7 +199,7 @@ python3 scripts/import_audiobook_performance.py /path/to/章节包.zip --build-a
 
 结果写入 `.runtime/audiobooks/<内容指纹>/`，打开 `index.html` 可连续试听完整章节、定位胡迪台词并观察高亮。`performance.json` 为时间线，`chapter.mp3` 是原样复制的完整混音，不重新转码或调整响度。导入校验音频 SHA-256、文件大小、MP3 编码、章节时长、角色、时间范围和顺序；只读取包内指定文件，不解压执行包内脚本。
 
-动作只使用 `MINI-WOODY` 原生 SpeAction 说话动作，按已定位对白时长匹配，复用原动作帧；不是按语义自动创作情绪动作。`--action-library` 可指定动作库，默认使用相邻 `aliyun_realtime_mock/assets/action-library`。动作文件位于 `actions/*.bin`，索引在 `performance.json.motion.actions`，包含绝对章节起止时间、校验和与原动作来源。超过30秒的对白分段匹配，短于500毫秒或无适配动作的区间记录在 `motion.skipped`，保持待机；动作不得跨出对白范围。所有 `pending` 或 `clipped/needsReview` 条目须先校准，否则拒绝构建动作。
+胡迪动作使用与当前自定义对白一致的 `co_speech_gesture_v2` 语义及音频驱动算法，结合台词与实际音频生成动作，遵守本角色姿态、关节范围和速度约束。算法与姿态数据更新会使旧动作缓存失效，页面提供最新算法更新入口；已发布旧章节保留原资源，新副本完成后手动发布。`--action-library` 可指定动作库，默认使用相邻 `aliyun_realtime_mock/assets/action-library`。动作文件位于 `actions/*.bin`，索引在 `performance.json.motion.actions`，包含绝对章节起止时间、校验和与原动作来源。超过30秒的对白分段匹配，短于500毫秒的区间记录在 `motion.skipped`，保持待机；其他算法异常显示失败；动作不得跨出对白范围。所有 `pending` 或 `clipped/needsReview` 条目须先校准，否则拒绝构建动作。
 
 播放约定：以完整章节播放器的 currentTime 为唯一时钟；旁白、其他角色、单元留白、暂停及对白范围外均待机。播放器跳转时按新位置重新计算，不能靠定时器从头累计。预览页只显示对白活动状态，不控制实物。工作台已接入 ZIP 导入、动作生成和云端目录发布，APP 复用用户创作列表及设备激活接口；**长章节设备播放器尚待对应固件适配**。改动合并音频或裁剪后须重新导出，不能沿用旧时间线。
 

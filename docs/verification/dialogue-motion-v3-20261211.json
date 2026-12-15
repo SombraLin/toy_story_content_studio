@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-11",
+  "algorithm": "co_speech_gesture_v3",
+  "release_id": "studio-5b98de3555704027",
+  "previous_release_id": "studio-ce08ee2f18d8e166",
+  "health": {
+    "ok": true,
+    "service": "toy-story-content-studio",
+    "automatic_generation": false
+  },
+  "changed_files": [
+    "studio/speech_gesture.py",
+    "studio/woody_speech_motion.py",
+    "studio/doll_motion.py",
+    "studio/custom.py",
+    "studio/dialogue_creation.py",
+    "studio/audiobook_performance.py",
+    "scripts/publish_device_continuation.py"
+  ],
+  "comparison": {
+    "before": {
+      "frames": 21,
+      "changed_targets": 20,
+      "median_target_interval_ms": 250,
+      "moving_ratio": 0.474,
+      "duration_ms": 9500,
+      "profile": "animated",
+      "motifs": [
+        "negate_shake",
+        "woody_sheriff_greet"
+      ],
+      "gestures": null
+    },
+    "after": {
+      "frames": 8,
+      "changed_targets": 7,
+      "median_target_interval_ms": 550.0,
+      "moving_ratio": 0.232,
+      "duration_ms": 9500,
+      "profile": "conversational",
+      "motifs": [],
+      "gestures": [
+        {
+          "time_ms": 1200,
+          "family": "reassure",
+          "motif": null
+        },
+        {
+          "time_ms": 4900,
+          "family": "explain_right",
+          "motif": null
+        }
+      ]
+    }
+  },
+  "validation": {
+    "relevant_regressions": {
+      "passed": 49
+    },
+    "peer_and_sync_checks": {
+      "passed": 8
+    },
+    "additional_checks": [
+      "short_solo_lines_share_gesture_cooldown",
+      "thirty_minute_export_keeps_tail_and_device_budget"
+    ],
+    "remote_service_user": "toy-content",
+    "remote_roles_checked": 18,
+    "hardware_playback_checked": false,
+    "known_existing_broad_suite_failure": "tests.test_studio.HTTPTest.test_auth_csrf_and_read_only_endpoints expects 6 roles; catalog contains 18"
+  },
+  "limits": {
+    "natural_min_gesture_gap_ms": 2500,
+    "gentle_min_gesture_gap_ms": 3500,
+    "family_cooldown_ms": 8000,
+    "max_gestures_per_10s": 4
+  },
+  "notes": [
+    "Existing published media not regenerated or overwritten.",
+    "Existing dialogue_audio exports are immutable: save draft to advance revision before regenerating.",
+    "Energy activity is not speech separation; per-word text timing remains estimated."
+  ]
+}

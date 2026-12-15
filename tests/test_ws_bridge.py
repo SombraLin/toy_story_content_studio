@@ -61,14 +61,33 @@ class WsBridgeTests(HTTPTest):
         self.assertIn("101", status)
         try:
             self.login()
+            # Unbound device must NOT be listed and console WS must be rejected (403)
+            with self.request("/api/debug/devices") as resp:
+                self.assertEqual(json.load(resp)["devices"], [])
+            jar = next(h.cookiejar for h in self.client.handlers if hasattr(h, "cookiejar"))
+            cookie_hdr = "; ".join(f"{c.name}={c.value}" for c in jar)
+            denied_sock, denied_status = _ws_connect(self.base, "/ws/console?sn=SNTEST01", cookie=cookie_hdr)
+            denied_sock.close()
+            self.assertIn("403", denied_status)
+
+            # App requests 4-digit pair code, staff binds with it
+            with self.request("/api/debug/pair-code", {"sn": "SNTEST01", "doll_id": "MINI-BUZZ", "token": DEFAULT_DEBUG_TOKEN}) as resp:
+                pair = json.load(resp)
+            self.assertEqual(len(pair["code"]), 4)
+            self.assertTrue(pair["code"].isdigit())
+
+            with self.request("/api/debug/pair-bind", {"code": pair["code"]}) as resp:
+                bound = json.load(resp)
+            self.assertEqual(bound["sn"], "SNTEST01")
+            self.assertEqual(bound["doll_id"], "MINI-BUZZ")
+            self.assertTrue(bound["online"])
+
             with self.request("/api/debug/devices") as resp:
                 devices = json.load(resp)["devices"]
             self.assertEqual(len(devices), 1)
             self.assertEqual(devices[0]["sn"], "SNTEST01")
             self.assertEqual(devices[0]["doll_id"], "MINI-BUZZ")
 
-            jar = next(h.cookiejar for h in self.client.handlers if hasattr(h, "cookiejar"))
-            cookie_hdr = "; ".join(f"{c.name}={c.value}" for c in jar)
             con_sock, con_status = _ws_connect(self.base, "/ws/console?sn=SNTEST01", cookie=cookie_hdr)
             self.assertIn("101", con_status)
             try:
@@ -77,14 +96,20 @@ class WsBridgeTests(HTTPTest):
                 self.assertTrue(state["online"])
                 self.assertEqual(state["doll_id"], "MINI-BUZZ")
 
-                _send_masked_json(con_sock, {"cmd": "servo_pose", "joints": [120, 130, 60, 90], "speed": 6})
+                _send_masked_json(con_sock, {"cmd": "servo_pose", "mode": "frame", "speed": 6, "joints": [120, 130, 60, 90]})
                 _, raw_cmd = read_frame(dev_sock)
                 cmd = json.loads(raw_cmd)
-                self.assertEqual(cmd, {"cmd": "servo_pose", "joints": [120, 130, 60, 90], "speed": 6})
+                self.assertEqual(cmd, {"cmd": "servo_pose", "mode": "frame", "speed": 6, "joints": [120, 130, 60, 90]})
 
-                _send_masked_json(dev_sock, {"event": "ack", "cmd": "servo_pose", "ok": True})
+                _send_masked_json(dev_sock, {"event": "ack", "cmd": "servo_pose", "ok": True, "control_mode": "frame", "mcu_cmd": 1})
                 _, raw_ack = read_frame(con_sock)
-                self.assertEqual(json.loads(raw_ack), {"event": "ack", "cmd": "servo_pose", "ok": True})
+                self.assertEqual(json.loads(raw_ack), {"event": "ack", "cmd": "servo_pose", "ok": True, "control_mode": "frame", "mcu_cmd": 1})
+
+                # Doll change via HTTP endpoint pushes doll_changed to console
+                with self.request("/api/debug/device-doll", {"sn": "SNTEST01", "doll_id": "MINI-WOODY", "token": DEFAULT_DEBUG_TOKEN}) as resp:
+                    self.assertTrue(json.load(resp)["changed"])
+                _, raw_doll = read_frame(con_sock)
+                self.assertEqual(json.loads(raw_doll), {"event": "doll_changed", "sn": "SNTEST01", "doll_id": "MINI-WOODY"})
 
                 _send_masked_json(
                     con_sock,
@@ -105,6 +130,11 @@ class WsBridgeTests(HTTPTest):
                 )
             finally:
                 con_sock.close()
+
+            with self.request("/api/debug/pair-unbind", {"sn": "SNTEST01"}) as resp:
+                self.assertTrue(json.load(resp)["ok"])
+            with self.request("/api/debug/devices") as resp:
+                self.assertEqual(json.load(resp)["devices"], [])
         finally:
             dev_sock.close()
 

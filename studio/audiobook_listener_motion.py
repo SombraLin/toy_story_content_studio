@@ -9,9 +9,10 @@ from .arranged_motion import _role_rig
 from .beat_dance import MAX_FRAMES, append_hold_move
 from .human_choreo_motion import _role_choreo_bank
 from .motion_library import algorithms
+from .motion_timing import append_arrival_move, arrival_diagnostics
 from .woody_speech_motion import NO_AUDIO_CODE, TICK_MS, _decode_pcm_16k, _percentile, _serialize_frame, _validate
 
-ENGINE = "audiobook_listener_v1"
+ENGINE = "audiobook_listener_v2"
 
 
 def _blend(a: tuple[float, ...], b: tuple[float, ...], t: float) -> tuple[float, ...]:
@@ -71,7 +72,7 @@ def generate_audiobook_listener_motion(
 ) -> tuple[bytes, dict]:
     """Generate calm, natural bystander/listener companion motion for audiobooks and storytelling."""
     norm_role = (role or "woody").strip().lower()
-    total_ticks = max(20, duration_ms // TICK_MS)
+    total_ticks = max(1, duration_ms // TICK_MS)
     duration_ms = total_ticks * TICK_MS
     dur_s = duration_ms / 1000.0
     path = Path(path)
@@ -121,7 +122,8 @@ def generate_audiobook_listener_motion(
     reaction_idx = 0
     reactions: list[dict] = []
 
-    t = max(1.2, cur_tick * 0.05)
+    offset_s = style.get("sync_offset_ms", 0) / 1000.
+    t = max(1.2, cur_tick * 0.05 - offset_s)
     while t < dur_s - 1.4:
         # Search for a natural sentence pause or narration emphasis within [t + min_gap_s, t + max_gap_s]
         win_start = t + min_gap_s
@@ -165,7 +167,7 @@ def generate_audiobook_listener_motion(
                 best_t = min(win_end, win_start + 0.8 + offset)
                 event_kind = "quiet_rest" if env_mean(best_t - 0.5, best_t + 0.5) < speech_thr else "shift"
 
-        target_tick = int(round(best_t / 0.05))
+        target_tick = int(round((best_t + offset_s) / 0.05))
         if target_tick <= cur_tick + 12 or target_tick >= total_ticks - 14:
             t = best_t
             continue
@@ -208,21 +210,21 @@ def generate_audiobook_listener_motion(
         move_ticks = max(min_safe, min(24, move_ticks))
 
         gap = target_tick - cur_tick
-        append_hold_move(steps, target4, gap, move_ticks=min(gap, move_ticks))
+        target4 = append_arrival_move(steps, target4, gap, move_ticks=min(gap, move_ticks), max_velocities=max_vels)
         cur_tick = target_tick
         cur_pose = target4
-        reactions.append({"t_s": round(best_t, 2), "kind": event_kind, "pose": pose_key})
+        reactions.append({"t_s": round(best_t, 2), "target_ms": target_tick * 50, "kind": event_kind, "pose": pose_key})
 
         # For a subtle nod, gently return to resting/tilted listening stance ~0.65s later
         if pose_key == "nod_agree" and cur_tick + 24 < total_ticks - 12:
             settle_key = cycle_tilts[tilt_idx % 2] if (reaction_idx % 3 == 1) else "calm_rest"
             settle_pose = _clamp4(_blend(stand, poses[settle_key], amp * 0.90), limits_4)
-            append_hold_move(steps, settle_pose, 14, move_ticks=12)
+            settle_pose = append_arrival_move(steps, settle_pose, 14, move_ticks=12, max_velocities=max_vels)
             cur_tick += 14
             cur_pose = settle_pose
 
         reaction_idx += 1
-        t = cur_tick * 0.05
+        t = cur_tick * 0.05 - offset_s
 
     if cur_tick < total_ticks:
         append_hold_move(steps, stand_4, total_ticks - cur_tick, move_ticks=min(total_ticks - cur_tick, 20))
@@ -255,6 +257,8 @@ def generate_audiobook_listener_motion(
         audio_sha256=hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "",
         reaction_count=len(reactions),
         avg_interval_s=round(dur_s / max(1, len(reactions)), 2),
+        reactions=reactions,
+        **arrival_diagnostics(full_steps, [r["target_ms"] // 50 for r in reactions]),
         frames=len(full_steps),
         bytes=len(raw_bytes),
     )

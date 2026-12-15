@@ -8,10 +8,12 @@ from .arranged_motion import _role_rig
 from .beat_dance import MAX_FRAMES, analyze_beats, append_hold_move, make_energy_gate
 from .human_choreo_motion import _role_choreo_bank
 from .motion_library import algorithms
+from .motion_timing import append_arrival_move, arrival_diagnostics, build_dynamic_beat_schedule
+from .music_sections import phrase_at, include_section_entrances
 from .music_analyzer import segment_phrases
 from .woody_speech_motion import NO_AUDIO_CODE, TICK_MS, _serialize_frame, _validate
 
-ENGINE = "rock_anthem_v1"
+ENGINE = "rock_anthem_v2"
 
 
 def _blend(a: tuple[float, ...], b: tuple[float, ...], t: float) -> tuple[float, ...]:
@@ -30,7 +32,7 @@ def generate_rock_anthem_motion(
     _analysis: dict | None = None,
 ) -> tuple[bytes, dict]:
     norm_role = (role or "buzz").strip().lower()
-    total_ticks = max(20, duration_ms // TICK_MS)
+    total_ticks = max(1, duration_ms // TICK_MS)
     duration_ms = total_ticks * TICK_MS
     dur_s = duration_ms / 1000.0
     path = Path(path)
@@ -48,7 +50,7 @@ def generate_rock_anthem_motion(
     amp = min(1.0, amp_map.get(style.get("intensity", "intense"), 1.00) * float(style.get("amplitude", 1.0)))
 
     def scale_pose(pose4: tuple[float, ...], local_amp: float = 1.0) -> tuple[int, ...]:
-        eff = amp * local_amp
+        eff = max(0.65, amp * local_amp)
         return tuple(
             max(limits_4[j][0], min(limits_4[j][1], int(round(stand[j] + eff * (pose4[j] - stand[j])))))
             for j in range(4)
@@ -74,35 +76,21 @@ def generate_rock_anthem_motion(
     cur_tick = steady_ticks
     cur_pose = stand_4
 
-    beats = analysis.get("beats") or []
     bpm = float(analysis.get("bpm") or 0.0)
     offset_s = style.get("sync_offset_ms", 0) / 1000.0
-    pace = 2 if style.get("pace") == "half" else 1
-    # Fast punk/thrash (>165 BPM) locks to half-time headbang so servos stay crisp and bold
-    if bpm > 165.0 and pace == 1:
-        pace = 2
-
-    beat_ticks: list[int] = []
-    if analysis.get("reliable") and len(beats) >= 2:
-        for i in range(0, len(beats), pace):
-            tk = int(round((beats[i] + offset_s) / 0.05))
-            if tk >= cur_tick + 4 and tk <= total_ticks - 12:
-                if not beat_ticks or tk - beat_ticks[-1] >= 4:
-                    beat_ticks.append(tk)
-    else:
-        step_t = 10 * pace  # ~120 BPM driving rock fallback
-        tk = cur_tick + step_t
-        while tk <= total_ticks - 12:
-            beat_ticks.append(tk)
-            tk += step_t
+    pace_mode = "half" if (style.get("pace") == "half" or bpm > 165.0) else "normal"
+    schedule = build_dynamic_beat_schedule(
+        analysis, duration_ms, offset_s=offset_s, cur_tick=cur_tick,
+        max_rate=2.0, min_rate=0.5, pace=pace_mode, allow_rest=True, tail_ticks=12, fallback_step_ticks=10,
+    )
+    beat_ticks = [tk for tk, _ in schedule]
+    rate_by_tick = {tk: r for tk, r in schedule}
 
     phrases = segment_phrases(analysis, duration_ms, beats_per_phrase=8)
+    beat_ticks = include_section_entrances(beat_ticks, phrases, offset_s, cur_tick, total_ticks)
 
     def section_at(t_s: float) -> str:
-        for p in phrases:
-            if p["start_s"] <= t_s <= p["end_s"]:
-                return p["section"]
-        return "verse"
+        return phrase_at(phrases, t_s)["section"]
 
     energy = analysis.get("energy") or []
     hop_s = (analysis.get("analysis_hop_ms") or 20) / 1000.0
@@ -128,33 +116,39 @@ def generate_rock_anthem_motion(
     section_counts = {"intro": 0, "verse": 0, "chorus": 0, "outro": 0}
     last_active_idx = len(beat_ticks) - 1
 
+    pattern_origin = 0
+    last_change = None
     for idx, target_tick in enumerate(beat_ticks):
         if target_tick <= cur_tick:
             continue
-        t_s = target_tick * 0.05
+        t_s = target_tick * 0.05 - offset_s
+        rate = rate_by_tick.get(target_tick, 1.0)
         eg = gate(t_s)
-        if eg <= 0.0:
+        if rate <= 0.0 or eg <= 0.0:
             if cur_pose != stand_4:
-                append_hold_move(steps, stand_4, target_tick - cur_tick, move_ticks=min(10, target_tick - cur_tick))
+                cur_pose = append_arrival_move(steps, stand_4, target_tick - cur_tick, move_ticks=min(10, target_tick - cur_tick), max_velocities=max_vels)
                 cur_tick = target_tick
-                cur_pose = stand_4
             continue
 
+        phrase = phrase_at(phrases, t_s)
+        if phrase.get("boundary_origin") == "spectral_change" and phrase["index"] != last_change:
+            pattern_origin, last_change = idx, phrase["index"]
+        beat_index = idx - pattern_origin
         sec = section_at(t_s)
         e = energy_at(t_s)
-        bar_idx = idx // 4
-        beat_in_bar = idx % 4
+        bar_idx = beat_index // 4
+        beat_in_bar = beat_index % 4
 
         # Final beat before outro settles into a dramatic rock concert freeze pose
         if idx == last_active_idx and dur_s >= 4.0:
             key = "chorus_explode"
             local_amp = 1.0
             section_counts["outro"] += 1
-        elif sec == "intro" and e < 0.55:
+        elif rate <= 0.51 or (sec == "intro" and e < 0.55):
             key = intro_pat[beat_in_bar]
-            local_amp = 0.78
+            local_amp = 0.80
             section_counts["intro"] += 1
-        elif sec == "chorus" or e >= 0.65:
+        elif rate >= 1.99 or sec == "chorus" or e >= 0.65:
             pat = chorus_a if (bar_idx % 2 == 0) else chorus_b
             key = pat[beat_in_bar]
             local_amp = 1.00
@@ -167,32 +161,9 @@ def generate_rock_anthem_motion(
 
         raw_target = scale_pose(rock_bank[key], local_amp=min(1.0, local_amp * (0.88 + 0.12 * eg)))
         gap = target_tick - cur_tick
-
-        # Punchy rock attack: fast travel (55-68% of beat) + crisp beat hold, respecting servo limits
-        min_safe = max(
-            3,
-            max(int(abs(raw_target[j] - cur_pose[j]) / max(1.0, (max_vels[j] - 20.0) * 0.05)) + 1 for j in range(4)),
-        )
-        desired_move = max(min_safe, int(round(gap * 0.62)))
-        if desired_move > gap:
-            # Never drop a rock downbeat: scale travel cleanly to fit available ticks
-            dt = gap * 0.05
-            safe_scale = 1.0
-            for j in range(4):
-                diff = abs(raw_target[j] - cur_pose[j])
-                max_diff = max(1.0, (max_vels[j] - 20.0) * dt)
-                if diff > max_diff:
-                    safe_scale = min(safe_scale, max_diff / diff)
-            target = tuple(
-                max(limits_4[j][0], min(limits_4[j][1], int(round(cur_pose[j] + safe_scale * (raw_target[j] - cur_pose[j])))))
-                for j in range(4)
-            )
-            move_ticks = gap
-        else:
-            target = raw_target
-            move_ticks = desired_move
-
-        append_hold_move(steps, target, gap, move_ticks=move_ticks)
+        mv_cap = 8 if rate >= 1.99 else (12 if rate <= 0.51 else 10)
+        move_ticks = min(gap, mv_cap)
+        target = append_arrival_move(steps, raw_target, gap, move_ticks=move_ticks, max_velocities=max_vels)
         cur_tick = target_tick
         cur_pose = target
 
@@ -231,6 +202,7 @@ def generate_rock_anthem_motion(
         percussiveness=analysis.get("percussiveness", 0.0),
         beat_count=len(beat_ticks),
         section_counts=section_counts,
+        **arrival_diagnostics(full_steps, beat_ticks),
         frames=len(full_steps),
         bytes=len(raw_bytes),
     )

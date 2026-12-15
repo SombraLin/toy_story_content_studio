@@ -1,0 +1,38 @@
+{
+  "song": "追风筝",
+  "role": "woody",
+  "audio_sha256": "9560aeab0d21e3b7b9d68b54e95c2c338afede2047ac9c6f9c178bd12c0c5ad5",
+  "duration_ms": 65300,
+  "before": {
+    "algorithm_version": "1.0.0",
+    "tempo_entrance_ms": 19880,
+    "hold_ms": [
+      18600,
+      19900
+    ],
+    "next_fast_arrival_ms": 20350
+  },
+  "after": {
+    "engine": "dynamic_tempo_v2",
+    "algorithm_version": "1.1.0",
+    "detected_change_ms": 18800,
+    "tempo_entrance_ms": 18920,
+    "first_fast_hit": {
+      "audio_time_ms": 18920,
+      "requested_ms": 18920,
+      "move_start_ms": 18300,
+      "arrival_ms": 18900,
+      "rate": 2.0
+    },
+    "max_beat_alignment_error_ms": 20,
+    "max_joint_velocity": 220.0,
+    "frames": 107,
+    "motion_sha256": "5bbe7161b679ddef48e195b0133b4ef3d57bc51d23a801a8b6002d888e0f9724"
+  },
+  "validation": {
+    "serialized_duration_and_arrival_verified": true,
+    "all_six_roles_validated": true,
+    "on_device_verified": false
+  },
+  "known_baseline_failure": "test_creation_library.test_http_binary_upload_playlist_and_audio_ranges expects empty description for custom preset; reproduced with pre-change deployed code"
+}

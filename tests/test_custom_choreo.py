@@ -50,8 +50,8 @@ class CustomChoreoTests(unittest.TestCase):
 
     def _login(self):
         req = Request(
-            f"{self.base}/api/login",
-            data=json.dumps({"code": self.code}).encode(),
+            f"{self.base}/api/auth/setup",
+            data=json.dumps({"code": self.code,"username":"test.admin","name":"测试管理员","password":"test-password-123456"}).encode(),
             headers={"Content-Type": "application/json", "X-Studio-Request": "1"},
         )
         with urlopen(req) as r:
@@ -231,11 +231,14 @@ class CustomChoreoTests(unittest.TestCase):
                         all(f["joints"][j] == base[j] for f in fs),
                         f"{role} aj={aj}: unselected joint {j} moved",
                     )
-            # Every beat frame must produce a clear beat hit on the selected joint(s)
+            self.assertEqual(diag["max_arrival_error_ms"], 0)
+            # Ignore explicit waits at the current pose; actual beat moves remain visible.
             prev = base
             per_joint_hits = {j: 0 for j in aj}
             for f in fs[1:-1]:
                 cur = f["joints"][:4]
+                if cur == prev:
+                    continue  # pre-move wait, not a musical hit
                 delta = max(abs(cur[j] - prev[j]) for j in aj)
                 self.assertGreaterEqual(delta, 10, f"{role} aj={aj}: dead beat (delta={delta})")
                 for j in aj:

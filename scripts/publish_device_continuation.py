@@ -11,7 +11,8 @@ sys.path.insert(0,str(ROOT))
 from studio.audio_publish import normalize
 from studio.timing import schedule
 from studio.native_registry import original as original_entry,opener,script_id
-from studio.emotion_speech_motion import generate_emotion_speech_motion
+from studio.woody_speech_motion import generate_speech_action
+from studio.speech_gesture import SpeechMotionState
 from realtime_mock.authored_actions import match
 from realtime_mock.peer_greetings import read_pack, resolve
 
@@ -42,7 +43,7 @@ def build(snapshot, peer_root, version, output_root=None):
  if target.exists():raise ValueError('Published versions cannot be overwritten')
  timing=schedule(work)
  original.update(timing)
- previous={};lines=[]
+ previous={};lines=[];speech_states={};timeline_cursor=0;group_id=None;group_end=0
  with tempfile.TemporaryDirectory(prefix='.studio-publish-',dir=output_root) as temporary:
   stage=Path(temporary);script_dir=stage/original['id'];script_dir.mkdir()
   for i,(row,audio) in enumerate(zip(rows,data['speech']),1):
@@ -67,10 +68,14 @@ def build(snapshot, peer_root, version, output_root=None):
    normalization=normalize(source,reference,processed)
    source=processed;raw=source.read_bytes()
    duration=round(float(json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','json',str(source)]))['format']['duration'])*1000)
-   if custom or (role=='woody' and is_solo):
-    binary,diagnostics=generate_emotion_speech_motion(source,duration,role=role,emotion=row.get('emotion','neutral'),text=row.get('text',''),audio_code=0x0201,seed_material=f"{hashlib.sha256(raw).hexdigest()}:{row.get('emotion','neutral')}:{row.get('text','')}",variant_hint=i-1)
+   gap_ms=0 if work.get('background_music') else 280
+   if timing:
+    if row['sync_group']!=group_id:
+     timeline_cursor=group_end+(gap_ms if group_id is not None else 0);group_id=row['sync_group']
+    line_start=timeline_cursor+row['start_offset_ms'];group_end=max(group_end,line_start+duration)
    else:
-    binary,diagnostics=match('MINI-'+role.upper(),duration,root=peer_root.parent/'action-library',seed=f'studio:{version}:{sid}:{i}',exclude=[previous.get(role)],continuous=True)
+    line_start=timeline_cursor;timeline_cursor+=duration+gap_ms
+   binary,diagnostics=generate_speech_action(source,duration,role=role,emotion=row.get('emotion','neutral'),text=row.get('text',''),tts_markup=row.get('qwen_tts_text',''),audio_code=0x0201,seed_material=f"{hashlib.sha256(raw).hexdigest()}:{i}:{row.get('emotion','neutral')}:{row.get('text','')}",motion_state=speech_states.setdefault(role,SpeechMotionState()),timeline_start_ms=line_start)
    previous[role]=diagnostics['source_action']
    binary=bytearray(binary);binary[57:59]=b'\x02\x01'
    relative=f"{original['id']}/{name}";action_file=str(Path(relative).with_suffix('.bin'))

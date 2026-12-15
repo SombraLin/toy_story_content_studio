@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-03",
+  "baseline_release": "studio-a21a2fdf3ca4d539",
+  "scope": [
+    "colored locked arrival anchors",
+    "pointer move and two-edge resizing",
+    "adjacent automatic transitions",
+    "audio bounded 50ms schedule",
+    "snap and keyboard adjustments",
+    "undo/redo",
+    "professional frames and visible-region curves",
+    "revisioned durable projects",
+    "audited saves and publication snapshot verification"
+  ],
+  "tests": {
+    "regression_suite": {
+      "passed": 36,
+      "modules": [
+        "test_motion_editor (initial 5 tests)",
+        "test_ws_bridge",
+        "test_staff",
+        "test_free_content",
+        "test_content_releases"
+      ]
+    },
+    "final_motion_model_and_api": {
+      "passed": 6,
+      "includes_real_audio_analysis": true
+    },
+    "browser": {
+      "engine": "system Chrome via Playwright",
+      "real_http_audio_action_upload": true,
+      "passed": [
+        "key colors",
+        "mouse move",
+        "left preparation edge",
+        "right hold edge",
+        "unchanged other locked anchor",
+        "undo redo",
+        "overlap rejection",
+        "keyboard repeat focus",
+        "professional curves",
+        "save/reopen",
+        "audited revision",
+        "desktop/mobile fullscreen"
+      ]
+    },
+    "deployment_transport": "HTTP as previously requested"
+  },
+  "device_precision_ms": 50,
+  "audio_tail_policy": "original audio unchanged; final pose held for ceil(duration/50)*50-duration, below 50ms",
+  "limits": {
+    "project_minutes": 30,
+    "analysis_minutes": 10,
+    "keys": 256,
+    "frames": 4096
+  },
+  "hardware_motion_tested": false
+}

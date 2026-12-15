@@ -3,6 +3,14 @@ __pycache__/
 .venv/
 .env
 .access-code
+.secrets/
 .runtime/
+dist/
+release/
+*.log
 *.sqlite*
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.zip
 release-manifest.json

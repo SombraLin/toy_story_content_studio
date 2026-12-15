@@ -42,7 +42,7 @@ class LyricalAndAnalyzerTests(unittest.TestCase):
                 )
                 self.assertGreater(len(raw), 0)
                 self.assertEqual(len(raw) % 59, 0)
-                self.assertEqual(diag["engine"], "lyrical_sway_v1")
+                self.assertEqual(diag["engine"], "lyrical_sway_v2")
                 self.assertEqual(diag["algorithm"], "lyrical_sway")
                 self.assertLessEqual(diag["max_joint_velocity"], 220.0)
 
@@ -73,7 +73,7 @@ class LyricalAndAnalyzerTests(unittest.TestCase):
                 )
                 self.assertGreater(len(raw), 0)
                 self.assertEqual(len(raw) % 59, 0)
-                self.assertEqual(diag["engine"], "hiphop_groove_v1")
+                self.assertEqual(diag["engine"], "hiphop_groove_v2")
                 self.assertEqual(diag["algorithm"], "hiphop_groove")
 
 

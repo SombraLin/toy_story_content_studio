@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "server_release": "studio-58a1db092d4749a4",
+  "backup": "/opt/toy_story_content_studio/backups/20261204T101451Z",
+  "features": [
+    "Continuous editing timeline including beginning/intermediate/trailing non-speech",
+    "No voice recognized: retain whole original as an editable gap",
+    "Overlapping ASR merged into a reviewable mixed block without cutting audio",
+    "Split any interval at exact timestamp or audition cursor; child selections reset for review",
+    "Editable per-segment text and speaker; shared time boundaries update adjacent segments",
+    "Server rejects gaps/overlaps in saved timeline",
+    "Role-specific left/right look with safe motion, sustained look and return within interval",
+    "Alien head and eyeball coordination; Rex right endpoint labeled return to front; no fake horizontal look for Lotso",
+    "Read-only expansion of legacy timelines; original exports unchanged"
+  ],
+  "server_tests": {
+    "passed": 9,
+    "command": "python3 -m unittest tests.test_dialogue_creation -q"
+  },
+  "android_unit_tests": [
+    {
+      "name": "com.robosen.aitool.ContentAPIClientTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.robosen.aitool.DialogueTimelineTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.robosen.aitool.AudioTimestampTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.robosen.aitool.DialogueContentAPITest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.robosen.aitool.CreationModelsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "service_account_live_smoke": {
+    "run_as": 994,
+    "http_upload_status": 202,
+    "default_unselected": true,
+    "empty_selection_rejected": true,
+    "selected_count": 2,
+    "full_timeline_coverage": true,
+    "speech_split_saved": true,
+    "gap_look_left_then_right": true,
+    "unselected_preserved": true,
+    "original_audio_preserved": true,
+    "post_generation_adjustment_verified": true,
+    "source_duration_ms": 22126,
+    "motion_duration_ms": 22150,
+    "device_commands_sent": false,
+    "edited_timeline_segments": 9
+  },
+  "phone": {
+    "app_update_install": "success; existing data retained",
+    "launch": "success",
+    "automated_ui": "Device test-package installation and input injection remain restricted as established in preceding task; no repeat attempt to bypass",
+    "robot_commands_sent": false,
+    "remaining_validation": "Physical look direction and visual action effect"
+  },
+  "apk": {
+    "path": "/home/mario/MyWork/gitee_work/ai_coding_esp32_project/RobosenAITool_Android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "39b5154477a097af9b4ec31a34f5dd7d5213550811c32addf33a71d2c2d245ff",
+    "bytes": 45873580
+  }
+}

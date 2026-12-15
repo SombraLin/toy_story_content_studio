@@ -45,8 +45,8 @@ class MusicLibraryTests(unittest.TestCase):
 
  def _login(self):
   req = Request(
-   f'{self.base}/api/login',
-   data=json.dumps({'code': self.code}).encode(),
+   f'{self.base}/api/auth/setup',
+   data=json.dumps({'code': self.code,'username':'test.admin','name':'测试管理员','password':'test-password-123456'}).encode(),
    headers={'Content-Type': 'application/json', 'X-Studio-Request': '1'}
   )
   with urlopen(req) as r:
@@ -163,6 +163,123 @@ class MusicLibraryTests(unittest.TestCase):
   status, _, detail_raw = self._req(f"/api/v1/user-creations/{created['content_id']}", headers=app_h)
   self.assertEqual(status, 200)
   self.assertEqual(json.loads(detail_raw)['title'], 'My Cowboy Dance')
+
+ def test_upload_mp3_with_cover_art_and_reject_video(self):
+  admin_h = {'Cookie': self.cookie, 'X-Studio-Request': '1', 'Content-Type': 'application/octet-stream'}
+  with tempfile.TemporaryDirectory() as d:
+   mp3_with_cover = Path(d) / 'cover.mp3'
+   subprocess.run([
+    'ffmpeg', '-v', 'error', '-y',
+    '-f', 'lavfi', '-i', 'sine=frequency=440:duration=2.0',
+    '-f', 'lavfi', '-i', 'color=c=red:s=64x64:d=1',
+    '-map', '0:a', '-map', '1:v',
+    '-c:a', 'libmp3lame', '-b:a', '96k',
+    '-c:v', 'mjpeg', '-disposition:v:0', 'attached_pic',
+    '-id3v2_version', '3',
+    str(mp3_with_cover)
+   ], check=True)
+   status, _, raw = self._req(
+    '/api/music-library/upload?title=CoverSong&filename=cover.mp3',
+    data=mp3_with_cover.read_bytes(),
+    headers=admin_h
+   )
+   self.assertEqual(status, 201)
+   self.assertEqual(json.loads(raw)['title'], 'CoverSong')
+
+   video_mov = Path(d) / 'video.mov'
+   subprocess.run([
+    'ffmpeg', '-v', 'error', '-y',
+    '-f', 'lavfi', '-i', 'sine=frequency=440:duration=2.0',
+    '-f', 'lavfi', '-i', 'color=c=blue:s=64x64:d=2.0',
+    '-c:a', 'aac', '-c:v', 'mpeg4',
+    str(video_mov)
+   ], check=True)
+   with self.assertRaises(HTTPError) as ctx:
+    self._req(
+     '/api/music-library/upload?title=Video&filename=video.mov',
+     data=video_mov.read_bytes(),
+     headers=admin_h
+    )
+   self.assertEqual(ctx.exception.code, 400)
+
+ def test_music_library_doll_compatibility(self):
+  admin_h = {'Cookie': self.cookie, 'X-Studio-Request': '1'}
+  app_h = {'apptoken': 'ok-token', 'refreshtoken': 'ok-refresh'}
+  wav = make_test_wav(1.5)
+
+  # 1. Default upload supports all dolls
+  status, _, raw = self._req(
+   '/api/music-library/upload?title=AllDolls&filename=all.wav',
+   data=wav,
+   headers={**admin_h, 'Content-Type': 'application/octet-stream'}
+  )
+  self.assertEqual(status, 201)
+  all_track = json.loads(raw)
+  self.assertEqual(len(all_track['doll_ids']), 6)
+
+  # 2. Upload restricted to Woody & Buzz
+  status, _, raw = self._req(
+   '/api/music-library/upload?title=DuoOnly&filename=duo.wav&doll_ids=MINI-WOODY,MINI-BUZZ',
+   data=wav,
+   headers={**admin_h, 'Content-Type': 'application/octet-stream'}
+  )
+  self.assertEqual(status, 201)
+  duo_track = json.loads(raw)
+  self.assertEqual(duo_track['doll_ids'], ['MINI-BUZZ', 'MINI-WOODY'])
+
+  # 3. Empty doll_ids rejected
+  with self.assertRaises(HTTPError) as ctx:
+   self._req(
+    '/api/music-library/upload?title=None&filename=none.wav&doll_ids=',
+    data=wav,
+    headers={**admin_h, 'Content-Type': 'application/octet-stream'}
+   )
+  self.assertEqual(ctx.exception.code, 400)
+
+  # 4. App library filtering (no filter, single doll, dual dolls)
+  _, _, raw = self._req('/api/v1/user-creations/music/library', headers=app_h)
+  self.assertEqual(len(json.loads(raw)['tracks']), 2)
+
+  _, _, raw = self._req('/api/v1/user-creations/music/library?doll_id=MINI-WOODY', headers=app_h)
+  self.assertEqual({t['id'] for t in json.loads(raw)['tracks']}, {all_track['id'], duo_track['id']})
+
+  _, _, raw = self._req('/api/v1/user-creations/music/library?doll_id=MINI-REX', headers=app_h)
+  self.assertEqual([t['id'] for t in json.loads(raw)['tracks']], [all_track['id']])
+
+  _, _, raw = self._req('/api/v1/user-creations/music/library?doll_id=MINI-WOODY&partner_doll_id=MINI-BUZZ', headers=app_h)
+  self.assertEqual({t['id'] for t in json.loads(raw)['tracks']}, {all_track['id'], duo_track['id']})
+
+  _, _, raw = self._req('/api/v1/user-creations/music/library?doll_id=MINI-WOODY&partner_doll_id=MINI-REX', headers=app_h)
+  self.assertEqual([t['id'] for t in json.loads(raw)['tracks']], [all_track['id']])
+
+  # 5. Creation enforces doll compatibility (solo & dual intersection)
+  with self.assertRaises(HTTPError) as ctx:
+   self._req(
+    '/api/v1/user-creations/music',
+    data={'device': {'sn': 'SN123456', 'doll_id': 'MINI-REX'}, 'partner': None, 'title': 'Solo', 'style': 'auto', 'library_music_id': duo_track['id']},
+    headers={**app_h, 'Idempotency-Key': 'idem-unsupported-solo'}
+   )
+  self.assertEqual(ctx.exception.code, 400)
+
+  with self.assertRaises(HTTPError) as ctx:
+   self._req(
+    '/api/v1/user-creations/music',
+    data={'device': {'sn': 'SN123456', 'doll_id': 'MINI-WOODY'}, 'partner': {'sn': 'SN654321', 'doll_id': 'MINI-REX'}, 'title': 'Dual', 'style': 'auto', 'library_music_id': duo_track['id']},
+    headers={**app_h, 'Idempotency-Key': 'idem-unsupported-dual'}
+   )
+  self.assertEqual(ctx.exception.code, 400)
+
+  # 6. Admin updates supported dolls on existing track
+  with self.assertRaises(HTTPError) as ctx:
+   self._req('/api/music-library/dolls', data={'id': duo_track['id'], 'doll_ids': []}, headers=admin_h)
+  self.assertEqual(ctx.exception.code, 400)
+
+  status, _, raw = self._req('/api/music-library/dolls', data={'id': duo_track['id'], 'doll_ids': ['MINI-WOODY', 'MINI-REX']}, headers=admin_h)
+  self.assertEqual(status, 200)
+  self.assertEqual(json.loads(raw)['doll_ids'], ['MINI-WOODY', 'MINI-REX'])
+
+  _, _, raw = self._req('/api/v1/user-creations/music/library?doll_id=MINI-REX', headers=app_h)
+  self.assertEqual({t['id'] for t in json.loads(raw)['tracks']}, {all_track['id'], duo_track['id']})
 
 
 if __name__ == '__main__':

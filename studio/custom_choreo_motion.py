@@ -9,10 +9,12 @@ from .beat_dance import MAX_FRAMES, analyze_beats, append_hold_move, make_energy
 from .core import Problem
 from .human_choreo_motion import _role_choreo_bank
 from .motion_library import algorithms
+from .motion_timing import append_arrival_move, arrival_diagnostics
+from .music_sections import phrase_at, include_section_entrances
 from .music_analyzer import segment_phrases
 from .woody_speech_motion import NO_AUDIO_CODE, TICK_MS, _serialize_frame, _validate
 
-ENGINE = "custom_choreo_v1"
+ENGINE = "custom_choreo_v2"
 
 ROLE_JOINT_LABELS: dict[str, tuple[str, str, str, str]] = {
     "woody": ("左臂", "右臂", "头部", "腰部"),
@@ -21,6 +23,10 @@ ROLE_JOINT_LABELS: dict[str, tuple[str, str, str, str]] = {
     "lotso": ("眉毛耳朵", "眼睛", "右臂", "左臂"),
     "rex": ("嘴巴", "双臂", "尾巴", "转头"),
     "alien": ("转头", "眼睛", "右臂", "左臂"),
+    "eve": ("左臂", "右臂", "俯仰", "转体"),
+    "walle": ("左臂", "右臂", "头部", "转头"),
+    "minion_james": ("左臂(眼镜)", "右臂(喇叭)", "眼睛", "腰部"),
+    "minion_henry": ("左臂(黑板)", "右臂(摄影机)", "眼睛", "腰部"),
 }
 
 TEMPO_OPTIONS = ("calm", "normal", "energetic")
@@ -40,9 +46,8 @@ PARAM_DEFAULTS: dict[str, object] = {
 
 
 def joint_labels_for_role(role: str) -> list[str]:
-    r = (role or "").strip().lower()
-    if r.startswith("mini-"):
-        r = r[5:]
+    from .dolls import role_for_doll_id
+    r = role_for_doll_id(role)
     return list(ROLE_JOINT_LABELS.get(r, ("自由度1", "自由度2", "自由度3", "自由度4")))
 
 
@@ -148,7 +153,7 @@ def generate_custom_choreo_motion(
     _analysis: dict | None = None,
 ) -> tuple[bytes, dict]:
     norm_role = (role or "woody").strip().lower()
-    total_ticks = max(20, duration_ms // TICK_MS)
+    total_ticks = max(1, duration_ms // TICK_MS)
     duration_ms = total_ticks * TICK_MS
     path = Path(path)
 
@@ -340,12 +345,10 @@ def generate_custom_choreo_motion(
             tk += fallback_step
 
     phrases = segment_phrases(analysis, duration_ms, beats_per_phrase=8)
+    beat_ticks = include_section_entrances(beat_ticks, phrases, offset_s, cur_tick, total_ticks)
 
     def section_at(t_s: float) -> str:
-        for p in phrases:
-            if p["start_s"] <= t_s <= p["end_s"]:
-                return p["section"]
-        return "verse"
+        return phrase_at(phrases, t_s)["section"]
 
     if params["tempo"] == "energetic" and len(beat_ticks) >= 4:
         enriched: list[int] = []
@@ -354,7 +357,7 @@ def generate_custom_choreo_motion(
             if idx + 1 < len(beat_ticks):
                 nxt = beat_ticks[idx + 1]
                 mid = (tk + nxt) // 2
-                if (nxt - tk) >= 10 and section_at(tk * 0.05) == "chorus":
+                if (nxt - tk) >= 10 and section_at(tk * 0.05 - offset_s) == "chorus":
                     enriched.append(mid)
         beat_ticks = enriched
 
@@ -368,31 +371,36 @@ def generate_custom_choreo_motion(
 
     gate = make_energy_gate(analysis)
 
+    pattern_origin = 0
+    last_change = None
     for idx, target_tick in enumerate(beat_ticks):
         if target_tick <= cur_tick:
             continue
-        t_s = target_tick * 0.05
+        t_s = target_tick * 0.05 - offset_s
         eg = gate(t_s)
         if eg <= 0.0:
             if cur_pose != stand_4:
-                append_hold_move(steps, stand_4, target_tick - cur_tick, move_ticks=min(12, target_tick - cur_tick))
+                cur_pose = append_arrival_move(steps, stand_4, target_tick - cur_tick, move_ticks=min(12, target_tick - cur_tick), max_velocities=max_vels)
                 cur_tick = target_tick
-                cur_pose = stand_4
             continue
 
+        phrase = phrase_at(phrases, t_s)
+        if phrase.get("boundary_origin") == "spectral_change" and phrase["index"] != last_change:
+            pattern_origin, last_change = idx, phrase["index"]
+        beat_index = idx - pattern_origin
         sec = section_at(t_s)
         local_amp = (1.00 if sec == "chorus" else 0.90) * (0.88 + 0.12 * eg)
         if use_sub_dof:
             sub_pool = sub_chorus_motifs if sec == "chorus" else sub_verse_motifs
-            motif_idx = (idx // motif_hold_beats) % len(sub_pool)
+            motif_idx = (beat_index // motif_hold_beats) % len(sub_pool)
             sub_pat = sub_pool[motif_idx]
-            step_levels = sub_pat[idx % len(sub_pat)]
+            step_levels = sub_pat[beat_index % len(sub_pat)]
             raw_target = build_sub_dof_target(step_levels, local_amp=local_amp, prev_pose=cur_pose)
         else:
             pool = chorus_motifs if sec == "chorus" else verse_motifs
-            motif_idx = (idx // motif_hold_beats) % len(pool)
+            motif_idx = (beat_index // motif_hold_beats) % len(pool)
             pat = pool[motif_idx]
-            key = pat[idx % len(pat)]
+            key = pat[beat_index % len(pat)]
             raw_target = mask_and_scale(pose_map[key], local_amp=local_amp, prev_pose=cur_pose)
         gap = target_tick - cur_tick
         min_safe = max(
@@ -417,7 +425,7 @@ def generate_custom_choreo_motion(
             target = raw_target
             move_ticks = desired_move
 
-        append_hold_move(steps, target, gap, move_ticks=move_ticks)
+        target = append_arrival_move(steps, target, gap, move_ticks=move_ticks, max_velocities=max_vels)
         cur_tick = target_tick
         cur_pose = target
 
@@ -455,6 +463,7 @@ def generate_custom_choreo_motion(
         bpm=round(bpm, 2),
         beat_confidence=analysis.get("confidence", 0.0),
         beat_count=len(beat_ticks),
+        **arrival_diagnostics(full_steps, beat_ticks),
         frames=len(full_steps),
         bytes=len(raw_bytes),
     )

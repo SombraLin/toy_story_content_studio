@@ -1,4 +1,5 @@
 """Explicit custom creation, uploaded clips and immutable publication preparation."""
+from .staff import audited_target
 import copy,hashlib,json,logging,math,os,re,shutil,subprocess,tempfile,threading,time,uuid
 from pathlib import Path
 from .core import Problem,bounded,clean_generated_line,qwen,available_models,ROOT
@@ -15,8 +16,25 @@ def validate(studio,data,complete=False):
  if purpose not in ('content','greeting') or (purpose=='greeting' and mode!='pair'):raise Problem('打招呼内容必须选择双角色')
  result['purpose']=purpose
  if 'background_music' in data:
-  from .creation_audio import validate_music
-  result['background_music']=validate_music(data['background_music'])
+  bgm_val=str(data.get('background_music') or '').strip()
+  if bgm_val:
+   from .creation_audio import validate_music
+   result['background_music']=validate_music(bgm_val,getattr(studio,'data_dir',None))
+  else:
+   result['background_music']=''
+ if 'scene_package' in data and data['scene_package'] is not None:
+  sp=str(data.get('scene_package') or '').strip()
+  if sp:
+   sfx_lib=getattr(studio,'sfx_library',None)
+   if sfx_lib is not None:
+    valid_sp=sfx_lib.valid_scene_package_ids()
+   else:
+    pkg_file=ROOT/'data'/'sfx_scene_packages.json'
+    valid_sp={x['id'] for x in json.loads(pkg_file.read_text(encoding='utf-8')).get('scene_packages',[]) if x.get('id')} if pkg_file.is_file() else set()
+   if sp not in valid_sp:raise Problem('无效的场景包装模板')
+   result['scene_package']=sp
+  else:
+   result['scene_package']=''
  rows=data.get('lines',[])
  if not isinstance(rows,list) or not 1<=len(rows)<=16:raise Problem('需要 1～16 段台词')
  result['lines']=[];roles=set()
@@ -36,8 +54,23 @@ def validate(studio,data,complete=False):
    if not isinstance(asset,str) or not re.fullmatch(r'[a-f0-9]{64}',asset):raise Problem('请先上传音频')
    line['audio_asset_id']=asset
   result['lines'].append(line)
+ is_pair_music=(mode=='pair' and purpose=='content' and len(result['lines'])==1 and result['lines'][0].get('audio_source')=='upload')
  if purpose=='greeting' and (len(rows)!=2 or roles!={main,partner}):raise Problem('打招呼对白需要两个角色各一句，共两句')
- if complete and roles!={main,partner} - {None}:raise Problem('双角色作品必须两位角色都发声')
+ if complete and not is_pair_music and roles!={main,partner} - {None}:raise Problem('双角色作品必须两位角色都发声')
+ if 'dual_focus_segments' in data and isinstance(data['dual_focus_segments'],list):
+  result['dual_focus_segments']=copy.deepcopy(data['dual_focus_segments'])
+ if 'dual_timeline_text' in data and isinstance(data['dual_timeline_text'],str):
+  result['dual_timeline_text']=data['dual_timeline_text'][:8000]
+ if 'dual_algorithm' in data and data['dual_algorithm'] is not None:
+  from .dual_dance import normalize_dual_algorithm
+  result['dual_algorithm']=normalize_dual_algorithm(data['dual_algorithm'])
+ if data.get('dual_instruments') is not None:
+  if mode!='pair':raise Problem('乐器绑定仅用于双角色作品')
+  from .instrument_motion import normalize_instruments
+  result['dual_instruments']=normalize_instruments(data['dual_instruments'],main,partner)
+ if result.get('dual_algorithm')=='dual_accompaniment':
+  from .instrument_motion import normalize_instruments
+  result['dual_instruments']=normalize_instruments(result.get('dual_instruments'),main,partner)
  if 'motion_style' in data and data['motion_style'] is not None:
   ms=data['motion_style']
   result['motion_style']=normalize_style(ms,main,mode)
@@ -112,7 +145,11 @@ class Custom:
   with studio.connect() as c:
    c.execute('CREATE TABLE IF NOT EXISTS custom_works(id TEXT PRIMARY KEY,revision INTEGER,data TEXT,status TEXT,model TEXT,rate REAL,job_id TEXT,error TEXT,created REAL)')
    c.execute('CREATE TABLE IF NOT EXISTS custom_groups(id TEXT PRIMARY KEY,work_ids TEXT,status TEXT,error TEXT,created REAL)')
-   c.execute('CREATE TABLE IF NOT EXISTS custom_free_contents(content_id TEXT PRIMARY KEY,work_id TEXT,doll_id TEXT,title TEXT,duration_ms INTEGER,enabled INTEGER,folder TEXT,meta TEXT,created REAL,published_at REAL)')
+   c.execute("CREATE TABLE IF NOT EXISTS custom_free_contents(content_id TEXT PRIMARY KEY,work_id TEXT,doll_id TEXT,title TEXT,duration_ms INTEGER,enabled INTEGER,folder TEXT,meta TEXT,created REAL,published_at REAL,visible_sns TEXT NOT NULL DEFAULT '')")
+   c.execute("CREATE TABLE IF NOT EXISTS custom_pair_free_contents(content_id TEXT PRIMARY KEY,work_id TEXT,main_doll_id TEXT,partner_doll_id TEXT,title TEXT,duration_ms INTEGER,enabled INTEGER,folder TEXT,meta TEXT,created REAL,published_at REAL,visible_sns TEXT NOT NULL DEFAULT '')")
+   cols={r['name'] for r in c.execute('PRAGMA table_info(custom_free_contents)').fetchall()}
+   if 'visible_sns' not in cols:
+    c.execute("ALTER TABLE custom_free_contents ADD COLUMN visible_sns TEXT NOT NULL DEFAULT ''")
    c.execute("UPDATE custom_groups SET status='interrupted',error='服务重启，请重试' WHERE status IN ('generating','publishing')")
    c.execute("UPDATE custom_works SET status='failed',error='服务重启，请重试' WHERE status IN ('generating','publishing')")
  def get(self,id):
@@ -121,17 +158,31 @@ class Custom:
   w=dict(r);w['data']=json.loads(w['data']);w['audio']=[];w['motions']=[]
   v,source,partner=view(self.studio,w)
   for i,line in enumerate(w['data']['lines'],1):
-   if line['audio_source']=='upload':w['audio'].append(self.upload_info(line['audio_asset_id']))
+   if line['audio_source']=='upload':
+    try:w['audio'].append(self.upload_info(line['audio_asset_id']))
+    except Problem:
+     if w['status']=='ready':w['audio'].append(None)
+     else:raise
    elif w['model']:
     try:fp,_=v.speech_input(source,partner,i,w['model'],w['rate']);w['audio'].append(v.speech_ready(fp))
     except Problem:w['audio'].append(None)
    else:w['audio'].append(None)
+  if w['data'].get('performance_mode')=='pair':
+   from .instrument_motion import instrument_options,default_instrument
+   w['dual_instrument_options']={r:instrument_options(r) for r in (w['data']['main_role'],w['data']['partner'])}
+   w['dual_instrument_defaults']={r:default_instrument(r) for r in w['dual_instrument_options']}
   if w['job_id']:
    job_dir=self.studio.data_dir/'publication-jobs'/w['job_id']
    app_manifest=job_dir/'app-free/manifest.json'
-   if app_manifest.exists():
+   pair_manifest=job_dir/'pair-app-free/manifest.json'
+   if pair_manifest.exists():
+    m=json.loads(pair_manifest.read_text());w['publish_channel']='pair_app_free'
+    w['pair_manifest']=m
+    w['dual_focus_segments']=m.get('focus_segments') or []
+    w['motions']=[{'index':1,'duration_ms':m['duration_ms'],'source_action':'dual_instrument_focus','continuous':True,'diagnostics':m.get('diagnostics') or {},'url':f"custom-preview/{w['id']}/1.mp3"}]
+   elif app_manifest.exists():
     m=json.loads(app_manifest.read_text());w['publish_channel']='app_free'
-    w['motions']=[{'index':l['index'],'duration_ms':l['audio_duration_ms'],'source_action':l['action_diagnostics']['source_action'],'continuous':l['action_diagnostics']['continuous'],'diagnostics':l['action_diagnostics'],'url':f"custom-preview/{w['id']}/{l['index']}.mp3"} for l in m['lines']]
+    w['motions']=[{'index':l['index'],'duration_ms':l['audio_duration_ms'],'source_action':l['action_diagnostics'].get('source_action',l['action_diagnostics'].get('algorithm','')),'continuous':l['action_diagnostics'].get('continuous',True),'diagnostics':l['action_diagnostics'],'url':f"custom-preview/{w['id']}/{l['index']}.mp3"} for l in m['lines']]
    else:
     paths=list((job_dir/'pack').glob('v*/manifest.json'))
     if len(paths)==1:
@@ -160,12 +211,13 @@ class Custom:
   return self.get(id)
  def _check_upload_durations(self,clean):
   is_solo=clean['performance_mode']=='solo'
-  max_ms=1800000 if is_solo else 30000
+  is_pair_music=(clean['performance_mode']=='pair' and clean.get('purpose','content')=='content' and len(clean['lines'])==1 and clean['lines'][0].get('audio_source')=='upload')
+  max_ms=1800000 if is_solo else (300000 if is_pair_music else 30000)
   for line in clean['lines']:
    if line['audio_source']=='upload':
     info=self.upload_info(line['audio_asset_id'])
     if info['duration_ms']>max_ms:
-     raise Problem('单人模式每段音频最长 30 分钟' if is_solo else '双角色每段音频最长 30 秒；长音频请选择单人模式导入用于 App 点播')
+     raise Problem('单人模式每段音频最长 30 分钟' if is_solo else ('双角色伴舞音频最长 5 分钟' if is_pair_music else '双角色每段音频最长 30 秒；长音频请选择单人模式导入用于 App 点播'))
  def upload_info(self,asset):
   if not isinstance(asset,str) or not re.fullmatch(r'[a-f0-9]{64}',asset):raise Problem('无效音频标识')
   try:
@@ -181,52 +233,94 @@ class Custom:
    except Problem:pass
   with tempfile.TemporaryDirectory(dir=self.upload_dir) as tmp:
    src=Path(tmp)/'input';dst=Path(tmp)/'audio.mp3';src.write_bytes(raw)
-   try:
-    p=json.loads(subprocess.check_output(['ffprobe','-v','error','-protocol_whitelist','file,pipe','-format_whitelist','mp3,wav,mov','-show_entries','format=duration:stream=codec_type,codec_name','-of','json',str(src)],timeout=30,stderr=subprocess.PIPE))
-    if not p['streams'] or any(s['codec_type']!='audio' or s['codec_name'] not in ('mp3','aac','pcm_s16le','pcm_s24le','pcm_s32le','pcm_f32le','pcm_u8') for s in p['streams']):raise ValueError()
-    if not .5<=float(p['format']['duration'])<=1800:raise Problem('单段音频须在 0.5 秒～30 分钟之间')
-    subprocess.run(['ffmpeg','-v','error','-y','-protocol_whitelist','file,pipe','-format_whitelist','mp3,wav,mov','-i',str(src),'-vn','-ac','1','-ar','24000','-c:a','libmp3lame','-b:a','96k',str(dst)],capture_output=True,timeout=240,check=True)
-    from .audio_publish import measure
-    measure(dst)
-    duration=float(json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','json',str(dst)],timeout=30))['format']['duration'])
-    if not .5<=duration<=1800:raise Problem('转码后时长须在 0.5 秒～30 分钟之间')
-   except Problem:raise
-   except (ValueError,KeyError,OSError,subprocess.SubprocessError):raise Problem('无法解码音频，或内容为静音；请选择 MP3、WAV、M4A') from None
+   from .audio_publish import transcode_uploaded_audio
+   duration=transcode_uploaded_audio(src,dst,.5,1800,'单段音频须在 0.5 秒～30 分钟之间','转码后时长须在 0.5 秒～30 分钟之间')
    audio=dst.read_bytes();info={'bytes':len(audio),'sha256':hashlib.sha256(audio).hexdigest(),'duration_ms':round(duration*1000),'model':'upload'}
    if not original.exists():original.write_bytes(raw)
    # Content-addressed, deterministic output; publish only after metadata exists.
    dst.replace(self.upload_dir/(asset+'.mp3'));(self.upload_dir/(asset+'.json')).write_text(json.dumps(info))
   return self.upload_info(asset)
- def generate(self,id,revision,model):
+ def generate(self,id,revision,model,*,mode='generate',feedback=''):
   if self.group_lock.locked():raise Problem('自定义批次正在处理中',409)
   w=self.get(id)
   if w['status'] in ('generating','publishing'):raise Problem('作品正在处理中',409)
   if w['revision']!=revision:raise Problem('作品版本已变化',409)
   if model not in {m['id'] for m in available_models()}:raise Problem('请选择可用对白模型')
   if w['data'].get('purpose')=='greeting':raise Problem('请直接填写两个角色各一句打招呼台词，再生成音频与动作')
+  clean_mode=str(mode or 'generate').strip().lower()
+  if clean_mode not in ('generate','refine'):raise Problem('无效生成模式')
+  clean_feedback=str(feedback or '').strip()[:2000]
+  if clean_mode=='refine' and not clean_feedback:raise Problem('请填写自然语言优化要求，例如：把语气改得更俏皮、增加反转或调整音效')
   locked=[]
-  for i,line in enumerate(w['data']['lines']):
-   if line['text'] or line['audio_source']=='upload':
-    if line['audio_source']=='upload' and not line['text']:raise Problem('请先补充上传音频的台词／声音说明，供模型承接')
-    locked.append(line)
+  current_lines=[]
+  if clean_mode=='refine':
+   # In refine mode, only retain leading uploaded audio clips as locked prefix; all TTS lines can be revised.
+   prefix_done=False
+   for line in w['data']['lines']:
+    if not prefix_done and line.get('audio_source')=='upload':
+     if not line.get('text'):raise Problem('请先补充上传音频的台词／声音说明，供模型承接')
+     locked.append(line)
+    else:
+     prefix_done=True
+     if line.get('text','').strip():
+      current_lines.append(line)
+   if not current_lines:raise Problem('当前还没有可优化的对白文本，请先生成或填写对白')
+  else:
+   for i,line in enumerate(w['data']['lines']):
+    if line['text'] or line['audio_source']=='upload':
+     if line['audio_source']=='upload' and not line['text']:raise Problem('请先补充上传音频的台词／声音说明，供模型承接')
+     locked.append(line)
+   if len(locked)>=16:raise Problem('已有 16 段，请删除部分台词后续写')
   prompt=(ROOT/'prompts/custom_writer.md').read_text()+'\n'+(ROOT/'prompts/pair_timing.md').read_text()
   from .core import render_writer_prompt
   prompt=render_writer_prompt(prompt)
-  if len(locked)>=16:raise Problem('已有 16 段，请删除部分台词后续写')
   locked,spec=writer_context(w['data'],locked)
-  messages=[{'role':'system','content':prompt},{'role':'user','content':json.dumps({'work':w['data'],'locked_prefix':locked,'generation_spec':spec,'profiles':[self.studio.role_map[r] for r in [w['data']['main_role'],w['data'].get('partner')] if r]},ensure_ascii=False)}]
+  sfx_lib=getattr(self.studio,'sfx_library',None)
+  sfx_items=[];scene_packages=[];valid_sfx_tags=set()
+  if sfx_lib is not None:
+   role_dolls=[self.studio.role_map[r]['doll_id'] for r in [w['data']['main_role'],w['data'].get('partner')] if r in self.studio.role_map and self.studio.role_map[r].get('doll_id')]
+   core_rows=sfx_lib.list(doll_ids=role_dolls or None,only_approved=True,tier='core',exclude_roles=('intro','outro'))['items']
+   if not core_rows:
+    core_rows=sfx_lib.list(doll_ids=role_dolls or None,only_approved=True,exclude_roles=('intro','outro'))['items']
+   sfx_items=[{'tag':r['tag'],'title':r['title'],'role':r.get('role','foley'),'duration_s':round((r['duration_ms'] or 0)/1000,1)} for r in core_rows]
+   valid_sfx_tags=set(sfx_lib.tag_map().keys())
+   scene_packages=[{'id':sp['id'],'name':sp['name'],'description':sp['description']} for sp in sfx_lib.scene_packages()]
+  user_payload={
+   'mode':clean_mode,
+   'work':w['data'],
+   'locked_prefix':locked,
+   'generation_spec':spec,
+   'profiles':[self.studio.role_map[r] for r in [w['data']['main_role'],w['data'].get('partner')] if r],
+   **({'current_lines':current_lines,'refine_feedback':clean_feedback} if clean_mode=='refine' else {}),
+   **({'scene_packages':scene_packages} if scene_packages else {}),
+   **({'available_sfx':sfx_items} if sfx_items else {}),
+  }
+  messages=[{'role':'system','content':prompt},{'role':'user','content':json.dumps(user_payload,ensure_ascii=False)}]
   if not self.studio.capacity.acquire(False):raise Problem('已有两项对白生成任务',429)
   try:
+   from .tts_markup import SFX_TAG
    for attempt in range(2):
-    result,_=self.studio.provider(messages) if self.studio.provider else qwen(messages,model=model)
+    result,_=self.studio.provider(messages) if self.studio.provider and self.studio.provider is not qwen else qwen(messages,model=model)
     try:
-     data=writer_result(self.studio,w['data'],locked,result);break
+     # Strip any hallucinated [sfx:unknown] tags so validation/playback stays clean
+     if isinstance(result,dict) and isinstance(result.get('lines'),list) and valid_sfx_tags:
+      for ln in result['lines']:
+       if isinstance(ln,dict) and isinstance(ln.get('qwen_tts_text'),str):
+        ln['qwen_tts_text']=SFX_TAG.sub(lambda m: m.group(0) if m.group(1) in valid_sfx_tags else '', ln['qwen_tts_text'])
+     data=writer_result(self.studio,w['data'],locked,result)
+     # Apply scene_package returned by LLM (keep user's pinned scene_package during initial generate unless empty; allow update on refine)
+     if sfx_lib is not None and isinstance(result,dict):
+      sp=str(result.get('scene_package') or '').strip()
+      valid_sp=sfx_lib.valid_scene_package_ids()
+      if sp in valid_sp and (clean_mode=='refine' or not data.get('scene_package')):
+       data['scene_package']=sp
+     break
     except Problem as exc:
      if exc.status!=502 or attempt:raise
      messages.extend([{'role':'assistant','content':json.dumps(result,ensure_ascii=False)},{'role':'user','content':'编排校验失败：'+str(exc)+'。请修正后返回完整的新台词 JSON，继续遵守 generation_spec；不要返回 locked_prefix。'}])
   finally:self.studio.capacity.release()
   return self.save(id,revision,data)
- def start(self,id,revision,model,rate,publish=False,_group=False):
+ def start(self,id,revision,model,rate,publish=False,_group=False,visible_sns=None):
   if self.group_lock.locked() and not _group:raise Problem('自定义批次正在处理中',409)
   if not self.lock.acquire(False):raise Problem('已有自定义任务处理中',409)
   try:
@@ -247,9 +341,17 @@ class Custom:
    with self.studio.connect() as c:
     changed=c.execute("UPDATE custom_works SET status=?,job_id=?,error=NULL WHERE id=? AND revision=? AND status IN ('draft','ready','published','failed')",('publishing' if publish else 'generating',w['job_id'],id,revision)).rowcount
     if changed!=1:raise Problem('作品版本已变化，请刷新后重试',409)
-   threading.Thread(target=self._run,args=(w,model,rate,publish),daemon=True).start()
+   threading.Thread(target=audited_target(self._run,lambda:self.get(w['id'])),args=(w,model,rate,publish,visible_sns),daemon=True).start()
   except Exception:self.lock.release();raise
   return self.get(id)
+ def _is_pair_music(self,work_data,clips):
+  return (
+   work_data['performance_mode']=='pair'
+   and work_data.get('purpose','content')=='content'
+   and len(clips)==1
+   and len(work_data.get('lines') or [])==1
+   and work_data['lines'][0].get('audio_source')=='upload'
+  )
  def _needs_app_free(self,work_data,clips):
   if work_data['performance_mode']!='solo' or work_data.get('purpose','content')=='greeting':return False
   if work_data.get('background_music'):return False # User scenes stream bounded per-file chunks, not whole-scene preload.
@@ -327,21 +429,26 @@ class Custom:
   from .woody_speech_motion import generate_woody_speech_action
   peer_api()
   from realtime_mock.authored_actions import asset,expand,load,match
-  data=w['data'];main=data['main_role'];doll_id='MINI-'+main.upper()
+  from .dolls import doll_id_for_role
+  data=w['data'];main=data['main_role'];doll_id=doll_id_for_role(main)
   peer=Path(os.getenv('STUDIO_DEVICE_SERVICE_ROOT',ROOT.parent/'aliyun_realtime_mock'))
   library,index=load(peer/'assets/action-library');pose=asset(library,index,index['dolls'][doll_id]['initial_file']).read_bytes()
   folder=self.studio.data_dir/'publication-jobs'/job;app_dir=folder/'app-free';(app_dir/'lines').mkdir(parents=True,exist_ok=True)
+  from .speech_gesture import SpeechMotionState
+  speech_states={}
   cues=[];audio_inputs=[];line_entries=[];cursor=0;prev_action=None
   for line,clip in zip(data['lines'],clips):
    role=line['speaker_id'];src=self.upload_dir/(line['audio_asset_id']+'.mp3') if line['audio_source']=='upload' else self.studio.audio_dir/(clip['fingerprint']+'.mp3')
    norm_rel='lines/'+clip['file'];norm_path=app_dir/norm_rel
-   norm_info=normalize(src,ROOT/'assets/native'/f'{role}-action-01/original.mp3',norm_path)
+   ref_audio=ROOT/'assets/native'/f'{role}-action-01/original.mp3'
+   if not ref_audio.is_file():ref_audio=ROOT/'assets/native/buzz-action-01/original.mp3'
+   norm_info=normalize(src,ref_audio,norm_path)
    span=max(500,((int(pcm_duration(norm_path)+.999)+49)//50)*50);start=((cursor+49)//50)*50
    ms=data.get('motion_style') or {'type':'dialogue','intensity':'natural'}
-   count=1 if ms.get('algorithm','legacy')!='legacy' else max(1,math.ceil(span/30000));last_diag=None
+   count=1 if ms['type']=='dialogue' or ms.get('algorithm','legacy')!='legacy' else max(1,math.ceil(span/30000));last_diag=None
    for k in range(count):
     s0=((span*k//count)//50)*50;s1=span if k==count-1 else ((span*(k+1)//count)//50)*50;seg_ms=s1-s0
-    binary,diag=generate_doll_motion(norm_path,seg_ms,role=role,motion_type=ms['type'],intensity=ms['intensity'],start_ms=s0,emotion=line['emotion'],text=line['text'],audio_code=0xFCFC,seed_material=f"{fp}:{clip['index']}:{k}",motion_style=ms,source_audio_id=line.get('audio_asset_id'))
+    binary,diag=generate_doll_motion(norm_path,seg_ms,role=role,motion_type=ms['type'],intensity=ms['intensity'],start_ms=s0,emotion=line['emotion'],text=line['text'],tts_markup=line.get('qwen_tts_text',''),audio_code=0xFCFC,seed_material=f"{fp}:{clip['index']}:{k}",motion_style=ms,source_audio_id=line.get('audio_asset_id'),speech_frame_limit=512*1024//59,speech_motion_state=speech_states.setdefault(role,SpeechMotionState()),timeline_start_ms=start+s0)
     last_diag=diag;expanded,_=expand(binary);cues.append({'startMs':start+s0,'limitEndMs':start+s1,'raw':b''.join(expanded)})
    line_entries.append({'index':clip['index'],'speaker_id':role,'file':norm_rel,'start_ms':start,'audio_duration_ms':span,'normalization':norm_info,'action_diagnostics':last_diag})
    audio_inputs.append({'file':norm_path,'startMs':start});cursor=start+span+(280 if len(clips)>1 else 0)
@@ -365,7 +472,7 @@ class Custom:
   fp=hashlib.sha256(json.dumps(m,sort_keys=True).encode()).hexdigest()
   with self.studio.connect() as c:c.execute('INSERT INTO publications VALUES(?,?,?,?,?,?,?,?)',(job,'custom-'+w['id'],w['data'].get('partner') or '',fp,'prepared',None,None,time.time()))
   return {**w,'job_id':job,'status':'ready'}
- def _publish_app_free(self,w,job):
+ def _publish_app_free(self,w,job,visible_sns=None):
   import shutil
   app_dir=self.studio.data_dir/'publication-jobs'/job/'app-free';m=json.loads((app_dir/'manifest.json').read_text())
   cid=m['content_id'];target=self.free_dir/cid
@@ -389,15 +496,78 @@ class Custom:
    current=c.execute('SELECT revision,status,job_id FROM custom_works WHERE id=?',(w['id'],)).fetchone()
    if not current or current['job_id']!=job or current['status'] not in ('ready','publishing','published') or (m.get('prepared_revision') is not None and current['revision']!=m['prepared_revision']):raise Problem('作品或动作版本已变化，请重新生成后发布',409)
    if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='release_deletions'").fetchone() and c.execute('SELECT 1 FROM release_deletions WHERE key=?',('app_free:'+cid,)).fetchone():raise Problem('此发布版本已删除，请重新生成后发布',409)
-   c.execute('UPDATE custom_free_contents SET enabled=0 WHERE work_id=? AND content_id!=?',(w['id'],cid))
-   c.execute('INSERT OR REPLACE INTO custom_free_contents VALUES(?,?,?,?,?,?,?,?,?,?)',(cid,w['id'],m['doll_id'],m['title'],m['duration_ms'],1,str(target),json.dumps(meta),now,now))
-  return {'channel':'app_free','content_id':cid,'title':m['title'],'duration_ms':m['duration_ms'],'doll_id':m['doll_id']}
- def _run(self,w,model,rate,publish):
+   from .free_content import serialize_visible_sns
+   vis_str=serialize_visible_sns(visible_sns if visible_sns is not None else w['data'].get('visible_sns'))
+   c.execute('INSERT OR IGNORE INTO custom_free_contents(content_id,work_id,doll_id,title,duration_ms,enabled,folder,meta,created,published_at,visible_sns) VALUES(?,?,?,?,?,?,?,?,?,?,?)',(cid,w['id'],m['doll_id'],m['title'],m['duration_ms'],0,str(target),json.dumps(meta),now,now,vis_str))
+  return {'channel':'app_free','enabled':False,'publication_target':'content_platform','content_id':cid,'title':m['title'],'duration_ms':m['duration_ms'],'doll_id':m['doll_id']}
+ def _build_pair_app_free(self,w,clips,fp,job):
+  from .dolls import doll_id_for_role
+  from .dual_dance import generate_dual_dance_pair
+  data=w['data'];main=data['main_role'];partner=data['partner']
+  main_doll=doll_id_for_role(main);partner_doll=doll_id_for_role(partner)
+  line=data['lines'][0];src=self.upload_dir/(line['audio_asset_id']+'.mp3')
+  folder=self.studio.data_dir/'publication-jobs'/job;pair_dir=folder/'pair-app-free';pair_dir.mkdir(parents=True,exist_ok=True)
+  # Decode to exact 16kHz mono PCM so audio.mp3 & silent.mp3 have byte-identical frame counts for ESP32 pair sync
+  pcm=subprocess.run(['ffmpeg','-v','error','-nostdin','-i',str(src),'-vn','-ac','1','-ar','16000','-f','s16le','pipe:1'],capture_output=True,check=True,timeout=90).stdout
+  pcm_frames=len(pcm)//2
+  if pcm_frames<8000 or pcm_frames>240*16000:raise Problem('双角色音乐音频须在 0.5 秒～4 分钟之间（最多 8 组，每组 30 秒）')
+  dur_ms=max(500,((int(pcm_frames/16.0+.999)+49)//50)*50)
+  audio_bytes=subprocess.run(['ffmpeg','-v','error','-nostdin','-f','s16le','-ar','16000','-ac','1','-i','pipe:0','-c:a','libmp3lame','-b:a','64k','-write_xing','0','-id3v2_version','0','-f','mp3','pipe:1'],input=pcm,capture_output=True,check=True,timeout=90).stdout
+  silent_pcm=bytes(pcm_frames*2)
+  silent_bytes=subprocess.run(['ffmpeg','-v','error','-nostdin','-f','s16le','-ar','16000','-ac','1','-i','pipe:0','-c:a','libmp3lame','-b:a','64k','-write_xing','0','-id3v2_version','0','-f','mp3','pipe:1'],input=silent_pcm,capture_output=True,check=True,timeout=90).stdout
+  (pair_dir/'audio.mp3').write_bytes(audio_bytes)
+  (pair_dir/'silent.mp3').write_bytes(silent_bytes)
+  main_raw,partner_raw,diag=generate_dual_dance_pair(pair_dir/'audio.mp3',dur_ms,main,partner,focus_segments=data.get('dual_focus_segments'),algorithm=data.get('dual_algorithm') or 'dual_dance',instruments=data.get('dual_instruments'),timeline_text=data.get('dual_timeline_text'))
+  (pair_dir/'main_motion.sh').write_bytes(main_raw)
+  (pair_dir/'partner_motion.sh').write_bytes(partner_raw)
+  audio_rec={'bytes':len(audio_bytes),'sha256':hashlib.sha256(audio_bytes).hexdigest()}
+  silent_rec={'bytes':len(silent_bytes),'sha256':hashlib.sha256(silent_bytes).hexdigest()}
+  main_act={'bytes':len(main_raw),'sha256':hashlib.sha256(main_raw).hexdigest(),'frames':diag['main_frames'],'duration_ms':diag['duration_ms']}
+  partner_act={'bytes':len(partner_raw),'sha256':hashlib.sha256(partner_raw).hexdigest(),'frames':diag['partner_frames'],'duration_ms':diag['duration_ms']}
+  cid='pd_'+hashlib.sha256(f"custom-pair:{w['id']}:{fp}:{job}:{audio_rec['sha256']}:{main_act['sha256']}:{partner_act['sha256']}".encode()).hexdigest()[:32]
+  title=(data.get('title') or '').strip() or f"{self.studio.role_map[main]['short_name']}&{self.studio.role_map[partner]['short_name']}{diag['algorithm_name']}"
+  manifest={
+   'schema_version':1,'channel':'pair_app_free','content_id':cid,'work_id':w['id'],'prepared_revision':w['revision'],
+   'timing_mode':'sync_groups_v1','main_role':main,'partner_role':partner,'main_doll_id':main_doll,'partner_doll_id':partner_doll,
+   'dual_algorithm':diag['algorithm'],'algorithm_name':diag['algorithm_name'],'instruments':diag['instruments'],
+   'title':title,'duration_ms':diag['duration_ms'],'pcm_frames':pcm_frames,
+   'audio':audio_rec,'silent':silent_rec,'main_action':main_act,'partner_action':partner_act,
+   'focus_segments':diag['focus_segments'],'diagnostics':diag,
+  }
+  (pair_dir/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+  return manifest
+ def _publish_pair_app_free(self,w,job,visible_sns=None):
+  pair_dir=self.studio.data_dir/'publication-jobs'/job/'pair-app-free';m=json.loads((pair_dir/'manifest.json').read_text())
+  cid=m['content_id'];target=self.free_dir/cid
+  if m['work_id']!=w['id'] or not re.fullmatch(r'pd_[a-f0-9]{32}',cid):raise Problem('双角色发布内容身份不一致',409)
+  for fname,rec in (('audio.mp3',m['audio']),('silent.mp3',m['silent']),('main_motion.sh',m['main_action']),('partner_motion.sh',m['partner_action'])):
+   raw=(pair_dir/fname).read_bytes()
+   if len(raw)!=rec['bytes'] or hashlib.sha256(raw).hexdigest()!=rec['sha256']:raise Problem('双角色发布资源校验失败',409)
+  meta={**m,'job_id':job,'work_revision':m.get('prepared_revision',w.get('revision'))}
+  if not (target/'track.json').exists():
+   with tempfile.TemporaryDirectory(prefix='.pair-',dir=self.free_dir) as tmp:
+    stage=Path(tmp)
+    for fname in ('audio.mp3','silent.mp3','main_motion.sh','partner_motion.sh'):
+     shutil.copyfile(pair_dir/fname,stage/fname)
+    (stage/'track.json').write_text(json.dumps(meta,ensure_ascii=False))
+    stage.rename(target)
+  now=time.time()
+  with self.studio.connect() as c:
+   c.execute('BEGIN IMMEDIATE')
+   current=c.execute('SELECT revision,status,job_id FROM custom_works WHERE id=?',(w['id'],)).fetchone()
+   if not current or current['job_id']!=job or current['status'] not in ('ready','publishing','published') or (m.get('prepared_revision') is not None and current['revision']!=m['prepared_revision']):raise Problem('作品或动作版本已变化，请重新生成后发布',409)
+   from .free_content import serialize_visible_sns
+   vis_str=serialize_visible_sns(visible_sns if visible_sns is not None else w['data'].get('visible_sns'))
+   c.execute('INSERT OR IGNORE INTO custom_pair_free_contents(content_id,work_id,main_doll_id,partner_doll_id,title,duration_ms,enabled,folder,meta,created,published_at,visible_sns) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(cid,w['id'],m['main_doll_id'],m['partner_doll_id'],m['title'],m['duration_ms'],0,str(target),json.dumps(meta,ensure_ascii=False),now,now,vis_str))
+  return {'channel':'pair_app_free','enabled':False,'publication_target':'content_platform','content_id':cid,'title':m['title'],'duration_ms':m['duration_ms'],'main_doll_id':m['main_doll_id'],'partner_doll_id':m['partner_doll_id']}
+ def _run(self,w,model,rate,publish,visible_sns=None):
   id=w['id'];job=w['job_id']
   try:
    if publish:
-    if (self.studio.data_dir/'publication-jobs'/job/'app-free/manifest.json').exists():
-     result=self._publish_app_free(w,job)
+    if (self.studio.data_dir/'publication-jobs'/job/'pair-app-free/manifest.json').exists():
+     result=self._publish_pair_app_free(w,job,visible_sns=visible_sns)
+    elif (self.studio.data_dir/'publication-jobs'/job/'app-free/manifest.json').exists():
+     result=self._publish_app_free(w,job,visible_sns=visible_sns)
     elif w['status']=='published':
      with self.studio.connect() as c:previous=json.loads(c.execute('SELECT result FROM publications WHERE id=?',(job,)).fetchone()['result'])
      result=self.publisher.republish(previous['version'],previous['script_id'])
@@ -405,11 +575,13 @@ class Custom:
     status='published'
     with self.studio.connect() as c:c.execute("UPDATE publications SET status='ready',result=? WHERE id=?",(json.dumps(result,ensure_ascii=False),job))
    else:
-    v,source,partner=view(self.studio,w);clips=[];max_ms=1800000 if w['data']['performance_mode']=='solo' else 30000
+    v,source,partner=view(self.studio,w);clips=[]
+    is_pair_music_req=(w['data']['performance_mode']=='pair' and w['data'].get('purpose','content')=='content' and len(w['data']['lines'])==1 and w['data']['lines'][0].get('audio_source')=='upload')
+    max_ms=1800000 if w['data']['performance_mode']=='solo' else (300000 if is_pair_music_req else 30000)
     for i,line in enumerate(w['data']['lines'],1):
      if line['audio_source']=='upload':clip=self.upload_info(line['audio_asset_id'])
      else:clip=v.synthesize(source,partner,i,model,rate,w['revision'],str(uuid.uuid4()))
-     if not 500<=clip['duration_ms']<=max_ms:raise Problem('单人单段音频须在 0.5 秒～30 分钟之间' if max_ms>30000 else '双角色单段音频须为 0.5～30 秒')
+     if not 500<=clip['duration_ms']<=max_ms:raise Problem('单人单段音频须在 0.5 秒～30 分钟之间' if max_ms>300000 else ('双角色伴舞音频须在 0.5 秒～5 分钟之间' if is_pair_music_req else '双角色单段音频须为 0.5～30 秒'))
      clips.append({**clip,'index':i,'speaker_id':line['speaker_id'],'text':line['text'],'emotion':line['emotion'] if line['audio_source']=='upload' else clip['emotion'],'file':f"{i:02d}_{line['speaker_id']}.mp3"})
     from .creation_audio import MUSIC,MAX_MS,LEAD_MS,TAIL_MS
     if w['data'].get('background_music'):
@@ -423,7 +595,9 @@ class Custom:
     fp=hashlib.sha256(json.dumps({'data':w['data'],'clips':[c['sha256'] for c in clips],**({'user_soundtrack_revision':3,'music_sha256':hashlib.sha256(MUSIC[w['data']['background_music']].read_bytes()).hexdigest()} if w['data'].get('background_music') else {})},sort_keys=True,ensure_ascii=False).encode()).hexdigest();job=str(uuid.uuid4())
     folder=self.studio.data_dir/'publication-jobs'/job;folder.mkdir(parents=True)
     with self.studio.connect() as c:c.execute('INSERT INTO publications VALUES(?,?,?,?,?,?,?,?)',(job,source,partner,fp,'building',None,None,time.time()))
-    if self._needs_app_free(w['data'],clips):
+    if self._is_pair_music(w['data'],clips):
+     self._build_pair_app_free(w,clips,fp,job)
+    elif self._needs_app_free(w['data'],clips):
      self._build_app_free(w,clips,fp,job)
     else:
      info=self.publisher.rpc({'operation':'status','reserve':True})
@@ -480,7 +654,7 @@ class Custom:
    group=self.group(id)
    if group['status'] in ('generating','publishing'):raise Problem('批次正在处理中',409)
    with self.studio.connect() as c:c.execute('UPDATE custom_groups SET status=?,error=NULL WHERE id=?',('generating' if action=='prepare' else 'publishing',id))
-   threading.Thread(target=self._group_run,args=(group,action,model,rate),daemon=True).start()
+   threading.Thread(target=audited_target(self._group_run,lambda:self.group(group['id'])),args=(group,action,model,rate),daemon=True).start()
   except Exception:self.group_lock.release();raise
   return self.group(id)
  def _group_run(self,group,action,model,rate):
@@ -540,6 +714,8 @@ class Custom:
   w=self.get(id)
   if not w['job_id']:raise Problem('素材尚未处理',404)
   job_dir=self.studio.data_dir/'publication-jobs'/w['job_id']
+  pair_audio=job_dir/'pair-app-free/audio.mp3'
+  if pair_audio.is_file():return pair_audio
   app_manifest=job_dir/'app-free/manifest.json'
   if app_manifest.exists():
    try:
