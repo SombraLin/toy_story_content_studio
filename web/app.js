@@ -265,7 +265,7 @@ function drawBatch(){
  }
  const keep=new Set(batch.entries.map(e=>e.id));for(const [id,node] of oldEntries)if(!keep.has(id))node.remove();
  $('batchDialog').querySelector('.batch-body').scrollTop=oldScroll;
- const pending=batch.entries.some(e=>!['prepared','published'].includes(e.status));$('batchGenerate').hidden=!pending;$('batchGenerate').textContent=failed?'重试失败项':'生成音频';$('batchGenerate').disabled=busy||B.action;
+ const stale=batch.entries.some(e=>e.motion_stale),pending=stale||batch.entries.some(e=>!['prepared','published'].includes(e.status));$('batchGenerate').hidden=!pending;$('batchGenerate').textContent=stale?'更新至 V5 动作':failed?'重试失败项':'生成音频';$('batchGenerate').disabled=busy||B.action;
  $('batchPublish').hidden=!ready;$('batchPublish').textContent=`一键发布（${ready}）`;$('batchPublish').disabled=busy||B.action;
  $('batchBackground').textContent=busy?'任务在后台执行，关闭后可从批次记录继续查看。':batch.status==='published'?'全部发布完成':ready?'音频和动作已生成，等待发布。':batch.error||'';
  if(!busy&&batch.error)$('batchMessage').textContent=batch.error;

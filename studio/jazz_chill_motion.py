@@ -16,6 +16,10 @@ from .woody_speech_motion import NO_AUDIO_CODE, TICK_MS, _serialize_frame, _vali
 ENGINE = "jazz_chill_v2"
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_jazz_chill_motion(
     path: str | Path,
     duration_ms: int,

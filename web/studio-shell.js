@@ -9,6 +9,7 @@
   {key:'audiobooks', group:'内容管理', label:'有声读物', href:'audiobooks.html', icon:'book', description:'导入完整章节，为胡迪对白匹配动作并发布有声内容。'},
   {key:'music', group:'素材与工具', label:'音乐库', href:'music-library.html', icon:'music', description:'管理 App 音乐舞蹈创作使用的公共音乐，支持上传、试听和维护。'},
   {key:'styles', group:'素材与工具', label:'自定义风格', href:'custom-styles.html', icon:'sliders', description:'调整动作幅度、节奏与参与关节，预览并保存可复用的动作风格。'},
+  {key:'lab',group:'素材与工具',label:'动作体验',href:'motion-lab.html',icon:'sliders',description:'用同一段音频对比 V5 标准版和连贯版，试听后可发送到已绑定的玩偶。'},
   {key:'servo', group:'素材与工具', label:'舵机调试', href:'servo-debug.html', icon:'device', description:'连接实机设备，调试舵机姿态，校准音频与动作轨道。'},
  ];
  pages.push({key:'staff',group:'工作空间',label:'账号与操作记录',href:'staff.html',icon:'user',description:'管理员工账号、修改个人密码，并追踪内容上传、修改和发布。'});
@@ -26,7 +27,7 @@
  const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
  const file = location.pathname.split('/').pop() || 'index.html';
  const isEditor = file === 'index.html';
- const fileKeys = {'content-motion.html':'releases','user-create.html':'user','audiobooks.html':'audiobooks','music-library.html':'music','custom-styles.html':'styles','servo-debug.html':'servo','staff.html':'staff'};
+ const fileKeys = {'motion-lab.html':'lab','content-motion.html':'releases','user-create.html':'user','audiobooks.html':'audiobooks','music-library.html':'music','custom-styles.html':'styles','servo-debug.html':'servo','staff.html':'staff'};
  const host = document.querySelector('[data-studio-shell]');
  if (!host) return;
  const model = host.querySelector('#modelStatus');

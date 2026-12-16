@@ -1,4 +1,5 @@
 """Explicit custom creation, uploaded clips and immutable publication preparation."""
+from .motion_v5 import motion_revision
 from .staff import audited_target
 import copy,hashlib,json,logging,math,os,re,shutil,subprocess,tempfile,threading,time,uuid
 from pathlib import Path
@@ -187,10 +188,12 @@ class Custom:
     paths=list((job_dir/'pack').glob('v*/manifest.json'))
     if len(paths)==1:
      m=json.loads(paths[0].read_text());w['publish_channel']='peer_greetings'
-     w['motions']=[{'index':l['index'],'duration_ms':l['audio_duration_ms'],'source_action':l['action_diagnostics']['source_action'],'continuous':l['action_diagnostics']['continuous'],'url':f"custom-preview/{w['id']}/{l['index']}.mp3"} for l in m['scripts'][0]['lines']]
+     w['motions']=[{'index':l['index'],'duration_ms':l['audio_duration_ms'],'source_action':l['action_diagnostics']['source_action'],'continuous':l['action_diagnostics']['continuous'],'diagnostics':l['action_diagnostics'],'url':f"custom-preview/{w['id']}/{l['index']}.mp3"} for l in m['scripts'][0]['lines']]
   if w['job_id']:
    mix_path=self.studio.data_dir/'publication-jobs'/w['job_id']/'pack/mix.json'
    if mix_path.is_file():w['mix']={**json.loads(mix_path.read_text()),'preview_url':f"user-mix-preview/{w['id']}.mp3"}
+  w['motion_stale']=w['status']=='ready' and (not w['motions'] or any(
+   m.get('diagnostics',{}).get('motion_revision')!=motion_revision() for m in w['motions']))
   return w
  def list(self):
   with self.studio.connect() as c:rows=list(c.execute('SELECT id,revision,data,status,error FROM custom_works ORDER BY created DESC LIMIT 200'))
@@ -445,11 +448,13 @@ class Custom:
    norm_info=normalize(src,ref_audio,norm_path)
    span=max(500,((int(pcm_duration(norm_path)+.999)+49)//50)*50);start=((cursor+49)//50)*50
    ms=data.get('motion_style') or {'type':'dialogue','intensity':'natural'}
+   prov=clip.get('provider') or {}
+   speech_win=(prov.get('speech_start_ms'),prov.get('speech_end_ms')) if ('speech_start_ms' in prov or 'speech_end_ms' in prov) else None
    count=1 if ms['type']=='dialogue' or ms.get('algorithm','legacy')!='legacy' else max(1,math.ceil(span/30000));last_diag=None
    for k in range(count):
     s0=((span*k//count)//50)*50;s1=span if k==count-1 else ((span*(k+1)//count)//50)*50;seg_ms=s1-s0
-    binary,diag=generate_doll_motion(norm_path,seg_ms,role=role,motion_type=ms['type'],intensity=ms['intensity'],start_ms=s0,emotion=line['emotion'],text=line['text'],tts_markup=line.get('qwen_tts_text',''),audio_code=0xFCFC,seed_material=f"{fp}:{clip['index']}:{k}",motion_style=ms,source_audio_id=line.get('audio_asset_id'),speech_frame_limit=512*1024//59,speech_motion_state=speech_states.setdefault(role,SpeechMotionState()),timeline_start_ms=start+s0)
-    last_diag=diag;expanded,_=expand(binary);cues.append({'startMs':start+s0,'limitEndMs':start+s1,'raw':b''.join(expanded)})
+    binary,diag=generate_doll_motion(norm_path,seg_ms,role=role,motion_type=ms['type'],intensity=ms['intensity'],start_ms=s0,emotion=line['emotion'],text=line['text'],tts_markup=line.get('qwen_tts_text',''),audio_code=0xFCFC,seed_material=f"{fp}:{clip['index']}:{k}",motion_style=ms,source_audio_id=line.get('audio_asset_id'),speech_frame_limit=512*1024//59,speech_motion_state=speech_states.setdefault(role,SpeechMotionState()),timeline_start_ms=start+s0,speech_window_ms=speech_win)
+    last_diag=diag;expanded,_=expand(binary);cues.append({'startMs':start+s0,'limitEndMs':start+s1,'raw':b''.join(expanded),'speech':diag})
    line_entries.append({'index':clip['index'],'speaker_id':role,'file':norm_rel,'start_ms':start,'audio_duration_ms':span,'normalization':norm_info,'action_diagnostics':last_diag})
    audio_inputs.append({'file':norm_path,'startMs':start});cursor=start+span+(280 if len(clips)>1 else 0)
   total_ms=cursor-(280 if len(clips)>1 else 0);final_audio=app_dir/'audio.mp3'
@@ -460,7 +465,7 @@ class Custom:
   raw_motion,motion_diag=motion_track(total_ms,cues,pose);(app_dir/'motion.sh').write_bytes(raw_motion)
   audio_bytes=final_audio.read_bytes();content_id='ab_'+hashlib.sha256(f"custom-free:{w['id']}:{fp}:{job}:{hashlib.sha256(audio_bytes).hexdigest()}:{motion_diag['sha256']}".encode()).hexdigest()[:32]
   title=(data.get('title') or '').strip() or f"{self.studio.role_map[main]['short_name']}自制内容"
-  manifest={'schema_version':1,'channel':'app_free','content_id':content_id,'work_id':w['id'],'prepared_revision':w['revision'],'doll_id':doll_id,'title':title,'duration_ms':motion_diag['duration_ms'],'audio':{'bytes':len(audio_bytes),'sha256':hashlib.sha256(audio_bytes).hexdigest()},'action':motion_diag,'lines':line_entries}
+  manifest={'schema_version':1,'motion_version':'v5','motion_revision':motion_revision(),'channel':'app_free','content_id':content_id,'work_id':w['id'],'prepared_revision':w['revision'],'doll_id':doll_id,'title':title,'duration_ms':motion_diag['duration_ms'],'audio':{'bytes':len(audio_bytes),'sha256':hashlib.sha256(audio_bytes).hexdigest()},'action':motion_diag,'lines':line_entries}
   (app_dir/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
   return manifest
  def _clone_app_free(self,w):
@@ -529,7 +534,7 @@ class Custom:
   manifest={
    'schema_version':1,'channel':'pair_app_free','content_id':cid,'work_id':w['id'],'prepared_revision':w['revision'],
    'timing_mode':'sync_groups_v1','main_role':main,'partner_role':partner,'main_doll_id':main_doll,'partner_doll_id':partner_doll,
-   'dual_algorithm':diag['algorithm'],'algorithm_name':diag['algorithm_name'],'instruments':diag['instruments'],
+   'motion_revision':diag['motion_revision'],'motion_version':diag['motion_version'],'dual_algorithm':diag['algorithm'],'algorithm_name':diag['algorithm_name'],'instruments':diag['instruments'],
    'title':title,'duration_ms':diag['duration_ms'],'pcm_frames':pcm_frames,
    'audio':audio_rec,'silent':silent_rec,'main_action':main_act,'partner_action':partner_act,
    'focus_segments':diag['focus_segments'],'diagnostics':diag,
@@ -592,7 +597,7 @@ class Custom:
      else:duration=sum(c['duration_ms'] for c in clips)
      if duration+LEAD_MS+TAIL_MS>MAX_MS:raise Problem(f'实际语音加首尾留白为 {(duration+LEAD_MS+TAIL_MS)/1000:.1f} 秒，超过 300 秒；请缩短文案，已保留 TTS 缓存')
      if any(c['duration_ms']>30000 for c in clips):raise Problem('单段实际语音超过 30 秒，请拆分或缩短该段文案后重新确认；已保留 TTS 缓存')
-    fp=hashlib.sha256(json.dumps({'data':w['data'],'clips':[c['sha256'] for c in clips],**({'user_soundtrack_revision':3,'music_sha256':hashlib.sha256(MUSIC[w['data']['background_music']].read_bytes()).hexdigest()} if w['data'].get('background_music') else {})},sort_keys=True,ensure_ascii=False).encode()).hexdigest();job=str(uuid.uuid4())
+    fp=hashlib.sha256(json.dumps({'motion_revision':motion_revision(),'data':w['data'],'clips':[c['sha256'] for c in clips],**({'user_soundtrack_revision':3,'music_sha256':hashlib.sha256(MUSIC[w['data']['background_music']].read_bytes()).hexdigest()} if w['data'].get('background_music') else {})},sort_keys=True,ensure_ascii=False).encode()).hexdigest();job=str(uuid.uuid4())
     folder=self.studio.data_dir/'publication-jobs'/job;folder.mkdir(parents=True)
     with self.studio.connect() as c:c.execute('INSERT INTO publications VALUES(?,?,?,?,?,?,?,?)',(job,source,partner,fp,'building',None,None,time.time()))
     if self._is_pair_music(w['data'],clips):
@@ -663,7 +668,7 @@ class Custom:
    for id in group['work_ids']:
     try:
      w=self.get(id)
-     if w['status']=='published' or (action=='prepare' and w['status']=='ready'):continue
+     if w['status']=='published' or (action=='prepare' and w['status']=='ready' and not w.get('motion_stale')):continue
      if action=='publish' and w['status']!='ready':raise Problem('音频和动作尚未完成')
      self.start(id,w['revision'],model,rate,action=='publish',True)
      while self.lock.locked():time.sleep(.1)

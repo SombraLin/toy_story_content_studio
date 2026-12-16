@@ -18,6 +18,10 @@ from .woody_speech_motion import NO_AUDIO_CODE, TICK_MS, _serialize_frame, _vali
 ENGINE = "hiphop_groove_v2"
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_hiphop_groove_motion(
     path: str | Path,
     duration_ms: int,

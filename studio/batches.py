@@ -1,5 +1,6 @@
 """Explicit, resumable batch import -> audio -> authored motion -> publication."""
 from .staff import audited_target
+from .motion_v5 import motion_revision
 import concurrent.futures,copy,hashlib,json,re,threading,time,uuid
 from pathlib import Path
 from .core import Problem
@@ -79,10 +80,16 @@ class Batches:
    entry['motions']=[]
    if entry['publication_id']:
     manifest=self._manifest(entry['publication_id'])
+    entry['motion_stale']=entry['status']=='prepared' and not self._current(manifest)
     if manifest:
      entry['motions']=[{'index':line['index'],'duration_ms':line['audio_duration_ms'],'source_action':line['action_diagnostics']['source_action'],'continuous':line['action_diagnostics']['continuous'],'url':f"batch-media/{entry['id']}/{line['index']}.mp3"} for line in manifest['scripts'][0]['lines']]
   batch['entries']=entries;batch['counts']=dict(__import__('collections').Counter(e['status'] for e in entries))
   batch['audio_total']=4*len(entries);batch['audio_ready']=sum(len(e['audio']) for e in entries);return batch
+ @staticmethod
+ def _current(manifest):
+  return bool(manifest and manifest['scripts'][0]['lines']) and all(
+   l.get('action_diagnostics',{}).get('motion_revision')==motion_revision()
+   for l in manifest['scripts'][0]['lines'])
  def _manifest(self,job_id):
   if not job_id:return None
   if not re.fullmatch(r'[a-f0-9-]{36}',job_id):raise Problem('素材标识无效')
@@ -110,7 +117,10 @@ class Batches:
     if not profile or not roles.issubset(profile['voices']):raise Problem('所选模型未绑定全部角色音色')
     if type(rate) not in (int,float) or rate not in (.8,1.,1.2) or type(cache_only)!=bool:raise Problem('生成参数无效')
     if batch['model'] and (batch['model']!=model or batch['rate']!=rate):raise Problem('此批次已选定音频模型和语速，请重新导入以更换',409)
-    if not any(e['status'] not in ('prepared','published') for e in rows):raise Problem('素材已生成，可直接发布',409)
+    stale=[e['id'] for e in rows if e['status']=='prepared' and not self._current(self._manifest(e['publication_id']))]
+    for entry_id in stale:
+     c.execute("UPDATE batch_entries SET status='audio_ready' WHERE id=?",(entry_id,))
+    if not stale and not any(e['status'] not in ('prepared','published') for e in rows):raise Problem('素材已生成，可直接发布',409)
     c.execute("UPDATE batches SET status='generating',model=?,rate=?,error=NULL WHERE id=?",(model,float(rate),batch_id))
    threading.Thread(target=audited_target(self._generate,lambda:self.details(batch_id)),args=(batch_id,model,float(rate),cache_only),daemon=True).start();started=True
    return self.details(batch_id)
@@ -129,7 +139,7 @@ class Batches:
    # invalidate other groups and successful clips are reused on an explicit retry.
    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
     for row in rows:
-     if row['status'] in ('prepared','published'):continue
+     if row['status'] in ('prepared','published','audio_ready'):continue
      self._update(row['id'],status='audio_generating',error=None)
      view=frozen(self.studio,row['source'],row['partner'],json.loads(row['data']));ready=[]
      try:

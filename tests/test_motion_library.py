@@ -36,9 +36,9 @@ class MotionLibraryTests(unittest.TestCase):
             self.assertEqual(normalize_style(old,role),old)
         self.assertEqual(
             {a['id'] for a in algorithms()},
-            {'custom_choreo','rock_anthem','audiobook_listener','kids_playful','jazz_chill','hiphop_groove','lyrical_sway','buzz_arrangement_d3','dynamic_tempo_rhythm','human_choreo_rhythm'},
+            {'eve_impact_contrast','custom_choreo','rock_anthem','audiobook_listener','kids_playful','jazz_chill','hiphop_groove','lyrical_sway','buzz_arrangement_d3','dynamic_tempo_rhythm','human_choreo_rhythm'},
         )
-        for a in algorithms():self.assertEqual(style(a['id'])['algorithm_version'],a['version'])
+        for a in algorithms():self.assertEqual(normalize_style({'type':'music','intensity':'intense','algorithm':a['id']},a['roles'][0])['algorithm_version'],a['version'])
         invalid=[{'algorithm':'unknown'},{'amplitude':float('nan')},{'amplitude':True},{'amplitude':1.1},{'sync_offset_ms':1.5},{'pace':'fast'},{'encoding':'other'},{'algorithm_version':'999'}]
         for override in invalid:
             with self.subTest(override=override),self.assertRaises(Problem):normalize_style({**style(),**override},'buzz')

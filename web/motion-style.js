@@ -26,7 +26,7 @@ function renderMotionStyle(root, initial, roleId, mode, onChange, resolvedArrang
  const select=(entries,current,change)=>{const n=el('select');for(const [id,text] of entries){const option=el('option',text);option.value=id;n.append(option);}n.value=String(current);n.onchange=()=>change(n.value);return n;};
  function draw(){
   root.replaceChildren();
-  const header=el('div',undefined,'motion-style-header');header.append(el('strong',root.id==='customMotionSettings'?'新建 / 导入的默认动作':root.id==='customBatchMotionSettings'?'批次目标动作':root.id==='ceMotionSettings'?'编辑后生成的动作':'本条作品动作设置'),el('span',role(roleId).short_name+' · '+(mode==='solo'?'单人':'双人'),'micro'));root.append(header);
+  const header=el('div',undefined,'motion-style-header');header.append(el('strong',root.id==='customMotionSettings'?'新建 / 导入的默认动作':root.id==='customBatchMotionSettings'?'批次目标动作':root.id==='ceMotionSettings'?'编辑后生成的动作':'本条作品动作设置'),el('span',role(roleId).short_name+' · V5 · '+(mode==='solo'?'单人':'双人'),'micro'));root.append(header);
   const controls=el('div',undefined,'motion-style-controls');
   const type=select([['dialogue','对白 / 故事'],['music','音乐 / 舞蹈']],value.type,v=>{value={type:v,intensity:value.intensity};draw();notify();});type.setAttribute('aria-label','内容类型');
   const available=motionAlgorithms(roleId,mode,value.type);

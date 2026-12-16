@@ -223,6 +223,10 @@ def synthesize(duration_ms, analysis, style):
     return poses,phases,sections
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_beat_dance(path,duration_ms,style,*,start_ms=0,audio_code=0xFCFC,_analysis=None):
     if not 500<=duration_ms<=1800000 or not Path(path).is_file():raise ValueError('音乐动作需要0.5秒～30分钟的有效音频')
     duration_ms=duration_ms//50*50

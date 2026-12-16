@@ -75,7 +75,13 @@ def build(snapshot, peer_root, version, output_root=None):
     line_start=timeline_cursor+row['start_offset_ms'];group_end=max(group_end,line_start+duration)
    else:
     line_start=timeline_cursor;timeline_cursor+=duration+gap_ms
-   binary,diagnostics=generate_speech_action(source,duration,role=role,emotion=row.get('emotion','neutral'),text=row.get('text',''),tts_markup=row.get('qwen_tts_text',''),audio_code=0x0201,seed_material=f"{hashlib.sha256(raw).hexdigest()}:{i}:{row.get('emotion','neutral')}:{row.get('text','')}",motion_state=speech_states.setdefault(role,SpeechMotionState()),timeline_start_ms=line_start)
+   state=speech_states.setdefault(role,SpeechMotionState())
+   if not is_solo:
+    state.partner_side=1 if role==original['roles'][0] else -1
+    state.answering=i>1 and rows[i-2]['speaker_id']!=role and rows[i-2].get('text','').rstrip().endswith(('？','?','吗','呢'))
+   prov=audio.get('provider') or {}
+   speech_win=(prov.get('speech_start_ms'),prov.get('speech_end_ms')) if ('speech_start_ms' in prov or 'speech_end_ms' in prov) else None
+   binary,diagnostics=generate_speech_action(source,duration,role=role,emotion=row.get('emotion','neutral'),text=row.get('text',''),tts_markup=row.get('qwen_tts_text',''),audio_code=0x0201,seed_material=f"{hashlib.sha256(raw).hexdigest()}:{i}:{row.get('emotion','neutral')}:{row.get('text','')}",motion_state=state,timeline_start_ms=line_start,speech_window_ms=speech_win)
    previous[role]=diagnostics['source_action']
    binary=bytearray(binary);binary[57:59]=b'\x02\x01'
    relative=f"{original['id']}/{name}";action_file=str(Path(relative).with_suffix('.bin'))

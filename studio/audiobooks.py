@@ -157,7 +157,7 @@ class Audiobooks:
   if data['chapter']['durationMs']>30*60*1000:raise Problem('首版章节最长30分钟',422)
   roles=normalize_target_roles(target_roles) if target_roles is not None else detect_chapter_roles(data)
   data['targetRoles']=roles
-  fp=hashlib.sha256((json.dumps(data,sort_keys=True,ensure_ascii=False)+':motion-only-v4:'+speech_motion_revision()).encode()).hexdigest();id='ab_'+fp[:32]
+  fp=hashlib.sha256((json.dumps(data,sort_keys=True,ensure_ascii=False)+':motion-only-v5:'+speech_motion_revision()).encode()).hexdigest();id='ab_'+fp[:32]
   with self.lock:
    with self.studio.connect() as c:
     if not c.execute('SELECT 1 FROM audiobook_imports WHERE id=?',(id,)).fetchone():

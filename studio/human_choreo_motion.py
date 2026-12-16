@@ -106,6 +106,10 @@ def _role_choreo_bank(role: str, rig: dict) -> dict:
     }
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_human_choreo_motion(
     path: str | Path,
     duration_ms: int,

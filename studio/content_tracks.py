@@ -21,7 +21,7 @@ def milliseconds(rows):return sum(f[55]*50+f[56]*100 for f in rows)
 def motion_track(duration_ms,cues,pose):
  """Quantize starts to the next 50 ms slot, keeping all source motion frames."""
  if type(duration_ms)!=int or not 0<duration_ms<=1800000 or len(pose)!=48:raise ValueError('Invalid motion timeline')
- result=[];cursor=0
+ result=[];cursor=0;last=None;joined=0
  def hold(length):
   nonlocal cursor
   while length:
@@ -32,12 +32,20 @@ def motion_track(duration_ms,cues,pose):
   start=math.ceil(cue['startMs']/50)*50;rows=frames(cue['raw']);length=milliseconds(rows)
   if start<cursor or start+length>cue['limitEndMs']:raise ValueError('Action exceeds its dialogue interval')
   if rows[-1][7:55]!=bytes(pose):raise ValueError('Action must return to the role resting pose')
-  hold(start-cursor);result.extend(rows);cursor+=length
+  gap=start-cursor
+  hold(gap);first=len(result);result.extend(rows);cursor+=length
+  speech=cue.get('speech') or {}
+  role=speech.get('doll_id') if speech.get('algorithm')=='co_speech_gesture_v5' else None
+  if role and last and last[0]==role and gap<=600:
+   from .motion_v5 import connect_lines
+   from .debug_editor import profile
+   joined+=int(connect_lines(result,last[1],last[2],first,profile(role)))
+  last=(role,first,len(result)) if role else None
  end=math.ceil(duration_ms/50)*50
  if cursor>end:raise ValueError('Motion exceeds chapter')
  hold(end-cursor);raw=b''.join(result)
  if len(raw)>MAX_ACTION:raise ValueError('Motion exceeds existing 512 KB device download budget')
- return raw,{'duration_ms':end,'max_alignment_error_ms':49,'frames':len(result),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+ return raw,{'joined_speech_lines':joined,'duration_ms':end,'max_alignment_error_ms':49,'frames':len(result),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
 
 
 def pcm_duration(file):
@@ -60,7 +68,7 @@ def chapter_actions(data,directory,resting_pose,role_id=None):
   raw=(directory/action['file']).read_bytes()
   if hashlib.sha256(raw).hexdigest()!=action['sha256']:raise ValueError('Action integrity check failed')
   limit=targets[action['cueId']]['endMs'] if action['cueId'] in targets else action['endMs']
-  cues.append({'startMs':action['startMs'],'limitEndMs':limit,'raw':raw})
+  cues.append({'startMs':action['startMs'],'limitEndMs':limit,'raw':raw,'speech':action.get('diagnostics')})
  return motion_track(data['chapter']['durationMs'],cues,resting_pose)
 
 

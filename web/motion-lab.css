@@ -1,0 +1,13 @@
+#setup,#preview,#sdLoginForm{padding:22px;background:white;border:1px solid var(--line);border-radius:14px}
+.line{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.line label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:550}
+.line input,.line select{width:auto;max-width:100%}
+#script{display:block;font-size:14px;margin:16px 0}#script textarea{margin-top:8px}
+#player{width:100%;height:44px;margin:10px 0}
+#tracks canvas{width:100%;height:112px;cursor:crosshair;background:#f6f9fb;border-radius:10px;display:block}
+#tracks article{margin:20px 0}#tracks b{color:var(--primary)}
+#status{margin:16px 0;color:#35546a;font-weight:550}
+#preview a{color:#087f70;text-decoration:underline;cursor:pointer}
+#preview h2{font-size:18px;margin:24px 0 12px}
+#preview .micro,#setup .micro{font-size:14px;line-height:1.6}
+[hidden]{display:none!important}

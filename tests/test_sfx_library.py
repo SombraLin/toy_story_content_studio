@@ -23,6 +23,13 @@ class SfxLibraryTests(unittest.TestCase):
  def setUp(self):
   self.tmp = Path(tempfile.mkdtemp(prefix='sfx-test-'))
   self.studio = Studio(self.tmp / 'data')
+  # Verify release seed bundle populated default SFX and BGM libraries, then clear seeded rows
+  # so unit tests below can test creating tags like ba_dum_tss / studio_laugh / 轻快喜剧 from scratch.
+  self.assertGreaterEqual(len(self.studio.sfx_library.list()['items']), 70)
+  self.assertGreaterEqual(len(self.studio.bgm_library.list()['items']), 12)
+  with self.studio.connect() as c:
+   c.execute('DELETE FROM sfx_library')
+   c.execute('DELETE FROM bgm_library WHERE is_builtin=0')
 
  def tearDown(self):
   shutil.rmtree(self.tmp, ignore_errors=True)
@@ -64,7 +71,7 @@ class SfxLibraryTests(unittest.TestCase):
   self.assertEqual(updated['item']['title'], '经典冷笑话鼓点')
 
   self.studio.sfx_library.delete(item['id'])
-  self.assertEqual(self.studio.sfx_library.list()['items'], [])
+  self.assertNotIn(item['id'], {x['id'] for x in self.studio.sfx_library.list()['items']})
 
   up = self.studio.sfx_library.upload_draft(sample_mp3, filename='custom_whip.mp3')
   self.assertTrue(up['draft_id'].startswith('sfxd_'))
@@ -97,7 +104,7 @@ class SfxLibraryTests(unittest.TestCase):
     self.assertGreaterEqual(cat_payload['total_count'], 100)
     self.assertEqual(len(cat_payload['items']), cat_payload['total_count'])
     self.assertGreaterEqual(len(cat_payload['categories']), 8)
-    first_preset = cat_payload['items'][0]
+    first_preset = next(x for x in cat_payload['items'] if not x['already_in_library'])
     self.assertFalse(first_preset['already_in_library'])
 
    # Saving an item matching a preset tag marks already_in_library=True

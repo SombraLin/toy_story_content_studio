@@ -491,6 +491,10 @@ def build_trajectory(duration_ms,analysis,style,plan,role='buzz'):
     return poses,segments,anchors
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_arranged_motion(path,duration_ms,style,*,start_ms=0,audio_code=0xFCFC,source_audio_id=None,_analysis=None,role='buzz'):
     if not 500<=duration_ms<=1800000 or not Path(path).is_file():raise ValueError('音乐编排需要0.5秒～30分钟的有效音频')
     if start_ms:raise ValueError('音乐编排必须对完整音轨生成，不能分段重置时间线')

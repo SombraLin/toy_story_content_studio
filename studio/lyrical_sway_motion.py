@@ -28,6 +28,10 @@ def _clamp_full(pose4: tuple[float, ...], stand_full: tuple[int, ...], limits_4:
     return tuple(out)
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_lyrical_sway_motion(
     path: str | Path,
     duration_ms: int,

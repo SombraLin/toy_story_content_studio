@@ -210,6 +210,10 @@ def compress(poses, anchors, epsilon):
     return sorted(keep)
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_groove_motion(audio_path, duration_ms, style, *, start_ms=0, audio_code=NO_AUDIO_CODE, _analysis=None, _budget_fold=1):
     if not 500 <= duration_ms <= 1800000 or not Path(audio_path).is_file():
         raise ValueError('音乐动作需要0.5秒～30分钟的有效音频')

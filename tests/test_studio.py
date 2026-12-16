@@ -83,7 +83,8 @@ class HTTPTest(unittest.TestCase):
  def test_auth_csrf_and_read_only_endpoints(self):
   with self.assertRaises(urllib.error.HTTPError) as e:self.request('/api/catalog')
   self.assertEqual(e.exception.code,401);self.login()
-  with self.request('/api/catalog') as r:self.assertEqual(len(json.load(r)['roles']),6)
+  from studio.dolls import SUPPORTED_ROLES
+  with self.request('/api/catalog') as r:self.assertCountEqual([role['id'] for role in json.load(r)['roles']],SUPPORTED_ROLES)
   with self.request('/api/health') as r:self.assertFalse(json.load(r)['automatic_generation'])
   with self.assertRaises(urllib.error.HTTPError) as e:self.request('/api/draft',{},headers={'Origin':'http://attacker.invalid'})
   self.assertEqual(e.exception.code,403);self.assertFalse(self.calls)

@@ -685,6 +685,7 @@ def generate_speech_action(
     frame_limit: int = 250,
     motion_state=None,
     timeline_start_ms: int | None = None,
+    speech_window_ms: tuple[int | None, int | None] | None = None,
 ) -> tuple[bytes, dict]:
     """Generate a 59-byte expanded co-speech body-language stream for any of the 6 dolls."""
     from .speech_gesture import generate_co_speech_motion
@@ -703,6 +704,7 @@ def generate_speech_action(
         frame_limit=frame_limit,
         motion_state=motion_state,
         timeline_start_ms=timeline_start_ms,
+        speech_window_ms=speech_window_ms,
     )
 
 

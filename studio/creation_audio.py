@@ -2,6 +2,7 @@
 import copy,hashlib,json,math,os,re,shutil,sqlite3,subprocess,tempfile
 from pathlib import Path
 from .core import ROOT,Problem
+from .motion_v5 import motion_revision
 
 MAX_CHARS=700
 LEAD_MS=2500
@@ -189,10 +190,10 @@ def render_pack(pack_root,output_root,music):
      subprocess.run(['ffmpeg','-v','error','-nostdin','-y','-f','s16le','-ar','16000','-ac','1','-i','pipe:0','-c:a','libmp3lame','-b:a','96k',str(dest/filename)],input=mixed_pcm[begin*2:end*2],capture_output=True,check=True,timeout=90)
     chunk_ms=math.ceil((end-begin)/800)*50;cues=[]
     for i in range(first,last):
-     cues.append({'startMs':(LEAD_MS*16+starts[i]-begin)/16,'limitEndMs':(LEAD_MS*16+starts[i]+slots[i]-begin)/16,'raw':motions[i]})
+     cues.append({'startMs':(LEAD_MS*16+starts[i]-begin)/16,'limitEndMs':(LEAD_MS*16+starts[i]+slots[i]-begin)/16,'raw':motions[i],'speech':script['lines'][i].get('action_diagnostics')})
     action,diagnostics=motion_track(chunk_ms,cues,pose)
     action=bytearray(action);action[57:59]=b'\x02\x01';action=bytes(action)
-    diagnostics.update(continuous=True,source_action='user-dialogue-timeline',engine='user_dialogue_timeline_v3',sha256=hashlib.sha256(action).hexdigest())
+    diagnostics.update(continuous=True,source_action='user-dialogue-timeline',engine='user_dialogue_timeline_v5',motion_version='v5',motion_revision=motion_revision(),sha256=hashlib.sha256(action).hexdigest())
     action_file=filename.replace('.mp3','.bin');(dest/action_file).write_bytes(action)
     raw=(dest/filename).read_bytes();line={**script['lines'][first],'index':number,'file':filename,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'text':''.join(l['text'] for l in script['lines'][first:last]),'audio_duration_ms':chunk_ms,'duration_ms':chunk_ms+10000,'action':{'file':action_file,'bytes':len(action),'sha256':hashlib.sha256(action).hexdigest()},'action_diagnostics':diagnostics}
     compiled.append(line)

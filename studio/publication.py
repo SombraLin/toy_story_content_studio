@@ -1,4 +1,5 @@
 """Explicit publication only. Build as the studio user; commit via a narrow broker."""
+from .motion_v5 import motion_revision
 import hashlib,json,os,shutil,socket,subprocess,threading,time,uuid
 from pathlib import Path
 from .core import ROOT,Problem
@@ -79,7 +80,7 @@ class Publisher:
   draft=s.draft(source,partner);speech=s.speech_status(source,partner,model,rate,prompt_model)
   missing=[i+1 for i,row in enumerate(speech) if not row]
   if missing:raise Problem('请先合成当前所选音频模型的第 '+ '、'.join(map(str,missing))+' 句音频')
-  fp=hashlib.sha256(json.dumps({'source':source,'partner':partner,'lines':[{k:r[k] for k in ('speaker_id','emotion','text')} for r in draft['lines']],'audio':[r['fingerprint'] for r in speech],**schedule(draft),**({'variant_id':draft.get('variant_id','v01'),'context':{k:draft.get(k,'') for k in ('title','premise','instructions','creative_intent')}} if partner=='solo' else {})},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+  fp=hashlib.sha256(json.dumps({'motion_revision':motion_revision(),'source':source,'partner':partner,'lines':[{k:r[k] for k in ('speaker_id','emotion','text')} for r in draft['lines']],'audio':[r['fingerprint'] for r in speech],**schedule(draft),**({'variant_id':draft.get('variant_id','v01'),'context':{k:draft.get(k,'') for k in ('title','premise','instructions','creative_intent')}} if partner=='solo' else {})},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
   return draft,speech,fp
  def status(self,source,partner,model,rate,prompt_model=None):
   reason=None;fp=None
@@ -159,7 +160,7 @@ class Publisher:
     before=json.loads((root/f"v{existing['version']}"/'manifest.json').read_text())
     script=next(r for r in before['scripts'] if r['id']==f"wb_greeting_{existing['script_id']:02d}")
     needs_woody_speech=script.get('performance_mode')=='solo' and script.get('main_role')=='woody'
-    if all(r.get('normalization') and r.get('action_diagnostics',{}).get('continuous') and (not needs_woody_speech or r.get('action_diagnostics',{}).get('engine')=='woody_speech_v1') for r in script['lines']):
+    if all(r.get('normalization') and r.get('action_diagnostics',{}).get('motion_revision')==motion_revision() and r.get('action_diagnostics',{}).get('continuous') and (not needs_woody_speech or r.get('action_diagnostics',{}).get('engine')=='woody_speech_v1') for r in script['lines']):
      pack=folder/'pack'/f"v{info['next_version']}";pack.mkdir(parents=True)
      for line in script['lines']:
       for asset in (line,line['action']):

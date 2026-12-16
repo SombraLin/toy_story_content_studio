@@ -117,7 +117,7 @@ class CreationLibrary:
   if not isinstance(music_id,str) or not music_id.strip():fail('请选择音乐库中的音乐')
   track=music_library.get(music_id.strip())
   title=body.get('title')
-  if not isinstance(title,str) or not title.strip():title=track['title']
+  if not isinstance(title,str) or not title.strip():title=track['title'][:12]
   payload={'device':body.get('device'),'partner':body.get('partner'),'title':title.strip()}
   members=self.participants(payload)
   supported=set(track.get('doll_ids') or [])
@@ -168,7 +168,7 @@ class CreationLibrary:
        'duration_ms':diag['duration_ms'],
        'audio':{'bytes':len(a_bytes),'sha256':hashlib.sha256(a_bytes).hexdigest()},
        'action':{'bytes':len(m_bytes),'sha256':hashlib.sha256(m_bytes).hexdigest()},
-       'algorithm':diag['algorithm'],
+       'motion_version':diag['motion_version'],'motion_revision':diag['motion_revision'],'algorithm':diag['algorithm'],
        'algorithm_name':diag['algorithm_name'],
        'silent_audio':is_silent,
       }
@@ -338,7 +338,7 @@ class CreationLibrary:
     sound=verified(line);sounds.append(sound);expanded,_=expand(verified(line['action']).read_bytes());motions.append(b''.join(expanded))
    starts,slots,total=solo_layout([len(decode(p))//2 for p in sounds],[milliseconds(frames(raw)) for raw in motions]);duration=total//16
    library_root=Path(os.getenv('STUDIO_DEVICE_SERVICE_ROOT',ROOT.parent/'aliyun_realtime_mock'))/'assets/action-library';lib,index=load(library_root);pose=asset(lib,index,index['dolls'][member['doll_id']]['initial_file']).read_bytes()
-   cues=[{'startMs':s/16,'limitEndMs':(s+span)/16,'raw':raw} for s,span,raw in zip(starts,slots,motions)]
+   cues=[{'startMs':s/16,'limitEndMs':(s+span)/16,'raw':raw,'speech':line.get('action_diagnostics')} for s,span,raw,line in zip(starts,slots,motions,script['lines'])]
    raw,diagnostics=motion_track(duration,cues,pose);(stage/'motion.sh').write_bytes(raw)
    if len(sounds)==1:shutil.copyfile(sounds[0],stage/'audio.mp3')
    else:compose_role_audio([{'file':p,'startMs':s/16} for p,s in zip(sounds,starts)],stage/'audio.mp3',duration)

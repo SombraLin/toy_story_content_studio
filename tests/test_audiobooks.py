@@ -51,8 +51,8 @@ class ChapterTests(AudiobookPerformanceTests):
   old=self.ready();self.books.publish(old)
   original=self.books.row(old)['prepared']
   old_data=json.loads((Path(original)/'performance.json').read_text())
-  self.assertEqual(old_data['motion']['algorithm'],'multi_role_speech_dance_listener_v1')
-  self.assertTrue(all(a['diagnostics']['algorithm']=='co_speech_gesture_v2' for a in old_data['motion']['actions']))
+  self.assertEqual(old_data['motion']['algorithm'],'multi_role_speech_dance_listener_v5')
+  self.assertTrue(all(a['diagnostics']['algorithm']=='co_speech_gesture_v5' for a in old_data['motion']['actions']))
   with patch('studio.audiobooks.speech_motion_revision',return_value='next-engine'),patch('studio.audiobook_performance.speech_motion_revision',return_value='next-engine'):
    self.assertFalse(self.books.detail(old)['motion_current'])
    with self.assertRaises(Problem):self.books.publish(old)

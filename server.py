@@ -152,13 +152,20 @@ class Handler(BaseHTTPRequestHandler):
    if not re.fullmatch(r'[A-Za-z0-9_-]{4,60}',sn) or not hmac.compare_digest(tok,DEFAULT_DEBUG_TOKEN):raise Problem('设备调试鉴权失败',403)
    changed=self.server.ws_bridge.update_doll(sn,doll_id)
    self.send_json({'ok':True,'sn':sn,'doll_id':doll_id,'changed':changed});return
-  if path in ('/','/index.html','/app.js','/timing.js','/custom.js','/motion-style.js','/content-motion.html','/content-motion.js','/content-motion.css','/servo-debug.html','/servo-debug.js','/motion-editor.js','/group-editor.js','/style.css','/studio-shell.css','/studio-shell.js','/staff.html','/staff.js','/staff-login.js','/staff.css','/user-create.html','/user-create.js','/user-create.css','/audiobooks.html','/audiobooks.js','/audiobooks.css','/music-library.html','/music-library.js','/music-library.css','/sfx-library.js','/bgm-library.js','/sfx-autocomplete.js','/custom-styles.html','/custom-styles.js','/custom-styles.css') and not post:
+  if path in ('/','/index.html','/app.js','/timing.js','/custom.js','/motion-style.js','/motion-lab.html','/motion-lab.js','/motion-lab.css','/content-motion.html','/content-motion.js','/content-motion.css','/servo-debug.html','/servo-debug.js','/motion-editor.js','/group-editor.js','/style.css','/studio-shell.css','/studio-shell.js','/staff.html','/staff.js','/staff-login.js','/staff.css','/user-create.html','/user-create.js','/user-create.css','/audiobooks.html','/audiobooks.js','/audiobooks.css','/music-library.html','/music-library.js','/music-library.css','/sfx-library.js','/bgm-library.js','/sfx-autocomplete.js','/custom-styles.html','/custom-styles.js','/custom-styles.css') and not post:
    f=ROOT/'web'/('index.html' if path=='/' else path[1:]);raw=f.read_bytes();kind={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'}[f.suffix]
    self.headers_out(200,kind,len(raw))
    if self.command!='HEAD':self.wfile.write(raw)
    return
   if not self.authenticated():raise Problem('请使用员工账号登录',401)
   if self.actor['must_change_password']:raise Problem('首次登录或重置密码后，请先修改密码',403,password_change_required=True)
+  if path=='/api/debug/motion-lab' and not post:
+   from studio.motion_lab import models
+   from studio.motion_v5 import motion_revision
+   self.send_json({'models':models(),'motion_revision':motion_revision()});return
+  if path=='/api/debug/motion-lab' and post:
+   from studio.motion_lab import render
+   self.send_json(render(self.server,self.body()));return
   if path=='/api/debug/editor-profile' and not post:
    from studio.debug_editor import profile
    self.send_json(profile(query.get('doll_id',['MINI-WOODY'])[0]));return

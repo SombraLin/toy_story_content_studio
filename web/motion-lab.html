@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动作体验</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio-shell.css"><link rel="stylesheet" href="motion-lab.css">
+<script defer src="studio-shell.js"></script><script defer src="staff-login.js"></script><script defer src="motion-lab.js"></script></head>
+<body><header data-studio-shell></header><main>
+<form id="sdLoginForm" class="panel" hidden><h2>员工登录</h2><div class="line"><label>账号<input id="staffUsername" autocomplete="username" required></label><label>密码<input id="sdCode" type="password" autocomplete="current-password" required></label><button class="button primary">登录</button></div></form>
+<section id="setup" class="panel" hidden>
+<div class="line"><label>表演方式<select id="mode"><option value="dialogue">对白 · 连续表演</option><option value="mirror">音乐 · 镜像齐舞</option><option value="relay">音乐 · 四拍接力</option><option value="echo">音乐 · 慢一拍模仿</option></select></label>
+<label>A · 左侧<select id="a"></select></label><label>B · 右侧<select id="b"><option value="">单人表演</option></select></label>
+<label id="respond"><input type="checkbox" id="interaction" checked> 倾听与回应</label></div>
+<div class="line"><label>音频来源<select id="source"><option value="demo">内置样例</option><option value="file">上传音频</option></select></label>
+<label id="upload" hidden>MP3 / WAV / M4A · 最长 3 分钟，最大 4 MB<input id="file" type="file" accept=".mp3,.wav,.m4a"></label>
+<span id="help" class="micro"></span></div>
+<label id="script" hidden>分句时间 · 每行按「开始秒数 角色 台词」填写，台词可省略。单人留空按整段生成。
+<textarea rows="4" id="turns" maxlength="10000" placeholder="0 A 你准备好了吗？&#10;3.5 B 当然！"></textarea></label>
+<div class="line"><button id="generate" class="button primary">生成两版动作</button><span class="micro">预览链接约 2 小时有效，不会上架作品。上传文件沿用工作台素材缓存。</span></div>
+</section><p role="status" id="status"></p>
+<section class="panel" id="preview" hidden>
+<div class="line"><button class="button primary" id="v5">V5 连贯版</button><button class="button secondary" id="original">V5 标准版</button><button class="button secondary" id="restart">从头试听</button><a id="mp3" download="preview.mp3">下载音频</a></div>
+<audio id="player" controls preload="auto"></audio>
+<div id="marks" class="line"></div>
+<div id="tracks"></div>
+<p class="micro">彩线表示各关节在校准行程内的位置，点击曲线可跳转。归位次数含结尾归位。浏览器试听仅播放音频并显示轨迹。</p>
+<h2>实机体验</h2><p class="micro">在 App 开启实机舵机调试，并在<a href="servo-debug.html" target="_blank">舵机调试</a>绑定设备。可只选一台。双机由 A 播放音频，B 仅播放动作，两台独立下载，起播可能有偏差。</p>
+<div id="devices" class="line"></div><div class="line"><button class="button secondary" id="refresh">刷新设备</button><button class="button primary" id="send">实机播放当前版本</button><button class="button secondary" id="stop">停止实机</button></div>
+</section></main></body></html>

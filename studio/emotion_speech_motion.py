@@ -315,6 +315,10 @@ def _build_motif_plan(archetype: str, span_ticks: int, role: str, speed_mult: fl
     return [("warm_b", sp(10), 3), ("warm_a_half", sp(9), 1), ("head_up", sp(10), 2), ("warm_a", sp(10), 4)]
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_emotion_speech_motion(
     audio_path: str | Path | None,
     duration_ms: int,

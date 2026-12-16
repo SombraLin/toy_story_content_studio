@@ -97,7 +97,7 @@ class AudiobookPerformanceTests(unittest.TestCase):
             self.assertGreaterEqual(action['startMs'],513)
             self.assertEqual(action['startMs']%50,0)
             self.assertLessEqual(action['endMs'],2513)
-            self.assertEqual(action['diagnostics']['algorithm'],'co_speech_gesture_v4')
+            self.assertEqual(action['diagnostics']['algorithm'],'co_speech_gesture_v5')
         with tempfile.TemporaryDirectory() as tmp,patch('studio.woody_speech_motion.generate_speech_action',side_effect=ValueError('engine failed')):
             with self.assertRaisesRegex(ValueError,'engine failed'):
                 build_actions(self.data,Path(tmp))
@@ -150,7 +150,7 @@ class AudiobookPerformanceTests(unittest.TestCase):
         self.assertEqual(len(actions), 2)
         self.assertEqual(actions[0]['intent'], 'dancing')
         self.assertEqual(actions[0]['diagnostics']['motion_type'], 'music')
-        self.assertEqual(actions[1]['diagnostics']['algorithm'], 'co_speech_gesture_v4')
+        self.assertEqual(actions[1]['diagnostics']['algorithm'], 'co_speech_gesture_v5')
         raw = (self.root/actions[0]['file']).read_bytes()
         self.assertTrue(all(raw[i+57:i+59]==b'\xfc\xfc' for i in range(0,len(raw),59)))
         bad = copy.deepcopy(self.data)

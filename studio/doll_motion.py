@@ -244,6 +244,10 @@ def _analyze_music_pcm(samples, duration_sec: float, min_gap_sec: float) -> tupl
     return (_Clause(start_sec=0.04, end_sec=max(0.2, duration_sec - 0.08), mean_energy=0.65, peak_energy=0.9, end_ratio=0.7, peaks=tuple(peaks)),)
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_doll_motion(
     audio_path: str | Path | None,
     duration_ms: int,
@@ -262,6 +266,7 @@ def generate_doll_motion(
     speech_frame_limit: int = 250,
     speech_motion_state=None,
     timeline_start_ms: int | None = None,
+    speech_window_ms: tuple[int | None, int | None] | None = None,
 ) -> tuple[bytes, dict]:
     """Generate a 59-byte hardware-safe motion stream for any single-role doll."""
     role = (role or "woody").strip().lower()
@@ -309,6 +314,7 @@ def generate_doll_motion(
             frame_limit=speech_frame_limit,
             motion_state=speech_motion_state,
             timeline_start_ms=timeline_start_ms,
+            speech_window_ms=speech_window_ms,
         )
 
     tier = TIERS[mint]

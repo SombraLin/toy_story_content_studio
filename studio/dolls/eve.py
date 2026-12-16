@@ -140,6 +140,10 @@ def _percentile(sorted_vals: list[float], q: float) -> float:
     return sorted_vals[idx]
 
 
+from ..motion_v5 import generated
+
+
+@generated
 def generate_eve_impact_contrast(
     audio_path: str | Path | None,
     duration_ms: int,

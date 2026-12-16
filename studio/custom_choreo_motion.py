@@ -142,6 +142,10 @@ def _blend(a: tuple[float, ...], b: tuple[float, ...], t: float) -> tuple[float,
     return tuple(x + (y - x) * t for x, y in zip(a, b))
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_custom_choreo_motion(
     path: str | Path,
     duration_ms: int,

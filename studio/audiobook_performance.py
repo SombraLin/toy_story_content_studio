@@ -11,7 +11,7 @@ from pathlib import Path, PurePosixPath
 
 SCHEMA = 'audiobook-performance-1.0'
 
-MOTION_ALGORITHM = 'multi_role_speech_dance_listener_v1'
+MOTION_ALGORITHM = 'multi_role_speech_dance_listener_v5'
 
 ROLE_SPECS = (
     {'roleId': 'woody', 'dollId': 'MINI-WOODY', 'name': '胡迪', 'aliases': ('胡迪', 'woody', 'mini-woody', 'hd-o-wjzdy5')},
@@ -118,7 +118,8 @@ def speech_motion_revision():
         'data/jessie_speech_poses.json',
         'data/signature_motifs.json',
     ]
-    digest = hashlib.sha256()
+    from .motion_v5 import motion_revision
+    digest = hashlib.sha256(motion_revision().encode())
     for name in files:
         digest.update(name.encode())
         digest.update((root / name).read_bytes())
@@ -440,6 +441,7 @@ def build_actions(data, directory, library=None, target_roles=None):
     data['motion'] = {
         'mode': MOTION_ALGORITHM,
         'algorithm': MOTION_ALGORITHM,
+        'motion_version': 'v5',
         'revision': speech_motion_revision(),
         'clock': data['clock'],
         'outsideCueBehavior': 'listening',

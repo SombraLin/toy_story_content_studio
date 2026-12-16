@@ -626,6 +626,10 @@ class SpeechMotionState:
     gesture_times_ms: list[int] = field(default_factory=list)
     last_family_ms: dict[str, int] = field(default_factory=dict)
     last_family: str = ""
+    recent_entries: list[tuple] = field(default_factory=list)
+    partner_side: int = 0
+    answering: bool = False
+    short_count: int = 0
 
 
 def _analyze_speech_audio(path: Path, duration_ms: int, start_ms: int, lip_sync: bool):
@@ -790,8 +794,9 @@ def plan_co_speech_targets(
     # A speaking turn always announces its speaker. Enter a full pose directly,
     # then hold it; do not wait for a later lexical/acoustic accent.
     first = aligned[0][0] if aligned else phrases[0]
+    first_clause_tick = max(8, round(clauses[0].start_sec / TICK_SEC))
     entry_motif = scene or match_signature_motif(rig.role, first.text)
-    if entry_motif and not available(entry_motif['mode'], 8):
+    if entry_motif and not available(entry_motif['mode'], first_clause_tick):
         stats['suppressed_repeat'] += 1
         entry_motif = None
     entry_kind = first.cues[0].kind if first.cues else 'default'
@@ -802,7 +807,13 @@ def plan_co_speech_targets(
         entry = {'L': 0.0, 'R': 1.0, 'head': -.65 * base_style.amp, 'yaw': -.45 * base_style.amp}
     if rig.has_blink and base_style.name not in ('angry', 'calm'):
         entry['head'] = max(.52, entry.get('head', 0))
-    entry_tick = max(8, min_transition_ticks(rig, rig.stand, map_pose(rig, entry)))
+    if not entry_motif and entry_kind == 'default':
+        from .performance_planner import Track
+        entry = Track(rig, body_end_tick, recent=history.recent_entries).choose(entry, None)
+        if history.partner_side:
+            entry['yaw'] = history.partner_side * (.55 if history.answering else .28)
+        last_hand = max(('L','R'), key=lambda side: entry[side])
+    entry_tick = max(first_clause_tick, min_transition_ticks(rig, rig.stand, map_pose(rig, entry)))
     if entry_tick > body_end_tick:
         return targets, motifs
     motif_span = 16 if entry_motif and entry_motif['mode'] in ('wave_right_arm', 'waist_shake_negate') else 8
@@ -818,6 +829,7 @@ def plan_co_speech_targets(
         add_target(entry_tick, entry, 8)
         current = entry
         record(entry_tick, entry_kind if entry_kind != 'default' else 'speaker_entry', opening=True)
+    history.recent_entries[:] = history.recent_entries[-2:] + [map_pose(rig, targets[0].state)]
     stats['opening_arrival_ms'] = entry_tick * TICK_MS
     stats['opening_hold_start_ms'] = targets[-1].tick * TICK_MS
     last_tick = entry_tick
@@ -932,6 +944,7 @@ def generate_co_speech_motion(
     frame_limit: int = MAX_PEER_FRAMES,
     motion_state: SpeechMotionState | None = None,
     timeline_start_ms: int | None = None,
+    speech_window_ms: tuple[int | None, int | None] | None = None,
 ) -> tuple[bytes, dict]:
     if type(duration_ms) is not int or duration_ms < 500:
         raise ValueError("Invalid speech action budget (< 500ms)")
@@ -952,21 +965,71 @@ def generate_co_speech_motion(
     else:
         clauses, tick_energy = (), []
         audio_status = "missing_audio"
+
+    # Exclude intro/outro scene SFX intervals so dolls stay calm (no speaking gestures) during curtain SFX
+    win_start_ms, win_end_ms = speech_window_ms if speech_window_ms is not None else (None, None)
+    if win_start_ms is not None or win_end_ms is not None:
+        w_start_s = max(0.0, (win_start_ms - start_ms) / 1000.0) if win_start_ms is not None else 0.0
+        w_end_s = min(duration_sec, (win_end_ms - start_ms) / 1000.0) if win_end_ms is not None else duration_sec
+        filtered_clauses = []
+        for c in clauses:
+            cs = max(c.start_sec, w_start_s)
+            ce = min(c.end_sec, w_end_s)
+            if ce - cs < 0.08:
+                continue
+            peaks = tuple(pk for pk in c.peaks if cs <= pk.time_sec <= ce)
+            filtered_clauses.append(_Clause(cs, ce, c.mean_energy, c.peak_energy, c.end_ratio, peaks))
+        clauses = tuple(filtered_clauses)
+        if tick_energy:
+            w_start_tk = max(0, round(w_start_s / TICK_SEC))
+            w_end_tk = min(len(tick_energy), round(w_end_s / TICK_SEC))
+            tick_energy = [v if w_start_tk <= idx < w_end_tk else 0.0 for idx, v in enumerate(tick_energy)]
+        if not clauses:
+            audio_status = "no_voice_activity"
+
     style = resolve_style(emotion, "conversational", intensity)
     phrases = parse_text_phrases(text, tts_markup)
 
-    seed_src = f"{seed_material}|{emotion}|{duration_tick}|{norm_role}|co_speech_v4"
+    seed_src = f"{seed_material}|{emotion}|{duration_tick}|{norm_role}|co_speech_v5"
     rng = random.Random(int.from_bytes(hashlib.sha256(seed_src.encode("utf-8")).digest()[:8], "big"))
 
+    if motion_state is None:
+        motion_state = SpeechMotionState()
     ending_ticks = 11 if duration_tick >= 22 else max(5, duration_tick // 2)
     body_end_tick = max(2, duration_tick - ending_ticks)
+    if win_end_ms is not None:
+        speech_end_tick = min(duration_tick, max(2, round(max(0.0, (win_end_ms - start_ms) / 1000.0) / TICK_SEC)))
+        body_end_tick = min(body_end_tick, max(2, speech_end_tick - 6))
 
     plan_diag: dict = {}
     targets, used_motifs = plan_co_speech_targets(
-        rig, clauses, phrases, style, intensity, body_end_tick, rng, tick_energy,
+        rig, clauses if duration_tick >= 30 else (), phrases, style, intensity, body_end_tick, rng, tick_energy,
         motion_state=motion_state, timeline_start_ms=start_ms if timeline_start_ms is None else timeline_start_ms,
         diagnostics=plan_diag,
     )
+
+    if clauses and duration_tick < 30:
+        # Short lines need a visible dwell. Reserve both directions before moving.
+        onset = max(0, round(clauses[0].start_sec / TICK_SEC))
+        span = duration_tick-onset
+        targets, used_motifs = [], []
+        plan_diag.update(gesture_events=[],opening_arrival_ms=None,opening_hold_start_ms=None)
+        if span >= 8:
+            hand = 'L' if motion_state.short_count%2 else 'R'
+            short = {hand:min(.78,.025*span),'head':.33,'yaw':motion_state.partner_side*.2,'tail':.25}
+            if rig.lip_sync and tick_energy:
+                short['mouth'] = min(.45,max(tick_energy))
+            travel = max(min(7,span//3),min_transition_ticks(rig,rig.stand,map_pose(rig,short)))
+            if 2*travel+1 <= span:
+                motion_state.short_count += 1
+                tick = onset+travel
+                targets = [GestureTarget(tick,short,travel)]
+                body_end_tick = duration_tick-travel
+                motion_state.recent_entries[:] = motion_state.recent_entries[-2:] + [map_pose(rig, short)]
+                absolute = (start_ms if timeline_start_ms is None else timeline_start_ms)+tick*TICK_MS
+                plan_diag.update(gesture_events=[dict(time_ms=absolute,family='short_response',motif=None,opening=True)],
+                                 opening_arrival_ms=tick*TICK_MS,opening_hold_start_ms=tick*TICK_MS,
+                                 principal_arm_amplitude=short[hand])
 
     # Compile targets into 59-byte hardware frames with exact 50ms grid & velocity guardrails
     raw_steps: list[tuple[tuple[int, ...], int, int]] = []
@@ -1128,7 +1191,7 @@ def generate_co_speech_motion(
         "unique_pose_count": len({p for p, _, _ in raw_steps}),
         "max_joint_velocity": round(max_vel, 2),
         "engine": engine_name,
-        "algorithm": "co_speech_gesture_v4",
+        "algorithm": "co_speech_gesture_v5",
         "audio_analysis_status": audio_status,
         "analysis_scope": "whole_track",
         **plan_diag,
@@ -1143,4 +1206,5 @@ def generate_co_speech_motion(
         "peaks_count": sum(len(c.peaks) for c in clauses),
         "signature_motifs": used_motifs,
     }
-    return binary, diagnostics
+    from .motion_v5 import finalize
+    return finalize(binary, diagnostics, norm_role, budget=frame_limit, speech=True)

@@ -114,6 +114,10 @@ def _build_beat_events(beats: list[float], zones: list[dict], dur_s: float) -> l
     return sorted(events.items())
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_dynamic_tempo_motion(
     path: str | Path,
     duration_ms: int,

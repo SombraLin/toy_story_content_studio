@@ -1977,6 +1977,12 @@ function initServoDebug(){
  if($('sdPubFilter'))$('sdPubFilter').onchange=renderPublishedList;
  if($('sdPubSelect'))$('sdPubSelect').onchange=loadSelectedPublished;
  if($('sdPubLoad'))$('sdPubLoad').onclick=loadSelectedPublished;
+ if($('sdLab'))$('sdLab').onclick=()=>{
+  const match=(st.audioUrl||'').match(/debug-media\/([A-Za-z0-9_-]{20,64})\/audio\.mp3$/);
+  if(!match)return setStatus('请先上传音频或载入作品音轨。');
+  const params=new URLSearchParams({audio:match[1],model:$('sdDoll').value,type:$('sdGenType').value});
+  window.open('motion-lab.html#'+params,'_blank','noopener');
+ };
  if($('sdGenType'))$('sdGenType').onchange=renderGenControls;
  if($('sdGenAlgo'))$('sdGenAlgo').onchange=updateGenVisibility;
  if($('sdGenArrMode'))$('sdGenArrMode').onchange=updateGenVisibility;

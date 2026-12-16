@@ -678,6 +678,8 @@ def _synth_role_track(
     *,
     is_main: bool,
     style: str = "dual_dance",
+    reach: dict | None = None,
+    shared: dict | None = None,
 ) -> list[dict[str, Any]]:
     """Synthesize a beat-locked, phrase-structured semantic track for one role."""
     stand = srig["stand"]
@@ -934,6 +936,11 @@ def _synth_role_track(
             dist = abs(target[j] - cur_pose[j])
             cap = max(1.0, max_vels[j] * dt)
             safe_scale = min(safe_scale, cap / max(dist, 1e-9))
+        if is_duet:
+            if reach is not None:
+                reach[tk] = safe_scale
+            if shared is not None:
+                safe_scale = min(safe_scale,shared.get(tk,1.))
         safe_target = tuple(
             max(limits_4[j][0], min(limits_4[j][1], cur_pose[j] + math.trunc(safe_scale * (target[j] - cur_pose[j]))))
             for j in range(4)
@@ -1503,6 +1510,7 @@ def generate_dual_dance_pair(
     events, analysis = _build_shared_beat_events(audio_path, dur_ms, accompaniment=alg == "dual_accompaniment")
     energy_gate = make_energy_gate(analysis) if analysis.get("reliable") else (lambda _t: 1.0)
 
+    shared = {}
     main_srig = _semantic_rig(main_role)
     partner_srig = _semantic_rig(partner_role)
 
@@ -1524,15 +1532,33 @@ def generate_dual_dance_pair(
         alg_id = "dual_duet_singing"
         alg_name = "双人合唱"
     else:
-        main_frames = _synth_role_track(main_srig, segments, events, energy_gate, total_ticks, is_main=True, style=alg)
-        partner_frames = _synth_role_track(partner_srig, segments, events, energy_gate, total_ticks, is_main=False, style=alg)
+        # For simultaneous accents use the smaller achievable travel fraction.
+        # A second pass retains each dancer's actual previous pose after a reduction.
+        def render(rig, is_main, **options):
+            return _synth_role_track(rig,segments,events,energy_gate,total_ticks,
+                                     is_main=is_main,style=alg,**options)
+        left, right = {}, {}
+        main_frames = render(main_srig,True,reach=left)
+        partner_frames = render(partner_srig,False,reach=right)
+        shared = {k:min(left[k],right[k]) for k in left.keys() & right.keys()
+                  if min(left[k],right[k]) < 1.}
+        if shared:
+            main_frames = render(main_srig,True,shared=shared)
+            partner_frames = render(partner_srig,False,shared=shared)
         alg_id = alg
         alg_name = DUAL_DANCE_STYLES.get(alg, "流行齐舞")
 
+    from .motion_v5 import refine, VERSION, motion_revision
     main_raw = pack_motion_frames(main_frames, main_srig["stand_4"])
     partner_raw = pack_motion_frames(partner_frames, partner_srig["stand_4"])
 
+    def limits(rig):
+        return dict(doll_profile(rig['doll_id']),velocities=rig['max_vels'])
+    main_raw, main_stats = refine(main_raw, limits(main_srig))
+    partner_raw, partner_stats = refine(partner_raw, limits(partner_srig))
     return main_raw, partner_raw, {
+        "motion_version": VERSION, "motion_revision": motion_revision(),
+        "trajectory": {"main": main_stats, "partner": partner_stats, "shared_reductions": len(shared)},
         "instruments": bindings if alg == "dual_accompaniment" else {},
         "algorithm": alg_id,
         "algorithm_name": alg_name,
@@ -1546,7 +1572,7 @@ def generate_dual_dance_pair(
         "partner_role": partner_role,
         "main_doll_id": main_srig["doll_id"],
         "partner_doll_id": partner_srig["doll_id"],
-        "main_frames": len(main_frames),
-        "partner_frames": len(partner_frames),
+        "main_frames": len(main_raw)//59,
+        "partner_frames": len(partner_raw)//59,
         "focus_segments": segments,
     }

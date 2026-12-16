@@ -60,6 +60,10 @@ def _listener_pose_bank(role: str, stand: tuple[float, ...], bank: dict) -> dict
     }
 
 
+from .motion_v5 import generated
+
+
+@generated
 def generate_audiobook_listener_motion(
     path: str | Path,
     duration_ms: int,

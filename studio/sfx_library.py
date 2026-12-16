@@ -1,5 +1,5 @@
 """Sound effects (SFX) library powered by Volcengine Seed-Audio 1.5 and LLM prompt design."""
-import hashlib, json, re, secrets, subprocess, tempfile, time
+import hashlib, json, re, secrets, shutil, subprocess, tempfile, time
 from pathlib import Path
 from .core import Problem, ROOT, available_models, provider_config, qwen
 
@@ -101,6 +101,58 @@ class SfxLibrary:
    # Idempotently classify known existing talk-show intro/outro items
    c.execute("UPDATE sfx_library SET role='intro', tier='core' WHERE tag='脱口秀开场' AND role='foley'")
    c.execute("UPDATE sfx_library SET role='outro', tier='core' WHERE tag='谢幕退场' AND role='foley'")
+  self._seed_builtins()
+
+ def _seed_builtins(self):
+  seed_dir = ROOT / 'data/audio/sfx'
+  manifest_path = seed_dir / 'manifest.json'
+  if not manifest_path.is_file():
+   return
+  try:
+   entries = json.loads(manifest_path.read_text(encoding='utf-8'))
+  except Exception:
+   return
+  if not isinstance(entries, list) or not entries:
+   return
+  with self.studio.connect() as c:
+   existing_tags = {r['tag'] for r in c.execute('SELECT tag FROM sfx_library').fetchall()}
+   existing_ids = {r['id'] for r in c.execute('SELECT id FROM sfx_library').fetchall()}
+   for item in entries:
+    if not isinstance(item, dict):
+     continue
+    sfx_id = str(item.get('id') or '').strip()
+    tag = str(item.get('tag') or '').strip()
+    if not sfx_id or not tag:
+     continue
+    src = seed_dir / f'{sfx_id}.mp3'
+    if not src.is_file():
+     continue
+    dest = self.directory / f'{sfx_id}.mp3'
+    if not dest.is_file():
+     shutil.copyfile(src, dest)
+    if sfx_id in existing_ids or tag in existing_tags:
+     continue
+    raw = dest.read_bytes()
+    c.execute(
+     'INSERT OR IGNORE INTO sfx_library(id,tag,title,prompt,duration_ms,bytes,sha256,created,doll_ids,status,role,tier) '
+     'VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+     (
+      sfx_id,
+      tag,
+      str(item.get('title') or tag),
+      str(item.get('prompt') or ''),
+      int(item.get('duration_ms') or 0),
+      int(item.get('bytes') or len(raw)),
+      str(item.get('sha256') or hashlib.sha256(raw).hexdigest()),
+      float(item.get('created') or time.time()),
+      item.get('doll_ids'),
+      str(item.get('status') or 'approved'),
+      str(item.get('role') or 'foley'),
+      str(item.get('tier') or 'extended'),
+     ),
+    )
+    existing_ids.add(sfx_id)
+    existing_tags.add(tag)
 
  def dolls(self):
   return [

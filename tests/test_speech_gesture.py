@@ -41,7 +41,7 @@ class CoSpeechGestureTests(unittest.TestCase):
                 tts_markup="[excited]老林，生日快乐！[giggles]祝你往后的每一天都心想事成！",
                 seed_material=f"gesture-test:{role}",
             )
-            self.assertEqual(diag["algorithm"], "co_speech_gesture_v4")
+            self.assertEqual(diag["algorithm"], "co_speech_gesture_v5")
             self.assertEqual(diag["engine"], f"{role}_speech_v1")
             self.assertLessEqual(len(raw), 16384)
             frames = parse_motion_frames(raw)
@@ -148,6 +148,25 @@ class CoSpeechGestureTests(unittest.TestCase):
         self.assertLessEqual(min(f["joints"][1] for f in bye_fr), 30)
         self.assertGreater(max(f["joints"][1] for f in bye_fr[:-2]) - min(f["joints"][1] for f in bye_fr[:-2]), 50)
         self.assertGreaterEqual(min(f["joints"][0] for f in bye_fr[:3]), 140)
+
+    def test_intro_outro_sfx_window_suppresses_curtain_gestures(self):
+        raw, diag = generate_co_speech_motion(
+            self.wav, 4800, role="woody", emotion="excited", text="大家好，欢迎来到玩具剧场！",
+            speech_window_ms=(1500, 3300),
+        )
+        events = diag.get("gesture_events") or []
+        self.assertTrue(len(events) >= 1)
+        self.assertTrue(all(1500 <= ev["time_ms"] <= 3300 for ev in events), events)
+        fr = parse_motion_frames(raw)
+        # First 1.0s (during intro SFX before opening transition) stays calmly at rest pose
+        intro_frames = []
+        t = 0
+        for f in fr:
+            intro_frames.append(f)
+            t += f["speed"] * 50 + f["delay"] * 100
+            if t >= 1000:
+                break
+        self.assertTrue(all(f["joints"][:4] == fr[0]["joints"][:4] for f in intro_frames))
 
 
 if __name__ == "__main__":

@@ -314,6 +314,7 @@ def render_segment_template(
     # Respect each doll's physical/editor max angular velocity so saving project never fails velocity validation
     vels = prof.get("velocities") or [300.0, 300.0, 300.0, 300.0]
     prev_j = _clamp_joints(start_joints, limits) if (start_joints and len(start_joints) >= 4) else list(stand)
+    initial = list(prev_j)
     for fr in frames:
         sp = max(1, int(fr["speed"]))
         cur_j = list(fr["joints"])
@@ -325,7 +326,12 @@ def render_segment_template(
         fr["joints"] = _clamp_joints(cur_j, limits)
         prev_j = fr["joints"]
 
+    from .motion_v5 import VERSION, motion_revision, refine
+    from .ws_bridge import pack_motion_frames, parse_motion_frames
+    raw, stats = refine(pack_motion_frames(frames), prof, start=initial, closed=False, budget=4096)
+    frames = parse_motion_frames(raw)
     return {
+        "motion_version": VERSION, "motion_revision": motion_revision(), "trajectory": stats,
         "template_id": tid,
         "template_name": _TEMPLATE_BY_ID[tid]["name"],
         "doll_id": prof["doll_id"],

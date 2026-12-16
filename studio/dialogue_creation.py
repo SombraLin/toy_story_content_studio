@@ -1,5 +1,6 @@
 """Private uploaded original audio, reviewable ASR cues, fixed-clock motion export."""
 from functools import lru_cache
+from .motion_v5 import motion_revision
 import hashlib
 import json
 import logging
@@ -195,6 +196,22 @@ def recognize(audio_url):
 
 
 def preset_motion(role, mode, duration_ms):
+    from .motion_v5 import finalize
+    raw = _preset_frames(role, mode, duration_ms)
+    if mode in ('look_left','look_right'):
+        # Dedicated gaze presets use the factory range, including values outside
+        # the smaller subset of poses sampled for generic dialogue.
+        from .motion_v5 import refine
+        from .speech_gesture import get_doll_rig
+        from .dolls import doll_id_for_role
+        rig=get_doll_rig(role)
+        cfg=dict(stand=rig.stand,limits=look_channel_limits(role),
+                 velocities=rig.max_vels,doll_id=doll_id_for_role(role))
+        return refine(raw,cfg,keep_entry=True)[0]
+    return finalize(raw, {'algorithm': mode}, role)[0]
+
+
+def _preset_frames(role, mode, duration_ms):
     from .speech_gesture import get_doll_rig, map_pose, min_transition_ticks
     from .woody_speech_motion import _serialize_frame
     rig = get_doll_rig(role)
@@ -387,7 +404,7 @@ class DialogueCreation:
                             frame_limit=512 * 1024 // 59, motion_state=speech_state,
                         )
                         speech_diagnostics.append({'segment_id': segment['segment_id'], **speech_diag})
-                        cues.append({'startMs': start, 'limitEndMs': end, 'raw': raw})
+                        cues.append({'startMs': start, 'limitEndMs': end, 'raw': raw, 'speech': speech_diag})
                         continue
                     # Explicit presets retain their own interval behavior.
                     cursor = start
@@ -397,21 +414,23 @@ class DialogueCreation:
                         raw = preset_motion(role, mode, stop - cursor)
                         cues.append({'startMs': cursor, 'limitEndMs': stop, 'raw': raw}); cursor = stop
                 raw, diag = motion_track(body['duration_ms'], cues, bytes(rig.stand))
-                folder = self.dialogue_folder(id); target = folder / ('export-' + str(body['revision']))
+                folder = self.dialogue_folder(id); target = folder / ('export-' + str(body['revision']) + '-' + motion_revision())
                 with tempfile.TemporaryDirectory(prefix='.export-', dir=folder) as temp:
                     stage = Path(temp); shutil.copyfile(source, stage / 'audio.mp3'); (stage / 'motion.sh').write_bytes(raw)
                     audio = (stage / 'audio.mp3').read_bytes()
-                    meta = {'duration_ms': diag['duration_ms'], 'source_duration_ms': body['duration_ms'],
+                    meta = {'motion_revision': motion_revision(), 'motion_version':'v5', 'duration_ms': diag['duration_ms'], 'source_duration_ms': body['duration_ms'],
                             'audio': {'bytes': len(audio), 'sha256': hashlib.sha256(audio).hexdigest()}, 'action': diag, 'look_motion': looks,
                             'speech_motion': speech_diagnostics}
                     (stage / 'track.json').write_text(json.dumps(meta))
                     if not target.exists(): stage.rename(target)
-                body['export_revision'] = body['revision']; self.dialogue_body(id, body); self.sync_creation_to_oss(id); self.update(id, 'ready')
+                body['export_revision'] = body['revision']; body['export_engine'] = motion_revision(); self.dialogue_body(id, body); self.sync_creation_to_oss(id); self.update(id, 'ready')
             except Exception as exc:
                 logging.getLogger(__name__).exception('Dialogue export failed content=%s', id)
                 self.update(id, 'ready' if body.get('export_revision') else 'failed', str(exc) if isinstance(exc, Problem) else '动作生成失败，请调整片段后重试')
 
     def dialogue_material(self, row):
-        folder = self.dialogue_folder(row['id']) / ('export-' + str(row['body'].get('export_revision', 0)))
+        engine = row['body'].get('export_engine', '')
+        suffix = '-' + engine if re.fullmatch(r'v[0-9]+-[0-9a-f]{16}', engine) else ''
+        folder = self.dialogue_folder(row['id']) / ('export-' + str(row['body'].get('export_revision', 0)) + suffix)
         if not (folder / 'track.json').is_file(): problem('作品尚未生成', 409)
         return folder, json.loads((folder / 'track.json').read_text())

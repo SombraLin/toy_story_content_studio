@@ -115,7 +115,7 @@ function renderDualFocusEditor(row,w,busy){
  const box=el('div',undefined,'dual-focus-box');
  const curAlg=w.data.dual_algorithm||w.pair_manifest?.dual_algorithm||'dual_dance';
  const algRow=el('div',undefined,'release-actions');
- const algLabel=el('label','双角色算法 ');
+ const algLabel=el('label','双角色算法 · V5 ');
  const algSel=document.createElement('select');
  algSel.disabled=busy;
  for(const [val,txt] of [

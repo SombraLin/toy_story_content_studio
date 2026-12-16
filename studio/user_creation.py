@@ -64,7 +64,9 @@ class UserCreation:
    if not isinstance(line.get('text'),str) or not (2 if chorus else 6)<=len(line['text'].strip())<=60:raise Problem('普通台词须为 6～60 字符，同步口号可为 2～60 字符，原稿已保留',502)
   out=writer_result(self.studio,data,locked,result)
   budget(out,enforce=True)
-  out['title']=(result.get('title','')[:60] if isinstance(result.get('title'),str) else '') or data.get('title') or data['instructions'].strip().split('\n')[0][:24]
+  raw_title=(result.get('title','') if isinstance(result.get('title'),str) else '').strip().rstrip('。！？!.,，、 ')
+  fallback_title=data['instructions'].strip().split('\n')[0].strip().rstrip('。！？!.,，、 ')[:10]
+  out['title']=raw_title[:10] if raw_title else ((data.get('title') or '').strip()[:60] or fallback_title)
   out['background_music']=data.get('background_music','') if action=='refine' and data.get('background_music') in bgm_names else ''
   return self.save(id,revision,out)
  def tag_tts_markup(self,data,model):

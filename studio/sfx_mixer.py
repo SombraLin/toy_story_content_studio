@@ -165,6 +165,10 @@ def synthesize_with_sfx(raw_text, sfx_map, tts_fn, *, role_map=None, intro_tag=N
   tracks = []
   cursor_ms = 0
   total = len(resolved)
+  first_tts_start_ms = None
+  last_tts_end_ms = None
+  has_intro_sfx = False
+  has_outro_sfx = False
   for idx, (kind, path, dur_ms, sfx_role) in enumerate(resolved):
    has_prev_tts = idx > 0 and resolved[idx - 1][0] == 'tts'
    has_next_tts = idx + 1 < total and resolved[idx + 1][0] == 'tts'
@@ -172,12 +176,16 @@ def synthesize_with_sfx(raw_text, sfx_map, tts_fn, *, role_map=None, intro_tag=N
 
    if kind == 'tts':
     gain_db = compute_norm_gain_db(measured_i, measured_tp, target_lufs=-16.0, max_tp=-1.5, min_gain=-12.0, max_gain=12.0)
+    if first_tts_start_ms is None:
+     first_tts_start_ms = cursor_ms
     tracks.append((path, cursor_ms, None, gain_db, 15, 25))
     cursor_ms += dur_ms
+    last_tts_end_ms = cursor_ms
    else:
     if not has_prev_tts and has_next_tts:
      # Leading SFX: explicit role=='intro' (4s-15s) vs pre-line action cue
      if sfx_role == 'intro' or dur_ms > 7000:
+      has_intro_sfx = True
       if dur_ms > 7000:
        # Long intro music (e.g. 12s talk-show intro): play 4.0s upbeat, then duck & fade under opening speech.
        trim_ms = min(dur_ms, 6800)
@@ -209,6 +217,7 @@ def synthesize_with_sfx(raw_text, sfx_map, tts_fn, *, role_map=None, intro_tag=N
      # Trailing SFX: explicit role=='outro' (4s-15s) vs reaction cue
      start_ms = max(0, cursor_ms - 250)
      if sfx_role == 'outro' or dur_ms > 7000:
+      has_outro_sfx = True
       # Curtain-call outro (e.g. 谢幕退场 / news_outro / story_outro): play up to 6.5s with smooth fade-out.
       trim_ms = min(dur_ms, 6500)
       fade_out = min(2000, max(800, int(trim_ms * 0.32)))
@@ -264,7 +273,12 @@ def synthesize_with_sfx(raw_text, sfx_map, tts_fn, *, role_map=None, intro_tag=N
   )
   cmd.extend(['-filter_complex', filter_complex, '-map', '[out]', '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '96k', str(out_path)])
   subprocess.run(cmd, capture_output=True, timeout=120, check=True)
-  return out_path.read_bytes(), {**last_meta, 'sfx_applied': True, 'sfx_count': len(used_tags), 'mix_mode': MIX_MODE, 'loudness_normalized': True}
+  window_meta = {}
+  if has_intro_sfx and first_tts_start_ms is not None:
+   window_meta['speech_start_ms'] = first_tts_start_ms
+  if has_outro_sfx and last_tts_end_ms is not None:
+   window_meta['speech_end_ms'] = last_tts_end_ms
+  return out_path.read_bytes(), {**last_meta, 'sfx_applied': True, 'sfx_count': len(used_tags), 'mix_mode': MIX_MODE, 'loudness_normalized': True, **window_meta}
  except Problem:
   raise
  except Exception:

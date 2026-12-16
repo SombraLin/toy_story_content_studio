@@ -365,10 +365,17 @@ class AppContent(CreationLibrary, DialogueCreation):
    participants=[{**m,'credential':secrets.token_hex(32),'ticket':secrets.token_hex(32),'state':'pending_device','sequence':0} for m in members]
    payload={'playback_id':aid,'nonce':nonce,'participants':participants,'events':[],'ttl_seconds':max(900,(self.audiobooks.row(id)['data']['chapter']['durationMs']+999)//1000+300) if id.startswith('ab_') else 900}
    if extra_payload:payload.update(extra_payload)
+   public_base=os.getenv('STUDIO_PUBLIC_BASE_URL','').strip().rstrip('/')
+   if not public_base and headers is not None:
+    host=str(headers.get('X-Forwarded-Host') or headers.get('Host') or '').strip()
+    proto=str(headers.get('X-Forwarded-Proto') or 'http').strip()
+    if host:public_base=f'{proto}://{host}/toy-studio'
+   if not public_base:public_base='http://182.92.117.29/toy-studio'
+   playback_base=public_base+'/api/v1/device/user-playbacks'
    stages=[]
    for m in participants:
     stages.append({'sn':m['sn'],'command':'user_content_stage','arguments':{'sn':m['sn'],'activation_id':aid,'content_id':id,'nonce':nonce,'version':version,'doll_id':m['doll_id'],'peer_sn':members[1]['sn'] if len(members)>1 and m==participants[0] else members[0]['sn'] if len(members)>1 else '',
-     'credential':m['credential'],'ticket':m['ticket'],'main_doll_id':members[0]['doll_id'],'peer_doll_id':members[1]['doll_id'] if len(members)>1 else '',**({'content_type':'audiobook','timing_mode':'audiobook_timeline_v1','required_capabilities':['audiobook_timeline_v1']} if id.startswith('ab_') else {})}})
+     'credential':m['credential'],'ticket':m['ticket'],'main_doll_id':members[0]['doll_id'],'peer_doll_id':members[1]['doll_id'] if len(members)>1 else '','base_url':playback_base,**({'content_type':'audiobook','timing_mode':'audiobook_timeline_v1','required_capabilities':['audiobook_timeline_v1']} if id.startswith('ab_') else {})}})
    response={'activation_id':aid,'content_id':id,'playback_id':aid,'status':'pending_device','expires_at':timestamp(time.time()+60),'staging_commands':stages,'device_command':{'sn':members[0]['sn'],'command':'user_content_play','arguments':{'activation_id':aid,'content_id':id}}}
    payload['response']=response
    with self.private.connect() as c:

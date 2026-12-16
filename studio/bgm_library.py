@@ -76,29 +76,71 @@ class BgmLibrary:
 
  def _seed_builtins(self):
   builtin_dir = ROOT / 'data/audio/background'
-  if not builtin_dir.is_dir():
-   return
   with self.studio.connect() as c:
    existing = {r['name'] for r in c.execute('SELECT name FROM bgm_library').fetchall()}
-   for name, mood in BUILTIN_BGMS:
-    if name in existing:
-     continue
-    src = builtin_dir / f'{name}.mp3'
-    if not src.is_file():
-     continue
-    bgm_id = 'bgm_builtin_' + hashlib.sha256(name.encode()).hexdigest()[:12]
-    dest = self.directory / f'{bgm_id}.mp3'
-    if not dest.is_file():
-     shutil.copyfile(src, dest)
-    raw = dest.read_bytes()
+   existing_ids = {r['id'] for r in c.execute('SELECT id FROM bgm_library').fetchall()}
+   if builtin_dir.is_dir():
+    for name, mood in BUILTIN_BGMS:
+     src = builtin_dir / f'{name}.mp3'
+     if not src.is_file():
+      continue
+     bgm_id = 'bgm_builtin_' + hashlib.sha256(name.encode()).hexdigest()[:12]
+     dest = self.directory / f'{bgm_id}.mp3'
+     if not dest.is_file():
+      shutil.copyfile(src, dest)
+     if name in existing or bgm_id in existing_ids:
+      continue
+     raw = dest.read_bytes()
+     try:
+      dur_ms = probe_bgm_mp3(dest)
+     except Problem:
+      dur_ms = 30000
+     c.execute(
+      'INSERT OR IGNORE INTO bgm_library(id,name,mood,prompt,duration_ms,bytes,sha256,created,is_builtin) VALUES(?,?,?,?,?,?,?,?,1)',
+      (bgm_id, name, mood, '', dur_ms, len(raw), hashlib.sha256(raw).hexdigest(), time.time()),
+     )
+     existing.add(name)
+     existing_ids.add(bgm_id)
+
+   seed_dir = ROOT / 'data/audio/bgm'
+   manifest_path = seed_dir / 'manifest.json'
+   if manifest_path.is_file():
     try:
-     dur_ms = probe_bgm_mp3(dest)
-    except Problem:
-     dur_ms = 30000
-    c.execute(
-     'INSERT OR IGNORE INTO bgm_library(id,name,mood,prompt,duration_ms,bytes,sha256,created,is_builtin) VALUES(?,?,?,?,?,?,?,?,1)',
-     (bgm_id, name, mood, '', dur_ms, len(raw), hashlib.sha256(raw).hexdigest(), time.time()),
-    )
+     entries = json.loads(manifest_path.read_text(encoding='utf-8'))
+    except Exception:
+     entries = []
+    for item in entries if isinstance(entries, list) else []:
+     if not isinstance(item, dict):
+      continue
+     bgm_id = str(item.get('id') or '').strip()
+     name = str(item.get('name') or '').strip()
+     if not bgm_id or not name:
+      continue
+     src = seed_dir / f'{bgm_id}.mp3'
+     if not src.is_file():
+      continue
+     dest = self.directory / f'{bgm_id}.mp3'
+     if not dest.is_file():
+      shutil.copyfile(src, dest)
+     if name in existing or bgm_id in existing_ids:
+      continue
+     raw = dest.read_bytes()
+     c.execute(
+      'INSERT OR IGNORE INTO bgm_library(id,name,mood,prompt,duration_ms,bytes,sha256,created,is_builtin) VALUES(?,?,?,?,?,?,?,?,?)',
+      (
+       bgm_id,
+       name,
+       str(item.get('mood') or ''),
+       str(item.get('prompt') or ''),
+       int(item.get('duration_ms') or 30000),
+       int(item.get('bytes') or len(raw)),
+       str(item.get('sha256') or hashlib.sha256(raw).hexdigest()),
+       float(item.get('created') or time.time()),
+       int(item.get('is_builtin') or 0),
+      ),
+     )
+     existing.add(name)
+     existing_ids.add(bgm_id)
 
  def _row_to_dict(self, row):
   return {
